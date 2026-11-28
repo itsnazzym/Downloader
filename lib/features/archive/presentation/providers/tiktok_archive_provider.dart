@@ -238,9 +238,16 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   String get _activeId =>
       state.activeAccountId ?? TikTokAccountStore.legacyAccountId;
 
-  /// Account the running extension sync was started for: a switch of the
-  /// displayed account while the browser works does not redirect it.
-  String? _syncAccountId;
+  /// Account each extension sync request was started for, by request id: a
+  /// switch of the displayed account while the browser works, or a newer
+  /// request, does not redirect an answer.
+  final Map<int, String> _syncAccounts = {};
+
+  /// The account an answer to [requestId] belongs to. An answer no request of
+  /// ours asked for (the on-page sync card) belongs to the displayed account.
+  String _syncTarget(int? requestId) =>
+      (requestId == null ? null : _syncAccounts.remove(requestId)) ??
+      _activeId;
 
   /// Lets a sync through only when its TikTok session is the bound account's
   /// (a session without a known handle is accepted, as old extensions send
@@ -873,9 +880,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     List<TikTokCollectionSnapshot> snapshots, {
     required bool collectionListComplete,
     String? accountHandle,
+    int? requestId,
   }) async {
     await initialized;
-    final accountId = _syncAccountId ?? _activeId;
+    final accountId = _syncTarget(requestId);
     await _checkSyncAccount(accountId, accountHandle);
     final catalog = await _catalogOf(accountId);
     final result = await compute(_reconcileCollectionSyncInBackground, {
@@ -894,9 +902,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   Future<void> updateCollectionMapping(
     Map<String, List<String>> mapping, {
     Map<String, int>? collectionTotals,
+    int? requestId,
   }) async {
     await initialized;
-    final accountId = _syncAccountId ?? _activeId;
+    final accountId = _syncTarget(requestId);
     final catalog = await _catalogOf(accountId);
     final result = await compute(_mutateCollectionCatalogInBackground, {
       'operation': 'add_mapping_suggestions',
@@ -1065,7 +1074,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   void triggerExtensionSync({String? offlineNotice}) {
     if (_ref.read(showcaseModeProvider)) return;
     final requestId = ++_extensionSyncRequestId;
-    _syncAccountId = _activeId;
+    _syncAccounts[requestId] = _activeId;
     _extensionSyncTimeout?.cancel();
     state = state.copyWith(
       syncStatus: TikTokSyncStatus.waiting,
@@ -1106,7 +1115,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   }) {
     _extensionSyncTimeout?.cancel();
     _extensionSyncTimeout = null;
-    _syncAccountId = null;
+    _syncAccounts.remove(_extensionSyncRequestId);
     _extensionSyncRequestId++;
     state = state.copyWith(
       syncStatus: !ok

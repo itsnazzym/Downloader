@@ -176,7 +176,11 @@ void main() {
     final t = await twoAccounts();
     t.n.triggerExtensionSync();
     await t.n.switchAccount(t.b);
-    await t.n.applyCollectionSync([_humour('1')], collectionListComplete: true);
+    await t.n.applyCollectionSync(
+      [_humour('1')],
+      collectionListComplete: true,
+      requestId: 1,
+    );
     t.n.setExtensionSyncResult(ok: true, message: 'done');
 
     expect(await hasHumour(t.a), isTrue);
@@ -185,5 +189,48 @@ void main() {
       t.c.read(tikTokArchiveProvider).catalog!.videos.map((v) => v.id),
       ['2'],
     );
+  });
+
+  test('a late answer to an older request lands in the account that request '
+      'was started for', () async {
+    final t = await twoAccounts();
+    t.n.triggerExtensionSync(); // request 1, for Perso
+    await t.n.switchAccount(t.b);
+    t.n.triggerExtensionSync(); // request 2, for Pro
+    await t.n.applyCollectionSync(
+      [_humour('1')],
+      collectionListComplete: true,
+      requestId: 1,
+    );
+    t.n.setExtensionSyncResult(ok: true, message: 'done');
+
+    expect(await hasHumour(t.a), isTrue);
+    expect(await hasHumour(t.b), isFalse);
+  });
+
+  test('an answer that no request asked for goes to the displayed account',
+      () async {
+    final t = await twoAccounts();
+    t.n.triggerExtensionSync(); // bound to Perso, never answered
+    await t.n.switchAccount(t.b);
+    await t.n.applyCollectionSync([_humour('2')], collectionListComplete: true);
+    t.n.setExtensionSyncResult(ok: true, message: 'done');
+
+    expect(await hasHumour(t.b), isTrue);
+    expect(await hasHumour(t.a), isFalse);
+  });
+
+  test('importing a mapping by hand goes to the displayed account, not to an '
+      'account a sync was started for', () async {
+    final t = await twoAccounts();
+    t.n.triggerExtensionSync();
+    await t.n.switchAccount(t.b);
+    await t.n.updateCollectionMapping({
+      'Humour': ['2'],
+    });
+    t.n.setExtensionSyncResult(ok: true, message: 'done');
+
+    expect((await savedOf(t.b))!.suggestions, isNotEmpty);
+    expect((await savedOf(t.a))!.suggestions, isEmpty);
   });
 }

@@ -991,6 +991,7 @@ Ready for Extension Connection
           snapshots,
           collectionListComplete: listComplete,
           accountHandle: rawHandle is String ? rawHandle : null,
+          requestId: requestId,
         );
         final completeCount = snapshots.length - incompleteCount;
         final verifiedVideoCount = snapshots
@@ -1057,6 +1058,7 @@ Ready for Extension Connection
         await notifier.updateCollectionMapping(
           mapping,
           collectionTotals: totals,
+          requestId: requestId,
         );
         const message =
             'Ancien format reçu : les propositions sont à vérifier. Mets à jour l’extension.';
