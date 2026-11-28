@@ -1335,6 +1335,7 @@
                 res.collections,
                 res.collectionListComplete,
                 requestId,
+                res.accountHandle,
               );
               return;
             }
@@ -1362,19 +1363,22 @@
     });
   }
 
-  function sendTikTokCollectionsToApp(collections, collectionListComplete, requestId) {
+  function sendTikTokCollectionsToApp(collections, collectionListComplete, requestId, accountHandle) {
     // Not while pairing: a big frame on the waiting socket makes the app close it and withdraw the request.
     if (!isConnected || !socket || socket.readyState !== WebSocket.OPEN) {
       logDiag('TIKTOK_SEND_ERR', 'Socket not open');
       return false;
     }
     try {
-      socket.send(JSON.stringify({
+      var payload = {
         type: 'TIKTOK_COLLECTIONS_SYNC',
         collections: collections,
         collectionListComplete: collectionListComplete === true,
         requestId: requestId,
-      }));
+      };
+      // Which TikTok account this browser is logged in to; absent when unknown.
+      if (accountHandle) payload.accountHandle = accountHandle;
+      socket.send(JSON.stringify(payload));
       logDiag('TIKTOK_COLLECTIONS_SENT', 'Count=' + collections.length);
       return true;
     } catch (e) {
@@ -1407,6 +1411,7 @@
           message.collections,
           message.collectionListComplete,
           message.requestId,
+          message.accountHandle,
         );
       sendResponse({ ok: !!sent });
       return false;

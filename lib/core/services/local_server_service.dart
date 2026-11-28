@@ -986,9 +986,11 @@ Ready for Extension Connection
 
         if (!_completeTikTokSyncRequest(requestId)) return;
 
+        final rawHandle = data['accountHandle'];
         final incompleteCount = await notifier.applyCollectionSync(
           snapshots,
           collectionListComplete: listComplete,
+          accountHandle: rawHandle is String ? rawHandle : null,
         );
         final completeCount = snapshots.length - incompleteCount;
         final verifiedVideoCount = snapshots
@@ -1092,6 +1094,25 @@ Ready for Extension Connection
             'type': 'TIKTOK_COLLECTIONS_SYNC_ACK',
             'ok': false,
             'error': errorCode,
+            'requestId': requestId,
+          }),
+        );
+      }
+    } on TikTokAccountMismatch catch (e) {
+      // The browser is logged in to another TikTok account: nothing was saved.
+      notifier.setExtensionSyncResult(
+        ok: false,
+        message:
+            'Cette session TikTok est @${e.sessionHandle} mais le compte '
+            '« ${e.accountName} » est actif. Change de compte ou connecte-toi '
+            'au bon compte TikTok.',
+      );
+      if (socket.readyState == WebSocket.open) {
+        socket.add(
+          jsonEncode({
+            'type': 'TIKTOK_COLLECTIONS_SYNC_ACK',
+            'ok': false,
+            'error': 'account_mismatch',
             'requestId': requestId,
           }),
         );

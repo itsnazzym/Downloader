@@ -497,6 +497,68 @@ void main() {
   );
 
   test(
+    'TIKTOK_COLLECTIONS_SYNC from another TikTok account is refused',
+    () async {
+      final ws = await connect();
+      final helloOk = Completer<void>();
+      final acks = <Map<String, dynamic>>[];
+      final nextAck = StreamController<Map<String, dynamic>>.broadcast();
+
+      ws.listen((event) {
+        final data = jsonDecode(event as String) as Map<String, dynamic>;
+        if (data['type'] == 'HELLO_OK' && !helloOk.isCompleted) {
+          helloOk.complete();
+        }
+        if (data['type'] == 'TIKTOK_COLLECTIONS_SYNC_ACK') {
+          acks.add(data);
+          nextAck.add(data);
+        }
+      });
+      ws.add(
+        jsonEncode({
+          'type': 'HELLO',
+          'token': expectedToken,
+          'version': '2.1.0',
+        }),
+      );
+      await helloOk.future.timeout(const Duration(seconds: 2));
+
+      Future<Map<String, dynamic>> sync(String handle) {
+        final ack = nextAck.stream.first.timeout(const Duration(seconds: 2));
+        ws.add(
+          jsonEncode({
+            'type': 'TIKTOK_COLLECTIONS_SYNC',
+            'accountHandle': handle,
+            'collections': [
+              {
+                'id': 'collection-humour',
+                'name': 'Humour',
+                'declaredTotal': 1,
+                'videoIds': ['7123456789'],
+                'complete': true,
+              },
+            ],
+            'collectionListComplete': true,
+          }),
+        );
+        return ack;
+      }
+
+      expect((await sync('first.tv'))['ok'], isTrue);
+      final refused = await sync('second.tv');
+      expect(refused['ok'], isFalse);
+      expect(refused['error'], 'account_mismatch');
+      expect(
+        container.read(tikTokArchiveProvider).syncMessage,
+        contains('@second.tv'),
+      );
+
+      await nextAck.close();
+      await ws.close();
+    },
+  );
+
+  test(
     'TikTok sync waits for another browser after one reports no tab',
     () async {
       final firstBrowser = await connect();

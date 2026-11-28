@@ -3099,6 +3099,20 @@
     return null;
   }
 
+  // The account logged in to TikTok in this browser (never the profile being
+  // viewed): the app uses it to keep each account's archive separate.
+  function tikTokLoggedInHandle() {
+    var state = document.getElementById && document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
+    if (!state || !state.textContent) return '';
+    try {
+      var scope = JSON.parse(state.textContent).__DEFAULT_SCOPE__ || {};
+      var user = scope['webapp.app-context'] && scope['webapp.app-context'].user;
+      return String((user && user.uniqueId) || '').toLowerCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
   function tikTokProfileSecUid() {
     var state = document.getElementById && document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
     if (!state || !state.textContent) return '';
@@ -3493,6 +3507,7 @@
       ok: count > 0,
       collections: collections,
       collectionListComplete: collectionListComplete,
+      accountHandle: tikTokLoggedInHandle(),
       found: descriptors.length,
       declaredTotal: expectedTotal,
       failed: failed,
@@ -3713,6 +3728,7 @@
         type: 'MD_TIKTOK_COLLECTIONS_DATA',
         collections: res.collections,
         collectionListComplete: res.collectionListComplete,
+        accountHandle: res.accountHandle,
       }).then(function (ack) {
         if (!ack || !ack.ok) throw new Error('app_offline');
         syncCardDone(res, countRecoveredVideos(res.collections));

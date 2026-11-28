@@ -44,6 +44,21 @@ enum AccountEditResult {
   unavailable,
 }
 
+/// An extension sync came from a TikTok session of another account than the
+/// one it was started for; nothing was applied.
+class TikTokAccountMismatch implements Exception {
+  const TikTokAccountMismatch({
+    required this.sessionHandle,
+    required this.accountName,
+  });
+  final String sessionHandle;
+  final String accountName;
+
+  @override
+  String toString() =>
+      'TikTok session @$sessionHandle does not match account "$accountName"';
+}
+
 /// An import whose target account is ambiguous: the UI asks once, then calls
 /// [TikTokArchiveNotifier.resolvePendingImport].
 @immutable
@@ -222,6 +237,31 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
 
   String get _activeId =>
       state.activeAccountId ?? TikTokAccountStore.legacyAccountId;
+
+  /// Account the running extension sync was started for: a switch of the
+  /// displayed account while the browser works does not redirect it.
+  String? _syncAccountId;
+
+  /// Lets a sync through only when its TikTok session is the bound account's
+  /// (a session without a known handle is accepted, as old extensions send
+  /// none). An account with no handle yet takes the session's, unless another
+  /// account already owns it.
+  Future<void> _checkSyncAccount(String accountId, String? sessionHandle) async {
+    final handle = normalizeTikTokHandle(sessionHandle);
+    if (handle == null) return;
+    final account = state.accounts.where((a) => a.id == accountId).firstOrNull;
+    if (account == null) return;
+    final mismatch = TikTokAccountMismatch(
+      sessionHandle: handle,
+      accountName: account.displayName,
+    );
+    if (account.handle != null) {
+      if (account.handle != handle) throw mismatch;
+      return;
+    }
+    if (state.accounts.any((a) => a.handle == handle)) throw mismatch;
+    await _rememberHandle(accountId, handle);
+  }
 
   /// The repository of one account. Non-production repositories (tests,
   /// showcase) are single-account.
@@ -822,9 +862,11 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   Future<int> applyCollectionSync(
     List<TikTokCollectionSnapshot> snapshots, {
     required bool collectionListComplete,
+    String? accountHandle,
   }) async {
     await initialized;
-    final accountId = _activeId;
+    final accountId = _syncAccountId ?? _activeId;
+    await _checkSyncAccount(accountId, accountHandle);
     final catalog = await _catalogOf(accountId);
     final result = await compute(_reconcileCollectionSyncInBackground, {
       'catalog': catalog.toJson(),
@@ -844,7 +886,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     Map<String, int>? collectionTotals,
   }) async {
     await initialized;
-    final accountId = _activeId;
+    final accountId = _syncAccountId ?? _activeId;
     final catalog = await _catalogOf(accountId);
     final result = await compute(_mutateCollectionCatalogInBackground, {
       'operation': 'add_mapping_suggestions',
@@ -1013,6 +1055,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   void triggerExtensionSync({String? offlineNotice}) {
     if (_ref.read(showcaseModeProvider)) return;
     final requestId = ++_extensionSyncRequestId;
+    _syncAccountId = _activeId;
     _extensionSyncTimeout?.cancel();
     state = state.copyWith(
       syncStatus: TikTokSyncStatus.waiting,
@@ -1053,6 +1096,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   }) {
     _extensionSyncTimeout?.cancel();
     _extensionSyncTimeout = null;
+    _syncAccountId = null;
     _extensionSyncRequestId++;
     state = state.copyWith(
       syncStatus: !ok
