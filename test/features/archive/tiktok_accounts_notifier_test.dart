@@ -64,13 +64,17 @@ void main() {
   late Directory dir;
 
   setUp(() async {
-    dir = Directory.systemTemp.createTempSync('tiktok_notifier_');
+    // Alone in its own parent: the old-install recovery scans sibling folders
+    // and must not find another test's catalog.
+    dir = Directory(
+      '${Directory.systemTemp.createTempSync('tiktok_notifier_').path}/current',
+    )..createSync();
     SharedPreferences.setMockInitialValues({'locale': 'fr'});
     initPrefs(await SharedPreferences.getInstance());
   });
   tearDown(() {
     try {
-      if (dir.existsSync()) dir.deleteSync(recursive: true);
+      if (dir.parent.existsSync()) dir.parent.deleteSync(recursive: true);
     } on FileSystemException {
       // A background save may still hold a file on Windows; the OS cleans temp.
     }
@@ -81,6 +85,7 @@ void main() {
     TikTokAccountStore? store,
     bool showcase = false,
     bool autoDispose = true,
+    String? discoveryPath,
   }) {
     final c = ProviderContainer(
       overrides: [
@@ -94,6 +99,8 @@ void main() {
           store ?? TikTokAccountStore(supportDirectory: dir),
         ),
         showcaseModeProvider.overrideWithValue(showcase),
+        // Never the real Downloads export of the machine running the tests.
+        tikTokAutoDiscoveryPathProvider.overrideWithValue(discoveryPath),
         tiktokVideoCacheServiceProvider.overrideWith((ref) {
           final service = TikTokVideoCacheService(
             cacheDirectory: Directory.systemTemp,
@@ -112,6 +119,39 @@ void main() {
     await notifier.initialized;
     return notifier;
   }
+
+  String writeDiscoverable() {
+    final file = File('${dir.path}/discovered.json')
+      ..writeAsStringSync(
+        '{"Likes and Favorites": {"Favorite Videos": {"FavoriteVideoList": ['
+        '{"Date": "2026-01-01 10:00:00", '
+        '"Link": "https://www.tiktokv.com/share/video/7777/"}]}}}',
+      );
+    return file.path;
+  }
+
+  test('startup discovery imports into a lone account that has no videos',
+      () async {
+    final c = container(discoveryPath: writeDiscoverable());
+    await started(c);
+    expect(
+      c.read(tikTokArchiveProvider).catalog!.videos.map((v) => v.id),
+      ['7777'],
+    );
+  });
+
+  test('startup discovery never merges into an account that already has '
+      'videos', () async {
+    await TikTokArchiveStorage(supportDirectory: dir).saveCatalog(
+      _catalog(['0']).copyWith(collections: const []),
+    );
+    final c = container(discoveryPath: writeDiscoverable());
+    await started(c);
+    expect(
+      c.read(tikTokArchiveProvider).catalog!.videos.map((v) => v.id),
+      ['0'],
+    );
+  });
 
   test('a notifier disposed while it starts up finishes without error',
       () async {
@@ -210,6 +250,39 @@ void main() {
       supportDirectory: dir,
     ).load(defaultName: 'x');
     expect(persisted.accounts.first.displayName, 'Perso');
+  });
+
+  test('deleting the migrated account never makes another one inherit the '
+      'old install', () async {
+    final base = Directory.systemTemp.createTempSync('tiktok_recover_');
+    addTearDown(() {
+      try {
+        base.deleteSync(recursive: true);
+      } on FileSystemException {
+        // A background save may still hold a file on Windows.
+      }
+    });
+    final old = Directory('${base.path}/old')..createSync();
+    dir = Directory('${base.path}/current')..createSync();
+    await TikTokArchiveStorage(supportDirectory: old).saveCatalog(
+      _catalog(['L1', 'L2']),
+    );
+    await TikTokArchiveStorage(
+      supportDirectory: dir,
+    ).saveCatalog(_catalog(['0']));
+
+    final c = container();
+    final notifier = await started(c);
+    final migratedId = c.read(tikTokArchiveProvider).activeAccountId!;
+    await notifier.createAccount('Pro');
+    await notifier.deleteAccount(migratedId);
+    c.dispose();
+
+    final reopened = container();
+    await started(reopened);
+    final state = reopened.read(tikTokArchiveProvider);
+    expect(state.activeAccount!.displayName, 'Pro');
+    expect(state.hasCatalog, isFalse);
   });
 
   test('forgetHandle clears the handle and persists it', () async {

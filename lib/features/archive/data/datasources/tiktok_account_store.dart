@@ -74,6 +74,7 @@ class TikTokAccountStore {
         );
         return TikTokAccountRegistry(
           activeId: legacyAccountId,
+          recoveryAccountId: legacyAccountId,
           accounts: [
             TikTokArchiveAccount(
               id: legacyAccountId,
@@ -84,15 +85,12 @@ class TikTokAccountStore {
       }
     }
 
-    final fresh = TikTokAccountRegistry(
-      activeId: newId(),
-      accounts: const [],
+    final id = newId();
+    final registry = TikTokAccountRegistry(
+      activeId: id,
+      recoveryAccountId: id,
+      accounts: [TikTokArchiveAccount(id: id, displayName: defaultName)],
     );
-    final account = TikTokArchiveAccount(
-      id: fresh.activeId,
-      displayName: defaultName,
-    );
-    final registry = fresh.copyWith(accounts: [account]);
     await save(registry);
     return registry;
   }
@@ -128,6 +126,7 @@ class TikTokAccountStore {
     if (ids.isEmpty) return null;
     return TikTokAccountRegistry(
       activeId: ids.first,
+      recoveryAccountId: ids.first,
       accounts: [
         for (var i = 0; i < ids.length; i++)
           TikTokArchiveAccount(
@@ -162,6 +161,7 @@ class TikTokAccountStore {
       jsonDecode(File(p.join(dest.path, _catalogName)).readAsStringSync());
       registry = TikTokAccountRegistry(
         activeId: id,
+        recoveryAccountId: id,
         accounts: [TikTokArchiveAccount(id: id, displayName: defaultName)],
       );
       await save(registry);

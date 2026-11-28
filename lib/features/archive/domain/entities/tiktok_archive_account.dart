@@ -64,10 +64,20 @@ class TikTokArchiveAccount {
 
 @immutable
 class TikTokAccountRegistry {
-  const TikTokAccountRegistry({required this.activeId, required this.accounts});
+  const TikTokAccountRegistry({
+    required this.activeId,
+    required this.accounts,
+    this.recoveryAccountId,
+  });
 
   final String activeId;
   final List<TikTokArchiveAccount> accounts;
+
+  /// The one account allowed to recover its data from an old install (the
+  /// migrated or first account). Stored on the registry, not derived from the
+  /// list order: deleting that account must not hand the recovery to another
+  /// account, which would inherit its videos. Null: nobody recovers.
+  final String? recoveryAccountId;
 
   TikTokArchiveAccount get active => accounts.firstWhere(
     (account) => account.id == activeId,
@@ -77,15 +87,18 @@ class TikTokAccountRegistry {
   TikTokAccountRegistry copyWith({
     String? activeId,
     List<TikTokArchiveAccount>? accounts,
+    String? recoveryAccountId,
   }) {
     return TikTokAccountRegistry(
       activeId: activeId ?? this.activeId,
       accounts: accounts ?? this.accounts,
+      recoveryAccountId: recoveryAccountId ?? this.recoveryAccountId,
     );
   }
 
   Map<String, dynamic> toJson() => {
     'activeId': activeId,
+    'recoveryId': recoveryAccountId ?? '',
     'accounts': [for (final account in accounts) account.toJson()],
   };
 
@@ -98,11 +111,19 @@ class TikTokAccountRegistry {
       throw const FormatException('A registry needs at least one account');
     }
     final activeId = json['activeId'] as String?;
+    // A registry written before this field existed: its first account is the
+    // migrated one.
+    final recovery = json.containsKey('recoveryId')
+        ? json['recoveryId'] as String?
+        : accounts.first.id;
     return TikTokAccountRegistry(
       activeId: accounts.any((a) => a.id == activeId)
           ? activeId!
           : accounts.first.id,
       accounts: accounts,
+      recoveryAccountId: accounts.any((a) => a.id == recovery)
+          ? recovery
+          : null,
     );
   }
 }

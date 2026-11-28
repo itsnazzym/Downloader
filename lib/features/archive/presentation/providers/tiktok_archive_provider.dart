@@ -200,6 +200,11 @@ final tikTokArchiveRepositoryProvider = Provider<ITikTokArchiveRepository>((
   return TikTokArchiveRepositoryImpl();
 });
 
+/// Where a first-run export is looked for; null turns the search off.
+final tikTokAutoDiscoveryPathProvider = Provider<String?>(
+  (ref) => r'C:\Users\entre\Downloads\tiktok_data\user_data_tiktok.json',
+);
+
 final tikTokAccountStoreProvider = Provider<TikTokAccountStore>(
   (ref) => TikTokAccountStore(),
 );
@@ -232,7 +237,8 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   /// in-memory account reads the repository as is and cannot be managed.
   bool _registryAvailable = false;
 
-  /// Only the first account may recover memberships from an old install.
+  /// Only this account may recover memberships from an old install (null:
+  /// nobody); kept in the registry so a deletion never passes it on.
   String? _legacyRecoveryAccountId;
 
   String get _activeId =>
@@ -324,7 +330,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
           .load(defaultName: _defaultAccountName(1));
       if (!mounted) return;
       _registryAvailable = true;
-      _legacyRecoveryAccountId = registry.accounts.first.id;
+      _legacyRecoveryAccountId = registry.recoveryAccountId;
       state = state.copyWith(
         accounts: registry.accounts,
         activeAccountId: registry.activeId,
@@ -351,7 +357,13 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   ) {
     return _ref
         .read(tikTokAccountStoreProvider)
-        .save(TikTokAccountRegistry(activeId: activeId, accounts: accounts));
+        .save(
+          TikTokAccountRegistry(
+            activeId: activeId,
+            accounts: accounts,
+            recoveryAccountId: _legacyRecoveryAccountId,
+          ),
+        );
   }
 
   /// The catalog of [accountId]: the displayed one when it is the active
@@ -488,6 +500,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final remaining = state.accounts.where((a) => a.id != id).toList();
     final wasActive = id == _activeId;
     final nextActive = wasActive ? remaining.first.id : _activeId;
+    if (id == _legacyRecoveryAccountId) _legacyRecoveryAccountId = null;
     await _saveRegistry(remaining, nextActive);
     await _ref.read(tikTokAccountStoreProvider).deleteAccountFiles(id);
     if (wasActive) {
@@ -547,13 +560,15 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
         }
       }
 
-      // Auto-discover typical user export if cached is not yet saved or needs
-      // mapping. Only for a lone account with no known handle: with several
-      // accounts the export owner is unknown, so nothing is guessed.
-      const defaultPath =
-          r'C:\Users\entre\Downloads\tiktok_data\user_data_tiktok.json';
-      if (state.accounts.length == 1 &&
+      // Auto-discover the typical export on a first run. Only for a lone
+      // account with no known handle and no videos: with several accounts the
+      // export owner is unknown, and an account with videos is never merged
+      // into silently.
+      final defaultPath = _ref.read(tikTokAutoDiscoveryPathProvider);
+      if (defaultPath != null &&
+          state.accounts.length == 1 &&
           state.activeAccount?.handle == null &&
+          (cached == null || cached.videos.isEmpty) &&
           File(defaultPath).existsSync()) {
         await _runImport(_activeId, defaultPath, announce: false);
         return;

@@ -39,13 +39,17 @@ void main() {
   late Directory dir;
 
   setUp(() async {
-    dir = Directory.systemTemp.createTempSync('tiktok_header_');
+    // Alone in its own parent: the old-install recovery scans sibling folders
+    // and must not find another test's catalog.
+    dir = Directory(
+      '${Directory.systemTemp.createTempSync('tiktok_header_').path}/current',
+    )..createSync();
     SharedPreferences.setMockInitialValues({'locale': 'fr'});
     initPrefs(await SharedPreferences.getInstance());
   });
   tearDown(() {
     try {
-      if (dir.existsSync()) dir.deleteSync(recursive: true);
+      if (dir.parent.existsSync()) dir.parent.deleteSync(recursive: true);
     } on FileSystemException {
       // A background save may still hold a file on Windows.
     }
@@ -67,6 +71,7 @@ void main() {
           tikTokAccountStoreProvider.overrideWithValue(
             TikTokAccountStore(supportDirectory: dir),
           ),
+          tikTokAutoDiscoveryPathProvider.overrideWithValue(null),
           tiktokVideoCacheServiceProvider.overrideWith((ref) {
             final service = TikTokVideoCacheService(
               cacheDirectory: Directory.systemTemp,
