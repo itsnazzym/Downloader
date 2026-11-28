@@ -172,6 +172,21 @@ void main() {
     expect(container.read(tikTokArchiveProvider).activeAccountId, first);
   });
 
+  testWidgets('the menu shows the TikTok handle and can forget it', (
+    tester,
+  ) async {
+    final (container, notifier) = await start(tester);
+    await tester.runAsync(() => notifier.createAccount('Pro', handle: 'pro.tv'));
+    await pumpBar(tester, container);
+
+    await tester.tap(find.text('Pro'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oublier @pro.tv'));
+    await settle(tester);
+
+    expect(container.read(tikTokArchiveProvider).activeAccount!.handle, isNull);
+  });
+
   testWidgets('a duplicate name is refused inline', (tester) async {
     final (container, notifier) = await start(tester);
     await tester.runAsync(() => notifier.createAccount('Pro'));

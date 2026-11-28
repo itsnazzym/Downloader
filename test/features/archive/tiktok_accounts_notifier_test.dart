@@ -212,6 +212,25 @@ void main() {
     expect(persisted.accounts.first.displayName, 'Perso');
   });
 
+  test('forgetHandle clears the handle and persists it', () async {
+    await TikTokArchiveStorage(
+      supportDirectory: dir,
+    ).saveCatalog(_catalog(['0']));
+    final c = container();
+    final notifier = await started(c);
+    await notifier.createAccount('Pro', handle: 'pro.tv');
+    final proId = c.read(tikTokArchiveProvider).activeAccountId!;
+    expect(c.read(tikTokArchiveProvider).activeAccount!.handle, 'pro.tv');
+
+    expect(await notifier.forgetHandle(proId), AccountEditResult.ok);
+    expect(c.read(tikTokArchiveProvider).activeAccount!.handle, isNull);
+    final persisted = await TikTokAccountStore(
+      supportDirectory: dir,
+    ).load(defaultName: 'x');
+    expect(persisted.accounts.firstWhere((a) => a.id == proId).handle, isNull);
+    expect(await notifier.forgetHandle('nope'), AccountEditResult.unknown);
+  });
+
   test('deleteAccount refuses the last account; deleting the active one '
       'activates another and removes its folder', () async {
     await TikTokArchiveStorage(

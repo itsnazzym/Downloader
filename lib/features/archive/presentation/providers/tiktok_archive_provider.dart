@@ -449,6 +449,22 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     return AccountEditResult.ok;
   }
 
+  /// Detaches an account from its TikTok handle (wrongly tied by a first sync,
+  /// or renamed on TikTok); the next sync or import ties it again.
+  Future<AccountEditResult> forgetHandle(String id) async {
+    if (!_registryAvailable) return AccountEditResult.unavailable;
+    if (!state.accounts.any((a) => a.id == id)) {
+      return AccountEditResult.unknown;
+    }
+    final accounts = [
+      for (final a in state.accounts)
+        a.id == id ? a.copyWith(clearHandle: true) : a,
+    ];
+    await _saveRegistry(accounts, _activeId);
+    state = state.copyWith(accounts: accounts);
+    return AccountEditResult.ok;
+  }
+
   Future<TikTokArchiveCatalog> _loadForDisplay(String accountId) async {
     final cached = await _repoFor(accountId).getCachedCatalog();
     return cached == null ? TikTokArchiveCatalog.empty : _prepareLoaded(cached);
@@ -708,6 +724,8 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       pending.path,
       announce: pending.announce,
       handle: pending.handle,
+      // The user said this file is that account's: its handle is the truth now.
+      replaceHandle: true,
     );
     return AccountEditResult.ok;
   }
@@ -723,6 +741,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     String filePath, {
     required bool announce,
     String? handle,
+    bool replaceHandle = false,
   }) async {
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
@@ -739,7 +758,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
               viewMode: TikTokViewMode.collections,
             )
           : state.copyWith(isLoading: false);
-      await _rememberHandle(accountId, handle);
+      await _rememberHandle(accountId, handle, replace: replaceHandle);
       if (announce) _reportImport(catalog, accountId);
     } catch (e, st) {
       LoggerService.e(
@@ -754,13 +773,18 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     }
   }
 
-  /// Stores [handle] on an account that has none, so the next export of that
-  /// TikTok account is recognised without asking.
-  Future<void> _rememberHandle(String accountId, String? handle) async {
+  /// Stores [handle] on an account that has none (or, with [replace], whose
+  /// TikTok handle changed), so the next export of that TikTok account is
+  /// recognised without asking.
+  Future<void> _rememberHandle(
+    String accountId,
+    String? handle, {
+    bool replace = false,
+  }) async {
     final normalized = normalizeTikTokHandle(handle);
     if (normalized == null) return;
     final account = state.accounts.where((a) => a.id == accountId).firstOrNull;
-    if (account == null || account.handle != null) return;
+    if (account == null || (account.handle != null && !replace)) return;
     if (state.accounts.any((a) => a.handle == normalized)) return;
     final accounts = [
       for (final a in state.accounts)

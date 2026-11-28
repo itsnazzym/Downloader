@@ -2535,5 +2535,7 @@
   "archiveAccountNameEmpty": "Give the account a name.",
   "archiveAccountNameTaken": "An account already has this name.",
   "archiveAccountLastOne": "The last account cannot be deleted.",
-  "archiveAccountUnavailable": "Accounts are not available right now."
+  "archiveAccountUnavailable": "Accounts are not available right now.",
+  "archiveAccountForgetHandle": "Forget @{handle}",
+  "@archiveAccountForgetHandle": {"placeholders": {"handle": {"type": "String"}}}
 }

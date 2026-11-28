@@ -6556,4 +6556,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get archiveAccountUnavailable => 'الحسابات غير متاحة حاليًا.';
+
+  @override
+  String archiveAccountForgetHandle(String handle) {
+    return 'نسيان @$handle';
+  }
 }

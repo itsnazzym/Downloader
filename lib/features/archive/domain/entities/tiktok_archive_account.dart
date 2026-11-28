@@ -25,11 +25,15 @@ class TikTokArchiveAccount {
   /// TikTok handle when known; only used to match imports and syncs.
   final String? handle;
 
-  TikTokArchiveAccount copyWith({String? displayName, String? handle}) {
+  TikTokArchiveAccount copyWith({
+    String? displayName,
+    String? handle,
+    bool clearHandle = false,
+  }) {
     return TikTokArchiveAccount(
       id: id,
       displayName: displayName ?? this.displayName,
-      handle: handle ?? this.handle,
+      handle: clearHandle ? null : handle ?? this.handle,
     );
   }
 

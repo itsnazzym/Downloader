@@ -6638,4 +6638,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get archiveAccountUnavailable =>
       'Les comptes ne sont pas disponibles pour le moment.';
+
+  @override
+  String archiveAccountForgetHandle(String handle) {
+    return 'Oublier @$handle';
+  }
 }

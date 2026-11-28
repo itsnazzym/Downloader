@@ -22,7 +22,7 @@ class TikTokAccountScope extends StatelessWidget {
   }
 }
 
-enum _Action { rename, delete, create }
+enum _Action { rename, delete, create, forgetHandle }
 
 /// The account the archive on screen belongs to. One account: its name, tap to
 /// rename. Two or more: the name is a selector (switch, rename, delete, new).
@@ -89,6 +89,13 @@ class TikTokAccountBar extends ConsumerWidget {
                 value: _Action.rename,
                 child: Text(context.l10n.archiveAccountRename),
               ),
+              if (active.handle != null)
+                PopupMenuItem<Object>(
+                  value: _Action.forgetHandle,
+                  child: Text(
+                    context.l10n.archiveAccountForgetHandle(active.handle!),
+                  ),
+                ),
               PopupMenuItem<Object>(
                 value: _Action.delete,
                 child: Text(context.l10n.archiveAccountDelete),
@@ -123,6 +130,8 @@ class TikTokAccountBar extends ConsumerWidget {
         showDeleteAccountDialog(context, ref, active);
       case _Action.create:
         showNewAccountDialog(context, ref);
+      case _Action.forgetHandle:
+        ref.read(tikTokArchiveProvider.notifier).forgetHandle(active.id);
       case final String id:
         ref.read(tikTokArchiveProvider.notifier).switchAccount(id);
     }

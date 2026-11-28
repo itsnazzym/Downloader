@@ -10995,6 +10995,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounts are not available right now.'**
   String get archiveAccountUnavailable;
+
+  /// No description provided for @archiveAccountForgetHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget @{handle}'**
+  String archiveAccountForgetHandle(String handle);
 }
 
 class _AppLocalizationsDelegate

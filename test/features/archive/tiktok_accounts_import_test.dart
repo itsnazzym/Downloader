@@ -226,6 +226,25 @@ void main() {
     expect((await savedOf(t.a))!.videos.map((v) => v.id), contains('7002'));
   });
 
+  test('picking an account that already has a handle replaces it (TikTok '
+      'renamed)', () async {
+    final t = await twoAccounts();
+    await t.n.importFromPath(writeExport(handle: 'renamed.tv', ids: ['7010']));
+    expect(t.c.read(tikTokArchiveProvider).pendingImport, isNotNull);
+
+    await t.n.resolvePendingImport(accountId: t.b);
+
+    final pro = t.c
+        .read(tikTokArchiveProvider)
+        .accounts
+        .firstWhere((a) => a.id == t.b);
+    expect(pro.handle, 'renamed.tv');
+    final persisted = await TikTokAccountStore(
+      supportDirectory: dir,
+    ).load(defaultName: 'x');
+    expect(persisted.accounts.firstWhere((a) => a.id == t.b).handle, 'renamed.tv');
+  });
+
   test('picking another account makes it the active one', () async {
     final t = await twoAccounts();
     await t.n.importFromPath(writeExport(ids: ['7003']));

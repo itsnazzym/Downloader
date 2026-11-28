@@ -2130,5 +2130,6 @@
   "archiveAccountNameEmpty": "Donne un nom au compte.",
   "archiveAccountNameTaken": "Un compte porte déjà ce nom.",
   "archiveAccountLastOne": "Impossible de supprimer le dernier compte.",
-  "archiveAccountUnavailable": "Les comptes ne sont pas disponibles pour le moment."
+  "archiveAccountUnavailable": "Les comptes ne sont pas disponibles pour le moment.",
+  "archiveAccountForgetHandle": "Oublier @{handle}"
 }
