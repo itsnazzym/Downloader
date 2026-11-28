@@ -559,6 +559,86 @@ void main() {
   );
 
   test(
+    'a refused answer from one browser leaves the request open for another',
+    () async {
+      final inbox1 = <Map<String, dynamic>>[];
+      final inbox2 = <Map<String, dynamic>>[];
+      final ws1 = await connect();
+      final ws2 = await connect();
+      ws1.listen(
+        (e) => inbox1.add(jsonDecode(e as String) as Map<String, dynamic>),
+      );
+      ws2.listen(
+        (e) => inbox2.add(jsonDecode(e as String) as Map<String, dynamic>),
+      );
+
+      Future<Map<String, dynamic>> next(
+        List<Map<String, dynamic>> inbox,
+        String type,
+      ) async {
+        for (var i = 0; i < 100; i++) {
+          final found = inbox.indexWhere((m) => m['type'] == type);
+          if (found >= 0) return inbox.removeAt(found);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        fail('no $type received');
+      }
+
+      for (final ws in [ws1, ws2]) {
+        ws.add(
+          jsonEncode({
+            'type': 'HELLO',
+            'token': expectedToken,
+            'version': '2.1.0',
+          }),
+        );
+      }
+      await next(inbox1, 'HELLO_OK');
+      await next(inbox2, 'HELLO_OK');
+
+      Map<String, dynamic> sync(String handle, {int? requestId}) => {
+        'type': 'TIKTOK_COLLECTIONS_SYNC',
+        'accountHandle': handle,
+        if (requestId != null) 'requestId': requestId,
+        'collections': [
+          {
+            'id': 'collection-humour',
+            'name': 'Humour',
+            'declaredTotal': 1,
+            'videoIds': ['7123456789'],
+            'complete': true,
+          },
+        ],
+        'collectionListComplete': true,
+      };
+
+      // The first sync ties the lone account to @first.tv.
+      ws1.add(jsonEncode(sync('first.tv')));
+      expect((await next(inbox1, 'TIKTOK_COLLECTIONS_SYNC_ACK'))['ok'], isTrue);
+
+      // The app asks every browser; the first one to answer is the wrong one.
+      container.read(tikTokArchiveProvider.notifier).triggerExtensionSync();
+      final request = await next(inbox1, 'REQUEST_TIKTOK_COLLECTIONS_SYNC');
+      final requestId = request['requestId'] as int;
+      ws1.add(jsonEncode(sync('second.tv', requestId: requestId)));
+      final refused = await next(inbox1, 'TIKTOK_COLLECTIONS_SYNC_ACK');
+      expect(refused['error'], 'account_mismatch');
+
+      // The right browser still gets its answer applied.
+      await next(inbox2, 'REQUEST_TIKTOK_COLLECTIONS_SYNC');
+      ws2.add(jsonEncode(sync('first.tv', requestId: requestId)));
+      final accepted = await next(inbox2, 'TIKTOK_COLLECTIONS_SYNC_ACK');
+      expect(accepted['ok'], isTrue);
+
+      container
+          .read(tikTokArchiveProvider.notifier)
+          .setExtensionSyncResult(ok: true, message: 'done');
+      await ws1.close();
+      await ws2.close();
+    },
+  );
+
+  test(
     'TikTok sync waits for another browser after one reports no tab',
     () async {
       final firstBrowser = await connect();

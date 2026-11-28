@@ -249,25 +249,41 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       (requestId == null ? null : _syncAccounts.remove(requestId)) ??
       _activeId;
 
-  /// Lets a sync through only when its TikTok session is the bound account's
-  /// (a session without a known handle is accepted, as old extensions send
-  /// none). An account with no handle yet takes the session's, unless another
-  /// account already owns it.
-  Future<void> _checkSyncAccount(String accountId, String? sessionHandle) async {
+  /// Why a sync from [sessionHandle] must not touch [accountId]: its TikTok
+  /// session is another account's. A session without a known handle is accepted
+  /// (old extensions send none); an account with no handle yet accepts any
+  /// handle no other account owns.
+  TikTokAccountMismatch? _mismatchFor(String accountId, String? sessionHandle) {
     final handle = normalizeTikTokHandle(sessionHandle);
-    if (handle == null) return;
+    if (handle == null) return null;
     final account = state.accounts.where((a) => a.id == accountId).firstOrNull;
-    if (account == null) return;
+    if (account == null) return null;
     final mismatch = TikTokAccountMismatch(
       sessionHandle: handle,
       accountName: account.displayName,
     );
-    if (account.handle != null) {
-      if (account.handle != handle) throw mismatch;
-      return;
-    }
-    if (state.accounts.any((a) => a.handle == handle)) throw mismatch;
-    await _rememberHandle(accountId, handle);
+    if (account.handle != null) return account.handle == handle ? null : mismatch;
+    return state.accounts.any((a) => a.handle == handle) ? mismatch : null;
+  }
+
+  /// Checks, without changing anything, that an answer to [requestId] comes
+  /// from the TikTok session of the account the request was started for.
+  /// Throws [TikTokAccountMismatch] otherwise.
+  Future<void> checkSyncSession(int? requestId, String? sessionHandle) async {
+    await initialized;
+    final accountId = requestId == null
+        ? _activeId
+        : _syncAccounts[requestId] ?? _activeId;
+    final mismatch = _mismatchFor(accountId, sessionHandle);
+    if (mismatch != null) throw mismatch;
+  }
+
+  /// [checkSyncSession] for the answer being applied, then ties an account
+  /// with no handle yet to the session's.
+  Future<void> _checkSyncAccount(String accountId, String? sessionHandle) async {
+    final mismatch = _mismatchFor(accountId, sessionHandle);
+    if (mismatch != null) throw mismatch;
+    await _rememberHandle(accountId, sessionHandle);
   }
 
   /// The repository of one account. Non-production repositories (tests,
