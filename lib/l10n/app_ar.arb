@@ -2115,5 +2115,7 @@
   "blockedOriginsTitle": "المصادر المحظورة",
   "unblockOrigin": "إلغاء الحظر",
   "manualTokenAdvanced": "متقدم: الرمز اليدوي",
-  "unknownBrowser": "متصفح"
+  "unknownBrowser": "متصفح",
+  "archiveAccountDefaultName": "حسابي",
+  "archiveAccountDefaultNameN": "حساب {n}"
 }

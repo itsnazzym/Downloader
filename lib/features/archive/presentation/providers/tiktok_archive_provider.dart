@@ -2,15 +2,20 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
+import 'dart:ui' show Locale;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/entities/tiktok_archive_account.dart';
 import '../../domain/entities/tiktok_archive_catalog.dart';
 import '../../domain/entities/tiktok_classification_report.dart';
 import '../../domain/repositories/i_tiktok_archive_repository.dart';
+import '../../data/datasources/tiktok_account_store.dart';
 import '../../data/repositories/tiktok_archive_repository_impl.dart';
 import '../../data/services/tiktok_collection_reconciliation_service.dart';
 import '../../../downloader/presentation/providers/downloader_provider.dart';
 import '../../../../core/logger/logger_service.dart';
+import '../../../../core/providers/settings_provider.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/services/local_server_service.dart';
 import '../../../../core/download/tiktok_video_url.dart';
 import '../../../../core/download/download_file_resolver.dart';
@@ -23,6 +28,33 @@ enum TikTokStatusFilter { all, favoritesOnly, likesOnly }
 enum TikTokViewMode { hub, collections, list }
 
 enum TikTokSyncStatus { idle, waiting, complete, partial, failed }
+
+/// Outcome of creating, renaming or deleting an account.
+enum AccountEditResult {
+  ok,
+  emptyName,
+  duplicateName,
+  lastAccount,
+  unknown,
+
+  /// The account registry could not be loaded (or showcase mode): accounts
+  /// cannot be managed because they could not be saved.
+  unavailable,
+}
+
+/// An import whose target account is ambiguous: the UI asks once, then calls
+/// [TikTokArchiveNotifier.resolvePendingImport].
+@immutable
+class PendingImport {
+  const PendingImport({
+    required this.path,
+    required this.handle,
+    required this.announce,
+  });
+  final String path;
+  final String? handle;
+  final bool announce;
+}
 
 @immutable
 class TikTokArchiveFilter {
@@ -73,6 +105,9 @@ class TikTokArchiveState {
   final TikTokViewMode viewMode;
   final TikTokSyncStatus syncStatus;
   final String? syncMessage;
+  final List<TikTokArchiveAccount> accounts;
+  final String? activeAccountId;
+  final PendingImport? pendingImport;
 
   const TikTokArchiveState({
     this.isLoading = false,
@@ -87,7 +122,17 @@ class TikTokArchiveState {
     this.viewMode = TikTokViewMode.hub,
     this.syncStatus = TikTokSyncStatus.idle,
     this.syncMessage,
+    this.accounts = const [],
+    this.activeAccountId,
+    this.pendingImport,
   });
+
+  TikTokArchiveAccount? get activeAccount {
+    for (final account in accounts) {
+      if (account.id == activeAccountId) return account;
+    }
+    return null;
+  }
 
   bool get hasCatalog => catalog != null && catalog!.videos.isNotEmpty;
 
@@ -105,6 +150,10 @@ class TikTokArchiveState {
     TikTokSyncStatus? syncStatus,
     String? syncMessage,
     bool clearSyncMessage = false,
+    List<TikTokArchiveAccount>? accounts,
+    String? activeAccountId,
+    PendingImport? pendingImport,
+    bool clearPendingImport = false,
   }) {
     return TikTokArchiveState(
       isLoading: isLoading ?? this.isLoading,
@@ -119,6 +168,11 @@ class TikTokArchiveState {
       viewMode: viewMode ?? this.viewMode,
       syncStatus: syncStatus ?? this.syncStatus,
       syncMessage: clearSyncMessage ? null : syncMessage ?? this.syncMessage,
+      accounts: accounts ?? this.accounts,
+      activeAccountId: activeAccountId ?? this.activeAccountId,
+      pendingImport: clearPendingImport
+          ? null
+          : pendingImport ?? this.pendingImport,
     );
   }
 }
@@ -128,6 +182,10 @@ final tikTokArchiveRepositoryProvider = Provider<ITikTokArchiveRepository>((
 ) {
   return TikTokArchiveRepositoryImpl();
 });
+
+final tikTokAccountStoreProvider = Provider<TikTokAccountStore>(
+  (ref) => TikTokAccountStore(),
+);
 
 final tikTokArchiveProvider =
     StateNotifierProvider<TikTokArchiveNotifier, TikTokArchiveState>((ref) {
@@ -153,6 +211,206 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
 
   late final Future<void> initialized;
 
+  /// False when the registry could not be loaded (or in showcase mode): one
+  /// in-memory account reads the repository as is and cannot be managed.
+  bool _registryAvailable = false;
+
+  /// Only the first account may recover memberships from an old install.
+  String? _legacyRecoveryAccountId;
+
+  String get _activeId =>
+      state.activeAccountId ?? TikTokAccountStore.legacyAccountId;
+
+  /// The repository of one account. Non-production repositories (tests,
+  /// showcase) are single-account.
+  /// shortcut: the `is` check keeps every existing fake working, upgrade if a
+  /// multi-account fake is ever needed.
+  ITikTokArchiveRepository _repoFor(String accountId) {
+    final repository = _repository;
+    if (repository is! TikTokArchiveRepositoryImpl) return repository;
+    return repository.forAccount(
+      accountId,
+      recoverLegacy: accountId == _legacyRecoveryAccountId,
+    );
+  }
+
+  String _defaultAccountName(int number) {
+    var code = 'fr';
+    try {
+      code = _ref.read(settingsProvider).locale;
+    } catch (_) {
+      // Settings not ready (tests): French, like the rest of the archive copy.
+    }
+    AppLocalizations l10n;
+    try {
+      l10n = lookupAppLocalizations(Locale(code));
+    } catch (_) {
+      l10n = lookupAppLocalizations(const Locale('fr'));
+    }
+    return number <= 1
+        ? l10n.archiveAccountDefaultName
+        : l10n.archiveAccountDefaultNameN(number);
+  }
+
+  Future<void> _loadAccounts() async {
+    try {
+      final registry = await _ref
+          .read(tikTokAccountStoreProvider)
+          .load(defaultName: _defaultAccountName(1));
+      _registryAvailable = true;
+      _legacyRecoveryAccountId = registry.accounts.first.id;
+      state = state.copyWith(
+        accounts: registry.accounts,
+        activeAccountId: registry.activeId,
+      );
+    } catch (e) {
+      LoggerService.w('TikTok accounts unavailable, using one account: $e');
+      _legacyRecoveryAccountId = TikTokAccountStore.legacyAccountId;
+      state = state.copyWith(
+        accounts: [
+          TikTokArchiveAccount(
+            id: TikTokAccountStore.legacyAccountId,
+            displayName: _defaultAccountName(1),
+          ),
+        ],
+        activeAccountId: TikTokAccountStore.legacyAccountId,
+      );
+    }
+  }
+
+  Future<void> _saveRegistry(
+    List<TikTokArchiveAccount> accounts,
+    String activeId,
+  ) {
+    return _ref
+        .read(tikTokAccountStoreProvider)
+        .save(TikTokAccountRegistry(activeId: activeId, accounts: accounts));
+  }
+
+  /// The catalog of [accountId]: the displayed one when it is the active
+  /// account, else the saved one.
+  Future<TikTokArchiveCatalog> _catalogOf(String accountId) async {
+    if (accountId == _activeId && state.catalog != null) return state.catalog!;
+    return await _repoFor(accountId).getCachedCatalog() ??
+        TikTokArchiveCatalog.empty;
+  }
+
+  /// Saves [catalog] to [accountId] and, only when that account is still the
+  /// one on screen, shows it.
+  Future<void> _commitCatalog(
+    String accountId,
+    TikTokArchiveCatalog catalog,
+  ) async {
+    if (accountId == _activeId) state = state.copyWith(catalog: catalog);
+    await _repoFor(accountId).saveCatalog(catalog);
+  }
+
+  @visibleForTesting
+  Future<void> debugCommitCatalog(String id, TikTokArchiveCatalog c) =>
+      _commitCatalog(id, c);
+
+  TikTokArchiveCatalog _prepareLoaded(TikTokArchiveCatalog cached) =>
+      _repairSyncedCollections(_purgeUnavailable(cached));
+
+  TikTokViewMode _viewModeFor(TikTokArchiveCatalog catalog) =>
+      catalog.collections.any((c) => c.videoCount > 0)
+      ? TikTokViewMode.collections
+      : TikTokViewMode.hub;
+
+  /// Shows [accountId] with its [catalog]: filters, selection and any pending
+  /// import prompt belong to the previous account and are dropped.
+  void _showAccount(
+    List<TikTokArchiveAccount> accounts,
+    String accountId,
+    TikTokArchiveCatalog catalog,
+  ) {
+    state = state.copyWith(
+      accounts: accounts,
+      activeAccountId: accountId,
+      catalog: catalog,
+      filter: const TikTokArchiveFilter(),
+      selectedIds: const {},
+      viewMode: _viewModeFor(catalog),
+      clearPendingImport: true,
+    );
+  }
+
+  AccountEditResult? _nameProblem(String name, {String? exceptId}) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return AccountEditResult.emptyName;
+    final taken = state.accounts.any(
+      (a) =>
+          a.id != exceptId &&
+          a.displayName.trim().toLowerCase() == trimmed.toLowerCase(),
+    );
+    return taken ? AccountEditResult.duplicateName : null;
+  }
+
+  /// Creates an account, makes it the active one, and shows its empty list.
+  Future<AccountEditResult> createAccount(String name, {String? handle}) async {
+    if (!_registryAvailable) return AccountEditResult.unavailable;
+    final problem = _nameProblem(name);
+    if (problem != null) return problem;
+    final account = TikTokArchiveAccount(
+      id: TikTokAccountStore.newId(),
+      displayName: name.trim(),
+      handle: normalizeTikTokHandle(handle),
+    );
+    final accounts = [...state.accounts, account];
+    await _saveRegistry(accounts, account.id);
+    _showAccount(accounts, account.id, TikTokArchiveCatalog.empty);
+    return AccountEditResult.ok;
+  }
+
+  Future<AccountEditResult> renameAccount(String id, String name) async {
+    if (!_registryAvailable) return AccountEditResult.unavailable;
+    if (!state.accounts.any((a) => a.id == id)) {
+      return AccountEditResult.unknown;
+    }
+    final problem = _nameProblem(name, exceptId: id);
+    if (problem != null) return problem;
+    final accounts = [
+      for (final a in state.accounts)
+        a.id == id ? a.copyWith(displayName: name.trim()) : a,
+    ];
+    await _saveRegistry(accounts, _activeId);
+    state = state.copyWith(accounts: accounts);
+    return AccountEditResult.ok;
+  }
+
+  Future<TikTokArchiveCatalog> _loadForDisplay(String accountId) async {
+    final cached = await _repoFor(accountId).getCachedCatalog();
+    return cached == null ? TikTokArchiveCatalog.empty : _prepareLoaded(cached);
+  }
+
+  Future<void> switchAccount(String id) async {
+    if (!_registryAvailable || id == _activeId) return;
+    if (!state.accounts.any((a) => a.id == id)) return;
+    final catalog = await _loadForDisplay(id);
+    await _saveRegistry(state.accounts, id);
+    _showAccount(state.accounts, id, catalog);
+  }
+
+  /// Permanently removes an account, its catalog and its backups.
+  Future<AccountEditResult> deleteAccount(String id) async {
+    if (!_registryAvailable) return AccountEditResult.unavailable;
+    if (!state.accounts.any((a) => a.id == id)) {
+      return AccountEditResult.unknown;
+    }
+    if (state.accounts.length <= 1) return AccountEditResult.lastAccount;
+    final remaining = state.accounts.where((a) => a.id != id).toList();
+    final wasActive = id == _activeId;
+    final nextActive = wasActive ? remaining.first.id : _activeId;
+    await _saveRegistry(remaining, nextActive);
+    await _ref.read(tikTokAccountStoreProvider).deleteAccountFiles(id);
+    if (wasActive) {
+      _showAccount(remaining, nextActive, await _loadForDisplay(nextActive));
+    } else {
+      state = state.copyWith(accounts: remaining);
+    }
+    return AccountEditResult.ok;
+  }
+
   TikTokArchiveNotifier(this._repository, this._ref)
     : super(const TikTokArchiveState()) {
     initialized = _init();
@@ -169,6 +427,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       state = state.copyWith(
         catalog: createShowcaseArchive(),
         viewMode: TikTokViewMode.list,
+        accounts: const [
+          TikTokArchiveAccount(id: 'showcase', displayName: 'TapLoad'),
+        ],
+        activeAccountId: 'showcase',
       );
       return;
     }
@@ -176,13 +438,13 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     try {
       final cacheService = _ref.read(tiktokVideoCacheServiceProvider);
       await cacheService.getCacheDirectory();
+      await _loadAccounts();
 
-      final cached = await _repository.getCachedCatalog();
+      final cached = await _repoFor(_activeId).getCachedCatalog();
       if (cached != null && cached.videos.isNotEmpty) {
-        var processed = _purgeUnavailable(cached);
-        processed = _repairSyncedCollections(processed);
+        final processed = _prepareLoaded(cached);
         if (processed != cached) {
-          unawaited(_repository.saveCatalog(processed));
+          unawaited(_repoFor(_activeId).saveCatalog(processed));
         }
         state = state.copyWith(catalog: processed);
         final hasMapped = processed.collections.any((c) => c.videoCount > 0);
@@ -196,10 +458,14 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
         }
       }
 
-      // Auto-discover typical user export if cached is not yet saved or needs mapping
+      // Auto-discover typical user export if cached is not yet saved or needs
+      // mapping. Only for a lone account with no known handle: with several
+      // accounts the export owner is unknown, so nothing is guessed.
       const defaultPath =
           r'C:\Users\entre\Downloads\tiktok_data\user_data_tiktok.json';
-      if (File(defaultPath).existsSync()) {
+      if (state.accounts.length == 1 &&
+          state.activeAccount?.handle == null &&
+          File(defaultPath).existsSync()) {
         await importFromPath(defaultPath, announce: false);
         return;
       }
@@ -275,12 +541,12 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
 
   Future<void> purgeUnavailableVideos() async {
     if (_ref.read(showcaseModeProvider)) return;
+    final accountId = _activeId;
     final current = state.catalog;
     if (current == null) return;
     final cleaned = _purgeUnavailable(current);
     if (cleaned.videos.length != current.videos.length) {
-      state = state.copyWith(catalog: cleaned);
-      await _repository.saveCatalog(cleaned);
+      await _commitCatalog(accountId, cleaned);
       LoggerService.i(
         'Purged ${current.videos.length - cleaned.videos.length} unavailable videos from TikTok catalog.',
       );
@@ -297,17 +563,20 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     if (_ref.read(showcaseModeProvider)) return;
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
-      final rawCatalog = await _repository.importFromFile(filePath);
+      final accountId = _activeId;
+      final rawCatalog = await _repoFor(accountId).importFromFile(filePath);
       final catalog = _purgeUnavailable(rawCatalog);
       if (catalog.videos.length != rawCatalog.videos.length) {
-        unawaited(_repository.saveCatalog(catalog));
+        unawaited(_repoFor(accountId).saveCatalog(catalog));
       }
-      state = state.copyWith(
-        isLoading: false,
-        catalog: catalog,
-        selectedIds: {},
-        viewMode: TikTokViewMode.collections,
-      );
+      state = accountId == _activeId
+          ? state.copyWith(
+              isLoading: false,
+              catalog: catalog,
+              selectedIds: {},
+              viewMode: TikTokViewMode.collections,
+            )
+          : state.copyWith(isLoading: false);
       if (announce) _reportImport(catalog);
     } catch (e, st) {
       LoggerService.e(
@@ -442,10 +711,8 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     required bool collectionListComplete,
   }) async {
     await initialized;
-    final catalog =
-        state.catalog ??
-        await _repository.getCachedCatalog() ??
-        TikTokArchiveCatalog.empty;
+    final accountId = _activeId;
+    final catalog = await _catalogOf(accountId);
     final result = await compute(_reconcileCollectionSyncInBackground, {
       'catalog': catalog.toJson(),
       'snapshots': snapshots.map((snapshot) => snapshot.toJson()).toList(),
@@ -454,8 +721,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final updatedCatalog = TikTokArchiveCatalog.fromJson(
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
-    state = state.copyWith(catalog: updatedCatalog);
-    await _repository.saveCatalog(updatedCatalog);
+    await _commitCatalog(accountId, updatedCatalog);
     return result['incompleteCollections'] as int? ?? 0;
   }
 
@@ -465,10 +731,8 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     Map<String, int>? collectionTotals,
   }) async {
     await initialized;
-    final catalog =
-        state.catalog ??
-        await _repository.getCachedCatalog() ??
-        TikTokArchiveCatalog.empty;
+    final accountId = _activeId;
+    final catalog = await _catalogOf(accountId);
     final result = await compute(_mutateCollectionCatalogInBackground, {
       'operation': 'add_mapping_suggestions',
       'catalog': catalog.toJson(),
@@ -478,17 +742,14 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final updatedCatalog = TikTokArchiveCatalog.fromJson(
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
-    state = state.copyWith(catalog: updatedCatalog);
-    await _repository.saveCatalog(updatedCatalog);
+    await _commitCatalog(accountId, updatedCatalog);
   }
 
   /// Applies only the suggestions selected by the user in the grouped review.
   Future<void> applyCollectionSuggestions(Set<String> suggestionKeys) async {
     await initialized;
-    final catalog =
-        state.catalog ??
-        await _repository.getCachedCatalog() ??
-        TikTokArchiveCatalog.empty;
+    final accountId = _activeId;
+    final catalog = await _catalogOf(accountId);
     final result = await compute(_mutateCollectionCatalogInBackground, {
       'operation': 'apply_suggestions',
       'catalog': catalog.toJson(),
@@ -497,13 +758,13 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final updatedCatalog = TikTokArchiveCatalog.fromJson(
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
-    state = state.copyWith(catalog: updatedCatalog);
-    await _repository.saveCatalog(updatedCatalog);
+    await _commitCatalog(accountId, updatedCatalog);
   }
 
   /// Resets a collection's confirmed memberships to unclassified favorites.
   Future<void> resetCollectionToUnclassified(String collectionKey) async {
     await initialized;
+    final accountId = _activeId;
     final catalog = state.catalog;
     if (catalog == null) return;
     final result = await compute(_mutateCollectionCatalogInBackground, {
@@ -514,8 +775,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final updatedCatalog = TikTokArchiveCatalog.fromJson(
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
-    state = state.copyWith(catalog: updatedCatalog);
-    await _repository.saveCatalog(updatedCatalog);
+    await _commitCatalog(accountId, updatedCatalog);
     LoggerService.i(
       'Reset collection "$collectionKey" to unclassified favorites',
     );
@@ -525,6 +785,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   /// Videos are preserved but no longer assigned to this collection.
   Future<void> deleteCollection(String collectionKey) async {
     await initialized;
+    final accountId = _activeId;
     final catalog = state.catalog;
     if (catalog == null) return;
     final result = await compute(_mutateCollectionCatalogInBackground, {
@@ -535,14 +796,15 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     final updatedCatalog = TikTokArchiveCatalog.fromJson(
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
-    final isSelected = state.filter.selectedCollection == collectionKey;
-    state = state.copyWith(
-      catalog: updatedCatalog,
-      filter: isSelected
-          ? state.filter.copyWith(selectedCollection: () => null)
-          : state.filter,
-    );
-    await _repository.saveCatalog(updatedCatalog);
+    final isSelected =
+        accountId == _activeId &&
+        state.filter.selectedCollection == collectionKey;
+    if (isSelected) {
+      state = state.copyWith(
+        filter: state.filter.copyWith(selectedCollection: () => null),
+      );
+    }
+    await _commitCatalog(accountId, updatedCatalog);
     LoggerService.i('Deleted collection "$collectionKey" permanently');
   }
 
@@ -567,6 +829,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   Future<({int videosRemoved, int filesDeleted, int keptShared})>
   purgeCollections(Set<String> collectionKeys) async {
     await initialized;
+    final accountId = _activeId;
     final catalog = state.catalog;
     if (catalog == null || collectionKeys.isEmpty) {
       return (videosRemoved: 0, filesDeleted: 0, keptShared: 0);
@@ -586,13 +849,14 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       await _ref.read(downloadListProvider.notifier).deleteDownloads(rows);
     }
     final selected = state.filter.selectedCollection;
-    state = state.copyWith(
-      catalog: updatedCatalog,
-      filter: selected != null && collectionKeys.contains(selected)
-          ? state.filter.copyWith(selectedCollection: () => null)
-          : state.filter,
-    );
-    await _repository.saveCatalog(updatedCatalog);
+    if (accountId == _activeId &&
+        selected != null &&
+        collectionKeys.contains(selected)) {
+      state = state.copyWith(
+        filter: state.filter.copyWith(selectedCollection: () => null),
+      );
+    }
+    await _commitCatalog(accountId, updatedCatalog);
     LoggerService.i(
       'Purged ${collectionKeys.length} collections: '
       '${removedIds.length} videos, ${rows.length} files',
@@ -788,6 +1052,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     List<TikTokArchiveItem> items, {
     bool audioOnly = false,
   }) async {
+    final accountId = _activeId;
     final cacheService = _ref.read(tiktokVideoCacheServiceProvider);
     await cacheService.getCacheDirectory();
 
@@ -847,22 +1112,23 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     } finally {
       _batchStopRequested = false;
       state = state.copyWith(isBatchDownloading: false);
-      if (skippedCount > 0) {
+      // Only while the account the batch started on is still on screen.
+      if (skippedCount > 0 && accountId == _activeId) {
         final catalog = state.catalog;
         if (catalog != null) {
           final purged = _purgeUnavailable(catalog);
-          if (purged != catalog) {
-            state = state.copyWith(catalog: purged);
-            unawaited(_repository.saveCatalog(purged));
-          }
+          if (purged != catalog) unawaited(_commitCatalog(accountId, purged));
         }
       }
     }
   }
 
   Future<void> clearCatalog() async {
-    await _repository.clearCatalog();
-    state = const TikTokArchiveState();
+    await _repoFor(_activeId).clearCatalog();
+    state = TikTokArchiveState(
+      accounts: state.accounts,
+      activeAccountId: state.activeAccountId,
+    );
   }
 }
 

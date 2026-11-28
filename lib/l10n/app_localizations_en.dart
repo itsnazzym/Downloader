@@ -6504,4 +6504,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownBrowser => 'Browser';
+
+  @override
+  String get archiveAccountDefaultName => 'My account';
+
+  @override
+  String archiveAccountDefaultNameN(int n) {
+    return 'Account $n';
+  }
 }

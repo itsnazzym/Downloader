@@ -7,8 +7,22 @@ import '../services/tiktok_archive_merger.dart';
 class TikTokArchiveRepositoryImpl implements ITikTokArchiveRepository {
   final TikTokArchiveStorage _storage;
 
-  TikTokArchiveRepositoryImpl({TikTokArchiveStorage? storage})
-      : _storage = storage ?? TikTokArchiveStorage();
+  TikTokArchiveRepositoryImpl({
+    TikTokArchiveStorage? storage,
+    this.recoverLegacy = true,
+  }) : _storage = storage ?? TikTokArchiveStorage();
+
+  /// Old-install recovery feeds only the first account: a later account must
+  /// never receive another account's videos.
+  final bool recoverLegacy;
+
+  TikTokArchiveRepositoryImpl forAccount(
+    String accountId, {
+    required bool recoverLegacy,
+  }) => TikTokArchiveRepositoryImpl(
+    storage: _storage.forAccount(accountId),
+    recoverLegacy: recoverLegacy,
+  );
 
   static const _merger = TikTokArchiveMerger();
 
@@ -23,7 +37,9 @@ class TikTokArchiveRepositoryImpl implements ITikTokArchiveRepository {
         current.videos.any((video) => video.collectionIds.isNotEmpty)) {
       return current;
     }
-    final legacy = await _storage.loadLegacyCatalogs();
+    final legacy = recoverLegacy
+        ? await _storage.loadLegacyCatalogs()
+        : const <TikTokArchiveCatalog>[];
     if (legacy.isEmpty) return current;
     final recovered = current == null
         ? _merger.recoverLegacy(legacy.first, legacy.skip(1).toList()).catalog
@@ -47,7 +63,9 @@ class TikTokArchiveRepositoryImpl implements ITikTokArchiveRepository {
     final fresh = await TikTokArchiveParser.parseFromFile(filePath);
     final current = await _storage.loadCatalog();
     var merged = _merger.mergeExport(fresh, current);
-    final legacy = await _storage.loadLegacyCatalogs();
+    final legacy = recoverLegacy
+        ? await _storage.loadLegacyCatalogs()
+        : const <TikTokArchiveCatalog>[];
     if (legacy.isNotEmpty) {
       merged = _merger.recoverLegacy(merged, legacy).catalog;
     }

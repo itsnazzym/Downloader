@@ -10905,6 +10905,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browser'**
   String get unknownBrowser;
+
+  /// No description provided for @archiveAccountDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get archiveAccountDefaultName;
+
+  /// No description provided for @archiveAccountDefaultNameN.
+  ///
+  /// In en, this message translates to:
+  /// **'Account {n}'**
+  String archiveAccountDefaultNameN(int n);
 }
 
 class _AppLocalizationsDelegate

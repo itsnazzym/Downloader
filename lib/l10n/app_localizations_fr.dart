@@ -6583,4 +6583,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get unknownBrowser => 'Navigateur';
+
+  @override
+  String get archiveAccountDefaultName => 'Mon compte';
+
+  @override
+  String archiveAccountDefaultNameN(int n) {
+    return 'Compte $n';
+  }
 }

@@ -2517,5 +2517,8 @@
   "blockedOriginsTitle": "Blocked origins",
   "unblockOrigin": "Unblock",
   "manualTokenAdvanced": "Advanced: manual token",
-  "unknownBrowser": "Browser"
+  "unknownBrowser": "Browser",
+  "archiveAccountDefaultName": "My account",
+  "archiveAccountDefaultNameN": "Account {n}",
+  "@archiveAccountDefaultNameN": {"placeholders": {"n": {"type": "int"}}}
 }

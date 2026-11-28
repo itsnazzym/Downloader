@@ -18,6 +18,10 @@ class TikTokArchiveStorage {
   final Directory? _supportDirectory;
   final String? accountId;
 
+  /// Same app-data folder, another account.
+  TikTokArchiveStorage forAccount(String id) =>
+      TikTokArchiveStorage(supportDirectory: _supportDirectory, accountId: id);
+
   Future<Directory> _supportDir() async =>
       _supportDirectory ?? await getApplicationSupportDirectory();
 
