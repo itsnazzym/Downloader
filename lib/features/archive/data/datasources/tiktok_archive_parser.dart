@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
+import '../../domain/entities/tiktok_archive_account.dart';
 import '../../domain/entities/tiktok_archive_catalog.dart';
 
 /// High-performance asynchronous TikTok Archive JSON parser.
@@ -14,6 +15,33 @@ class TikTokArchiveParser {
   /// Parse TikTok export from raw string in a background isolate.
   static Future<TikTokArchiveCatalog> parseFromString(String jsonString) async {
     return compute(_parseJsonStringIsolate, jsonString);
+  }
+
+  /// The account's TikTok `userName` (normalized) when the export carries a
+  /// profile section, else null: a "Likes and Favorites"-only export has none.
+  static Future<String?> readHandleFromFile(String filePath) async {
+    return compute(_readHandleFileIsolate, filePath);
+  }
+
+  static Future<String?> readHandleFromString(String jsonString) async {
+    return compute(_readHandleStringIsolate, jsonString);
+  }
+
+  static String? _readHandleFileIsolate(String filePath) =>
+      _readHandleStringIsolate(File(filePath).readAsStringSync(encoding: utf8));
+
+  static String? _readHandleStringIsolate(String content) {
+    dynamic node = jsonDecode(content);
+    for (final key in const [
+      'Profile And Settings',
+      'Profile Info',
+      'ProfileMap',
+      'userName',
+    ]) {
+      if (node is! Map) return null;
+      node = node[key];
+    }
+    return node is String ? normalizeTikTokHandle(node) : null;
   }
 
   static TikTokArchiveCatalog _parseJsonFileIsolate(String filePath) {

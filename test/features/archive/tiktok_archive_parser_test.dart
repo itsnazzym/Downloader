@@ -91,4 +91,56 @@ void main() {
       expect(stopwatch.elapsedMilliseconds, lessThan(3000)); // Well under 3 seconds
     });
   });
+
+  group('TikTokArchiveParser.readHandle', () {
+    const fullExport = '''
+    {
+      "Profile And Settings": {
+        "Profile Info": {"ProfileMap": {"userName": " @Some.User "}}
+      },
+      "Likes and Favorites": {
+        "Favorite Videos": {"FavoriteVideoList": [
+          {"Date": "2026-09-02 21:00:03",
+           "Link": "https://www.tiktokv.com/share/video/7674494971336019232/"}
+        ]}
+      }
+    }
+    ''';
+
+    test('reads the normalized userName of a full export', () async {
+      expect(
+        await TikTokArchiveParser.readHandleFromString(fullExport),
+        'some.user',
+      );
+    });
+
+    test('is null for a Likes-and-Favorites-only export', () async {
+      expect(
+        await TikTokArchiveParser.readHandleFromString(
+          '{"Likes and Favorites": {}}',
+        ),
+        isNull,
+      );
+    });
+
+    test('is null when userName is not a string', () async {
+      expect(
+        await TikTokArchiveParser.readHandleFromString(
+          '{"Profile And Settings": {"Profile Info": {"ProfileMap": {"userName": 5}}}}',
+        ),
+        isNull,
+      );
+    });
+
+    test('readHandleFromFile reads from disk and parsing ignores the profile',
+        () async {
+      final file = File(
+        '${Directory.systemTemp.createTempSync('handle_').path}/export.json',
+      )..writeAsStringSync(fullExport);
+      addTearDown(() => file.parent.deleteSync(recursive: true));
+      expect(await TikTokArchiveParser.readHandleFromFile(file.path), 'some.user');
+      final catalog = await TikTokArchiveParser.parseFromFile(file.path);
+      expect(catalog.totalFavorites, 1);
+    });
+  });
 }
