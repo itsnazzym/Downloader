@@ -2537,5 +2537,18 @@
   "archiveAccountLastOne": "The last account cannot be deleted.",
   "archiveAccountUnavailable": "Accounts are not available right now.",
   "archiveAccountForgetHandle": "Forget @{handle}",
-  "@archiveAccountForgetHandle": {"placeholders": {"handle": {"type": "String"}}}
+  "@archiveAccountForgetHandle": {"placeholders": {"handle": {"type": "String"}}},
+  "settingsDocs": "Docs",
+  "docsStepCount": "{count, plural, =1{{count} step} other{{count} steps}}",
+  "@docsStepCount": {"placeholders": {"count": {"type": "int"}}},
+  "docsStepOf": "Step {current} of {total}",
+  "@docsStepOf": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "docsPrevious": "Previous",
+  "docsNext": "Next",
+  "docsDone": "Done",
+  "docsAllTutorials": "All tutorials",
+  "docsCategoryExtension": "Browser extension",
+  "docsCategoryTiktok": "TikTok",
+  "docsCategoryDevices": "Devices",
+  "docsCategoryAdvanced": "Advanced"
 }

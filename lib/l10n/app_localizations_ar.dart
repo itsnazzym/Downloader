@@ -6561,4 +6561,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String archiveAccountForgetHandle(String handle) {
     return 'نسيان @$handle';
   }
+
+  @override
+  String get settingsDocs => 'الدليل';
+
+  @override
+  String docsStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطوة',
+      many: '$count خطوة',
+      few: '$count خطوات',
+      two: 'خطوتان',
+      one: 'خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docsStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get docsPrevious => 'السابق';
+
+  @override
+  String get docsNext => 'التالي';
+
+  @override
+  String get docsDone => 'إنهاء';
+
+  @override
+  String get docsAllTutorials => 'كل الدروس';
+
+  @override
+  String get docsCategoryExtension => 'إضافة المتصفح';
+
+  @override
+  String get docsCategoryTiktok => 'تيك توك';
+
+  @override
+  String get docsCategoryDevices => 'الأجهزة';
+
+  @override
+  String get docsCategoryAdvanced => 'متقدم';
 }

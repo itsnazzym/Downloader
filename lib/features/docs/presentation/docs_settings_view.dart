@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:tapload/features/docs/domain/doc_catalog.dart';
+import 'package:tapload/features/docs/domain/doc_model.dart';
+
+import 'docs_home.dart';
+import 'docs_reader.dart';
+
+/// The settings page « Docs »: the hub of tutorials, or one tutorial's
+/// step-by-step reader. [tutorialId] (the `?t=` of the route) opens a
+/// tutorial directly; an unknown id, or one not offered on this platform,
+/// shows the hub.
+class DocsSettingsView extends StatefulWidget {
+  const DocsSettingsView({
+    super.key,
+    this.tutorialId,
+    this.tutorials,
+    this.platform,
+  });
+
+  final String? tutorialId;
+
+  /// Defaults to [docTutorials]; tests inject their own.
+  final List<DocTutorial>? tutorials;
+
+  /// Defaults to [currentDocPlatform].
+  final DocPlatform? platform;
+
+  @override
+  State<DocsSettingsView> createState() => _DocsSettingsViewState();
+}
+
+class _DocsSettingsViewState extends State<DocsSettingsView> {
+  String? _openId;
+
+  @override
+  void initState() {
+    super.initState();
+    _openId = widget.tutorialId;
+  }
+
+  @override
+  void didUpdateWidget(DocsSettingsView old) {
+    super.didUpdateWidget(old);
+    if (old.tutorialId != widget.tutorialId) _openId = widget.tutorialId;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final platform = widget.platform ?? currentDocPlatform();
+    final available = [
+      for (final t in widget.tutorials ?? docTutorials)
+        if (t.availableOn(platform)) t,
+    ];
+    DocTutorial? open;
+    for (final t in available) {
+      if (t.id == _openId) open = t;
+    }
+    if (open != null) {
+      return DocsReader(
+        key: ValueKey(open.id),
+        tutorial: open,
+        onClose: () => setState(() => _openId = null),
+      );
+    }
+    return DocsHome(
+      tutorials: available,
+      onOpen: (t) => setState(() => _openId = t.id),
+    );
+  }
+}

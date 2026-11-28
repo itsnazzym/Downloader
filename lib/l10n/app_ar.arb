@@ -2131,5 +2131,16 @@
   "archiveAccountNameTaken": "يوجد حساب بهذا الاسم بالفعل.",
   "archiveAccountLastOne": "لا يمكن حذف الحساب الأخير.",
   "archiveAccountUnavailable": "الحسابات غير متاحة حاليًا.",
-  "archiveAccountForgetHandle": "نسيان @{handle}"
+  "archiveAccountForgetHandle": "نسيان @{handle}",
+  "settingsDocs": "الدليل",
+  "docsStepCount": "{count, plural, =1{خطوة واحدة} =2{خطوتان} few{{count} خطوات} many{{count} خطوة} other{{count} خطوة}}",
+  "docsStepOf": "الخطوة {current} من {total}",
+  "docsPrevious": "السابق",
+  "docsNext": "التالي",
+  "docsDone": "إنهاء",
+  "docsAllTutorials": "كل الدروس",
+  "docsCategoryExtension": "إضافة المتصفح",
+  "docsCategoryTiktok": "تيك توك",
+  "docsCategoryDevices": "الأجهزة",
+  "docsCategoryAdvanced": "متقدم"
 }

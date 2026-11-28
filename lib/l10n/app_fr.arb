@@ -2131,5 +2131,16 @@
   "archiveAccountNameTaken": "Un compte porte déjà ce nom.",
   "archiveAccountLastOne": "Impossible de supprimer le dernier compte.",
   "archiveAccountUnavailable": "Les comptes ne sont pas disponibles pour le moment.",
-  "archiveAccountForgetHandle": "Oublier @{handle}"
+  "archiveAccountForgetHandle": "Oublier @{handle}",
+  "settingsDocs": "Docs",
+  "docsStepCount": "{count, plural, =1{{count} étape} other{{count} étapes}}",
+  "docsStepOf": "Étape {current} sur {total}",
+  "docsPrevious": "Précédent",
+  "docsNext": "Suivant",
+  "docsDone": "Terminer",
+  "docsAllTutorials": "Tous les tutoriels",
+  "docsCategoryExtension": "Extension navigateur",
+  "docsCategoryTiktok": "TikTok",
+  "docsCategoryDevices": "Appareils",
+  "docsCategoryAdvanced": "Avancé"
 }

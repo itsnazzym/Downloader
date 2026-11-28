@@ -11001,6 +11001,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forget @{handle}'**
   String archiveAccountForgetHandle(String handle);
+
+  /// No description provided for @settingsDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs'**
+  String get settingsDocs;
+
+  /// No description provided for @docsStepCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} step} other{{count} steps}}'**
+  String docsStepCount(int count);
+
+  /// No description provided for @docsStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String docsStepOf(int current, int total);
+
+  /// No description provided for @docsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get docsPrevious;
+
+  /// No description provided for @docsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get docsNext;
+
+  /// No description provided for @docsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get docsDone;
+
+  /// No description provided for @docsAllTutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'All tutorials'**
+  String get docsAllTutorials;
+
+  /// No description provided for @docsCategoryExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser extension'**
+  String get docsCategoryExtension;
+
+  /// No description provided for @docsCategoryTiktok.
+  ///
+  /// In en, this message translates to:
+  /// **'TikTok'**
+  String get docsCategoryTiktok;
+
+  /// No description provided for @docsCategoryDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get docsCategoryDevices;
+
+  /// No description provided for @docsCategoryAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get docsCategoryAdvanced;
 }
 
 class _AppLocalizationsDelegate

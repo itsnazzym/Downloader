@@ -6643,4 +6643,47 @@ class AppLocalizationsFr extends AppLocalizations {
   String archiveAccountForgetHandle(String handle) {
     return 'Oublier @$handle';
   }
+
+  @override
+  String get settingsDocs => 'Docs';
+
+  @override
+  String docsStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '$count étape',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docsStepOf(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get docsPrevious => 'Précédent';
+
+  @override
+  String get docsNext => 'Suivant';
+
+  @override
+  String get docsDone => 'Terminer';
+
+  @override
+  String get docsAllTutorials => 'Tous les tutoriels';
+
+  @override
+  String get docsCategoryExtension => 'Extension navigateur';
+
+  @override
+  String get docsCategoryTiktok => 'TikTok';
+
+  @override
+  String get docsCategoryDevices => 'Appareils';
+
+  @override
+  String get docsCategoryAdvanced => 'Avancé';
 }
