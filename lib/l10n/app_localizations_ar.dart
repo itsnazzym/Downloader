@@ -6512,4 +6512,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String archiveAccountDefaultNameN(int n) {
     return 'حساب $n';
   }
+
+  @override
+  String get archiveAccountRename => 'إعادة تسمية الحساب';
+
+  @override
+  String get archiveAccountDelete => 'حذف الحساب';
+
+  @override
+  String get archiveAccountNew => 'حساب جديد';
+
+  @override
+  String get archiveAccountNameLabel => 'اسم الحساب';
+
+  @override
+  String get archiveAccountSwitch => 'تبديل الحساب';
+
+  @override
+  String archiveAccountDeleteConfirm(String name, int count) {
+    return 'حذف «$name» وفيديوهاته الـ $count؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String get archiveAccountPromptTitle => 'من أي حساب هذا الأرشيف؟';
+
+  @override
+  String archiveAccountPromptBodyHandle(String handle) {
+    return 'يشير الملف إلى @$handle الذي لا يطابق أيًا من حساباتك.';
+  }
+
+  @override
+  String get archiveAccountPromptBodyNoHandle =>
+      'لا يذكر الملف الحساب الذي ينتمي إليه على تيك توك.';
+
+  @override
+  String get archiveAccountNameEmpty => 'أعطِ الحساب اسمًا.';
+
+  @override
+  String get archiveAccountNameTaken => 'يوجد حساب بهذا الاسم بالفعل.';
+
+  @override
+  String get archiveAccountLastOne => 'لا يمكن حذف الحساب الأخير.';
+
+  @override
+  String get archiveAccountUnavailable => 'الحسابات غير متاحة حاليًا.';
 }

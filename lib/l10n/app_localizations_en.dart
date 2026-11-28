@@ -6512,4 +6512,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String archiveAccountDefaultNameN(int n) {
     return 'Account $n';
   }
+
+  @override
+  String get archiveAccountRename => 'Rename account';
+
+  @override
+  String get archiveAccountDelete => 'Delete account';
+
+  @override
+  String get archiveAccountNew => 'New account';
+
+  @override
+  String get archiveAccountNameLabel => 'Account name';
+
+  @override
+  String get archiveAccountSwitch => 'Switch account';
+
+  @override
+  String archiveAccountDeleteConfirm(String name, int count) {
+    return 'Delete \"$name\" and its $count videos? This cannot be undone.';
+  }
+
+  @override
+  String get archiveAccountPromptTitle => 'Which account is this archive from?';
+
+  @override
+  String archiveAccountPromptBodyHandle(String handle) {
+    return 'The file says @$handle, which matches none of your accounts.';
+  }
+
+  @override
+  String get archiveAccountPromptBodyNoHandle =>
+      'The file does not say which TikTok account it belongs to.';
+
+  @override
+  String get archiveAccountNameEmpty => 'Give the account a name.';
+
+  @override
+  String get archiveAccountNameTaken => 'An account already has this name.';
+
+  @override
+  String get archiveAccountLastOne => 'The last account cannot be deleted.';
+
+  @override
+  String get archiveAccountUnavailable =>
+      'Accounts are not available right now.';
 }

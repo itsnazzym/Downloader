@@ -6591,4 +6591,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String archiveAccountDefaultNameN(int n) {
     return 'Compte $n';
   }
+
+  @override
+  String get archiveAccountRename => 'Renommer le compte';
+
+  @override
+  String get archiveAccountDelete => 'Supprimer le compte';
+
+  @override
+  String get archiveAccountNew => 'Nouveau compte';
+
+  @override
+  String get archiveAccountNameLabel => 'Nom du compte';
+
+  @override
+  String get archiveAccountSwitch => 'Changer de compte';
+
+  @override
+  String archiveAccountDeleteConfirm(String name, int count) {
+    return 'Supprimer « $name » et ses $count vidéos ? Cette action est définitive.';
+  }
+
+  @override
+  String get archiveAccountPromptTitle =>
+      'De quel compte vient cette archive ?';
+
+  @override
+  String archiveAccountPromptBodyHandle(String handle) {
+    return 'Le fichier indique @$handle, qui ne correspond à aucun de tes comptes.';
+  }
+
+  @override
+  String get archiveAccountPromptBodyNoHandle =>
+      'Le fichier n\'indique pas à quel compte TikTok il appartient.';
+
+  @override
+  String get archiveAccountNameEmpty => 'Donne un nom au compte.';
+
+  @override
+  String get archiveAccountNameTaken => 'Un compte porte déjà ce nom.';
+
+  @override
+  String get archiveAccountLastOne =>
+      'Impossible de supprimer le dernier compte.';
+
+  @override
+  String get archiveAccountUnavailable =>
+      'Les comptes ne sont pas disponibles pour le moment.';
 }

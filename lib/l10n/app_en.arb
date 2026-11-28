@@ -2520,5 +2520,20 @@
   "unknownBrowser": "Browser",
   "archiveAccountDefaultName": "My account",
   "archiveAccountDefaultNameN": "Account {n}",
-  "@archiveAccountDefaultNameN": {"placeholders": {"n": {"type": "int"}}}
+  "@archiveAccountDefaultNameN": {"placeholders": {"n": {"type": "int"}}},
+  "archiveAccountRename": "Rename account",
+  "archiveAccountDelete": "Delete account",
+  "archiveAccountNew": "New account",
+  "archiveAccountNameLabel": "Account name",
+  "archiveAccountSwitch": "Switch account",
+  "archiveAccountDeleteConfirm": "Delete \"{name}\" and its {count} videos? This cannot be undone.",
+  "@archiveAccountDeleteConfirm": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "archiveAccountPromptTitle": "Which account is this archive from?",
+  "archiveAccountPromptBodyHandle": "The file says @{handle}, which matches none of your accounts.",
+  "@archiveAccountPromptBodyHandle": {"placeholders": {"handle": {"type": "String"}}},
+  "archiveAccountPromptBodyNoHandle": "The file does not say which TikTok account it belongs to.",
+  "archiveAccountNameEmpty": "Give the account a name.",
+  "archiveAccountNameTaken": "An account already has this name.",
+  "archiveAccountLastOne": "The last account cannot be deleted.",
+  "archiveAccountUnavailable": "Accounts are not available right now."
 }

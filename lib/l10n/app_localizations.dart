@@ -10917,6 +10917,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account {n}'**
   String archiveAccountDefaultNameN(int n);
+
+  /// No description provided for @archiveAccountRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename account'**
+  String get archiveAccountRename;
+
+  /// No description provided for @archiveAccountDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get archiveAccountDelete;
+
+  /// No description provided for @archiveAccountNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New account'**
+  String get archiveAccountNew;
+
+  /// No description provided for @archiveAccountNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get archiveAccountNameLabel;
+
+  /// No description provided for @archiveAccountSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch account'**
+  String get archiveAccountSwitch;
+
+  /// No description provided for @archiveAccountDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" and its {count} videos? This cannot be undone.'**
+  String archiveAccountDeleteConfirm(String name, int count);
+
+  /// No description provided for @archiveAccountPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which account is this archive from?'**
+  String get archiveAccountPromptTitle;
+
+  /// No description provided for @archiveAccountPromptBodyHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'The file says @{handle}, which matches none of your accounts.'**
+  String archiveAccountPromptBodyHandle(String handle);
+
+  /// No description provided for @archiveAccountPromptBodyNoHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'The file does not say which TikTok account it belongs to.'**
+  String get archiveAccountPromptBodyNoHandle;
+
+  /// No description provided for @archiveAccountNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the account a name.'**
+  String get archiveAccountNameEmpty;
+
+  /// No description provided for @archiveAccountNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already has this name.'**
+  String get archiveAccountNameTaken;
+
+  /// No description provided for @archiveAccountLastOne.
+  ///
+  /// In en, this message translates to:
+  /// **'The last account cannot be deleted.'**
+  String get archiveAccountLastOne;
+
+  /// No description provided for @archiveAccountUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts are not available right now.'**
+  String get archiveAccountUnavailable;
 }
 
 class _AppLocalizationsDelegate

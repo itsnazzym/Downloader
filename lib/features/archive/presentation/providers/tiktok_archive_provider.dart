@@ -339,6 +339,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
         TikTokArchiveCatalog.empty;
   }
 
+  /// Videos saved for [accountId], for the delete confirmation.
+  Future<int> videoCountOf(String accountId) async =>
+      (await _catalogOf(accountId)).videos.length;
+
   /// Saves [catalog] to [accountId] and, only when that account is still the
   /// one on screen, shows it.
   Future<void> _commitCatalog(

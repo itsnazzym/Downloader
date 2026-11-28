@@ -16,6 +16,7 @@ import '../ui/settings/smart_organizer_settings_view.dart';
 import '../../features/stats/presentation/views/stats_view.dart';
 import '../../features/transfer/presentation/transfer_view.dart';
 import '../../features/archive/presentation/views/tiktok_archive_view.dart';
+import '../../features/archive/presentation/views/widgets/tiktok_account_bar.dart';
 import '../ui/plugin_route_gate.dart';
 import '../ui/shell/designed_page.dart';
 
@@ -75,9 +76,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/archive',
             builder: (context, state) => const PluginRouteGate(
               pluginId: 'tiktok_archives',
-              child: DesignedPage(
-                route: DesignRoute.archive,
-                fallback: TikTokArchiveView(),
+              child: TikTokAccountScope(
+                child: DesignedPage(
+                  route: DesignRoute.archive,
+                  fallback: TikTokArchiveView(),
+                ),
               ),
             ),
           ),

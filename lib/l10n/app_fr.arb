@@ -2117,5 +2117,18 @@
   "manualTokenAdvanced": "Avancé : jeton manuel",
   "unknownBrowser": "Navigateur",
   "archiveAccountDefaultName": "Mon compte",
-  "archiveAccountDefaultNameN": "Compte {n}"
+  "archiveAccountDefaultNameN": "Compte {n}",
+  "archiveAccountRename": "Renommer le compte",
+  "archiveAccountDelete": "Supprimer le compte",
+  "archiveAccountNew": "Nouveau compte",
+  "archiveAccountNameLabel": "Nom du compte",
+  "archiveAccountSwitch": "Changer de compte",
+  "archiveAccountDeleteConfirm": "Supprimer « {name} » et ses {count} vidéos ? Cette action est définitive.",
+  "archiveAccountPromptTitle": "De quel compte vient cette archive ?",
+  "archiveAccountPromptBodyHandle": "Le fichier indique @{handle}, qui ne correspond à aucun de tes comptes.",
+  "archiveAccountPromptBodyNoHandle": "Le fichier n'indique pas à quel compte TikTok il appartient.",
+  "archiveAccountNameEmpty": "Donne un nom au compte.",
+  "archiveAccountNameTaken": "Un compte porte déjà ce nom.",
+  "archiveAccountLastOne": "Impossible de supprimer le dernier compte.",
+  "archiveAccountUnavailable": "Les comptes ne sont pas disponibles pour le moment."
 }

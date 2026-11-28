@@ -2117,5 +2117,18 @@
   "manualTokenAdvanced": "متقدم: الرمز اليدوي",
   "unknownBrowser": "متصفح",
   "archiveAccountDefaultName": "حسابي",
-  "archiveAccountDefaultNameN": "حساب {n}"
+  "archiveAccountDefaultNameN": "حساب {n}",
+  "archiveAccountRename": "إعادة تسمية الحساب",
+  "archiveAccountDelete": "حذف الحساب",
+  "archiveAccountNew": "حساب جديد",
+  "archiveAccountNameLabel": "اسم الحساب",
+  "archiveAccountSwitch": "تبديل الحساب",
+  "archiveAccountDeleteConfirm": "حذف «{name}» وفيديوهاته الـ {count}؟ لا يمكن التراجع عن هذا الإجراء.",
+  "archiveAccountPromptTitle": "من أي حساب هذا الأرشيف؟",
+  "archiveAccountPromptBodyHandle": "يشير الملف إلى @{handle} الذي لا يطابق أيًا من حساباتك.",
+  "archiveAccountPromptBodyNoHandle": "لا يذكر الملف الحساب الذي ينتمي إليه على تيك توك.",
+  "archiveAccountNameEmpty": "أعطِ الحساب اسمًا.",
+  "archiveAccountNameTaken": "يوجد حساب بهذا الاسم بالفعل.",
+  "archiveAccountLastOne": "لا يمكن حذف الحساب الأخير.",
+  "archiveAccountUnavailable": "الحسابات غير متاحة حاليًا."
 }

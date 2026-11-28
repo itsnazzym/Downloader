@@ -9,6 +9,8 @@ import 'package:tapload/core/theme/design_spec.dart';
 import 'package:tapload/core/providers/launch_provider.dart';
 import 'package:tapload/core/security/pairing_coordinator.dart';
 import 'package:tapload/core/ui/pairing/pairing_invite_dialog.dart';
+import 'package:tapload/features/archive/presentation/providers/tiktok_archive_provider.dart';
+import 'package:tapload/features/archive/presentation/views/widgets/tiktok_account_dialogs.dart';
 import 'package:tapload/features/downloader/presentation/views/dialogs/add_download_dialog.dart';
 import 'package:tapload/features/downloader/presentation/providers/downloader_provider.dart';
 import 'package:tapload/core/services/hotkey_service.dart';
@@ -47,6 +49,14 @@ class AppShell extends ConsumerWidget {
     ref.listen<PairingRequest?>(pairingCoordinatorProvider, (previous, next) {
       if (next != null) _showPairingInvite(context, ref, next);
     });
+
+    // An archive import that could not be matched to an account asks which one.
+    ref.listen<PendingImport?>(
+      tikTokArchiveProvider.select((s) => s.pendingImport),
+      (previous, next) {
+        if (next != null) showAccountPrompt(context, ref, next);
+      },
+    );
 
     ref.listen<DependencyBootstrapState>(dependencyBootstrapProvider, (
       previous,
