@@ -1,0 +1,22 @@
+import 'package:tapload/core/platform/platform_info.dart';
+
+import 'doc_model.dart';
+
+/// Every tutorial, in the order the hub lists them within a category.
+final List<DocTutorial> docTutorials = <DocTutorial>[];
+
+List<DocTutorial> docTutorialsFor(DocPlatform platform) => [
+  for (final t in docTutorials)
+    if (t.availableOn(platform)) t,
+];
+
+DocTutorial? docTutorialById(String? id) {
+  if (id == null) return null;
+  for (final t in docTutorials) {
+    if (t.id == id) return t;
+  }
+  return null;
+}
+
+DocPlatform currentDocPlatform() =>
+    PlatformInfo.isMobile ? DocPlatform.android : DocPlatform.windows;
