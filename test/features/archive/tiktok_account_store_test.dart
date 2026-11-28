@@ -118,6 +118,33 @@ void main() {
       expect(still!.videos.single.id, '9');
     });
 
+    test('a locked original after the registry is written never undoes the '
+        'migration', () async {
+      await TikTokArchiveStorage(
+        supportDirectory: dir,
+      ).saveCatalog(_catalog(['1', '2']));
+      final bak = File(
+        p.join(archiveDir(), 'tiktok_archive_catalog.json.bak-20260101000000'),
+      )..writeAsStringSync('{}');
+      // Windows refuses to delete a file another handle holds open.
+      final lock = bak.openSync();
+      addTearDown(lock.closeSync);
+
+      final store = TikTokAccountStore(supportDirectory: dir);
+      final registry = await store.load(defaultName: 'Mon compte');
+      final id = registry.accounts.single.id;
+
+      expect(id, isNot(TikTokAccountStore.legacyAccountId));
+      final moved = await TikTokArchiveStorage(
+        supportDirectory: dir,
+        accountId: id,
+      ).loadCatalog();
+      expect(moved!.videos.map((v) => v.id), ['1', '2']);
+      // The next launch reads the same account, not an empty one.
+      final again = await store.load(defaultName: 'x');
+      expect(again.accounts.single.id, id);
+    }, skip: !Platform.isWindows);
+
     test('corrupt accounts.json is rebuilt from the account folders', () async {
       for (final id in ['aaa', 'bbb']) {
         await TikTokArchiveStorage(

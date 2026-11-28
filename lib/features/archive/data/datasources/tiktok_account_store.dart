@@ -146,27 +146,38 @@ class TikTokAccountStore {
   ) async {
     final id = newId();
     final dest = Directory(p.join(archive.path, 'accounts', id));
+    final originals = <File>[];
+    final TikTokAccountRegistry registry;
     try {
       dest.createSync(recursive: true);
-      final originals = archive.listSync().whereType<File>().where(
-        (f) => p.basename(f.path).startsWith(_catalogName),
-      ).toList();
+      originals.addAll(
+        archive
+            .listSync()
+            .whereType<File>()
+            .where((f) => p.basename(f.path).startsWith(_catalogName)),
+      );
       for (final file in originals) {
         file.copySync(p.join(dest.path, p.basename(file.path)));
       }
       jsonDecode(File(p.join(dest.path, _catalogName)).readAsStringSync());
-      final registry = TikTokAccountRegistry(
+      registry = TikTokAccountRegistry(
         activeId: id,
         accounts: [TikTokArchiveAccount(id: id, displayName: defaultName)],
       );
       await save(registry);
-      for (final file in originals) {
-        file.deleteSync();
-      }
-      return registry;
     } catch (_) {
       if (dest.existsSync()) dest.deleteSync(recursive: true);
       rethrow;
     }
+    // The registry now points at the copy: from here the migration is never
+    // undone. A locked original (antivirus, indexer) stays behind, unread.
+    for (final file in originals) {
+      try {
+        file.deleteSync();
+      } catch (e) {
+        LoggerService.w('Could not remove the old TikTok catalog file: $e');
+      }
+    }
+    return registry;
   }
 }
