@@ -313,3 +313,24 @@ README.bak.md
 !tool/prepare_tor_bundle.ps1
 !tool/sign_firefox_xpi.ps1
 !DESIGN.md
+
+# -- Master Console (local tooling, never published) --
+/_mc/
+/_knowledge/
+/_guides/
+/_requirements/
+/_docs/
+/scripts/
+/fixtures/
+/schemas/
+/trackers/
+/patterns/
+/framework/
+/version.json
+/install.ps1
+/AGENTS.md
+/AGENT-STRUCTURE.md
+/ANTIGRAVITY.md
+/CODEX.md
+/PROJECT.md
+/ROADMAP.md
