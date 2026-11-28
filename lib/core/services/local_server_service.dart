@@ -217,8 +217,11 @@ Ready for Extension Connection
     try {
       _ref.read(extensionConnectedClientsProvider.notifier).state = 0;
     } catch (_) {} // stopped by the provider's onDispose: the container is gone
-    await _server?.close();
+    // Detach first: while close() runs the HttpServer is already unbound and
+    // its `port` throws, so boundPort must not see it any more.
+    final server = _server;
     _server = null;
+    await server?.close();
   }
 
   Future<void> _handleRequest(HttpRequest request) async {
