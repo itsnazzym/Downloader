@@ -10,19 +10,34 @@ class TikTokArchiveStorage {
   static const String _catalogFileName = 'tiktok_archive_catalog.json';
 
   /// [supportDirectory] replaces the platform app-data folder (tests).
-  TikTokArchiveStorage({Directory? supportDirectory})
+  /// With [accountId] the catalog lives in `tiktok_archive/accounts/<id>/`;
+  /// without it, in the pre-accounts `tiktok_archive/` root.
+  TikTokArchiveStorage({Directory? supportDirectory, this.accountId})
     : _supportDirectory = supportDirectory;
 
   final Directory? _supportDirectory;
+  final String? accountId;
+
+  Future<Directory> _supportDir() async =>
+      _supportDirectory ?? await getApplicationSupportDirectory();
 
   Future<File> _getCatalogFile() async {
-    final dir = _supportDirectory ?? await getApplicationSupportDirectory();
-    final archiveDir = Directory(p.join(dir.path, 'tiktok_archive'));
+    final dir = await _supportDir();
+    var archiveDir = Directory(p.join(dir.path, 'tiktok_archive'));
+    final id = accountId;
+    // The pre-accounts catalog stays at the root for the migration fallback.
+    if (id != null && id != legacyAccountId) {
+      archiveDir = Directory(p.join(archiveDir.path, 'accounts', id));
+    }
     if (!archiveDir.existsSync()) {
       archiveDir.createSync(recursive: true);
     }
     return File(p.join(archiveDir.path, _catalogFileName));
   }
+
+  /// Id of the single account that still reads the pre-accounts root file
+  /// (used when the migration could not run).
+  static const String legacyAccountId = 'legacy';
 
   Future<void> saveCatalog(TikTokArchiveCatalog catalog) async {
     try {
@@ -82,7 +97,7 @@ class TikTokArchiveStorage {
   /// first, backups included. Read-only: the files are never modified.
   Future<List<TikTokArchiveCatalog>> loadLegacyCatalogs() async {
     try {
-      final current = (await _getCatalogFile()).parent.parent;
+      final current = await _supportDir();
       final files = <File>[];
       for (final dir in current.parent.listSync().whereType<Directory>()) {
         if (p.equals(dir.path, current.path)) continue;
