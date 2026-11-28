@@ -467,11 +467,10 @@ class TikTokCollectionReconciliationService {
     );
   }
 
-  /// Removes [collectionKeys] (ids or names) and every video that only lived
-  /// in them. A video also in a kept collection stays and just leaves the
-  /// purged folders (a like alone does not keep it: most downloaded videos
-  /// are liked too, so the purge would remove almost nothing). Returns the removed video ids so their
-  /// downloaded files can be deleted too.
+  /// Removes [collectionKeys] (ids or names) and every video that is in any of
+  /// them, even one that also sits in a kept collection or is liked: the user
+  /// asked for the whole folder to go, files included. Returns the removed
+  /// video ids so their downloaded files can be deleted too.
   ({
     TikTokArchiveCatalog catalog,
     Set<String> removedVideoIds,
@@ -488,19 +487,12 @@ class TikTokCollectionReconciliationService {
     final targetNames = {for (final c in targets) c.name, ...collectionKeys};
 
     final removed = <String>{};
-    var keptShared = 0;
     for (final video in catalog.videos) {
       final ids = video.collectionIds;
       final inTarget = ids.isNotEmpty
           ? ids.any(targetIds.contains)
           : targetNames.contains(video.collectionName);
-      if (!inTarget) continue;
-      final onlyTargets = ids.isNotEmpty ? ids.every(targetIds.contains) : true;
-      if (onlyTargets) {
-        removed.add(video.id);
-      } else {
-        keptShared++;
-      }
+      if (inTarget) removed.add(video.id);
     }
 
     var updated = _recountCatalog(
@@ -517,7 +509,7 @@ class TikTokCollectionReconciliationService {
     return (
       catalog: updated,
       removedVideoIds: removed,
-      keptSharedCount: keptShared,
+      keptSharedCount: 0,
     );
   }
 

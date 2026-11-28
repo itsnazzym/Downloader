@@ -393,7 +393,8 @@ void main() {
     expect(v3.collectionName, 'Dossier 2');
   });
 
-  test('purgeCollections drops videos only kept by the purged folders', () {
+  test('purgeCollections drops every video of the purged folders, shared or '
+      'not', () {
     const service = TikTokCollectionReconciliationService();
     TikTokArchiveItem video(String id, List<String> ids, String name) =>
         TikTokArchiveItem(
@@ -426,13 +427,14 @@ void main() {
 
     final result = service.purgeCollections(catalog, {'col-1', 'col-3'});
 
-    // v1 and v4 only lived in purged folders; v2 is also in kept Dossier 2.
-    expect(result.removedVideoIds, {'v1', 'v4'});
-    expect(result.keptSharedCount, 1);
-    expect(result.catalog.videos.map((v) => v.id), ['v2', 'v3']);
+    // v2 is also in the kept Dossier 2, but it was in a purged folder: it goes
+    // too, with its file. Only v3 never touched a purged folder.
+    expect(result.removedVideoIds, {'v1', 'v2', 'v4'});
+    expect(result.keptSharedCount, 0);
+    expect(result.catalog.videos.map((v) => v.id), ['v3']);
     expect(result.catalog.collections.map((c) => c.name), ['Dossier 2']);
     expect(
-      result.catalog.videos.firstWhere((v) => v.id == 'v2').collectionIds,
+      result.catalog.videos.firstWhere((v) => v.id == 'v3').collectionIds,
       ['col-2'],
     );
   });
