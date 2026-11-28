@@ -299,6 +299,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       final registry = await _ref
           .read(tikTokAccountStoreProvider)
           .load(defaultName: _defaultAccountName(1));
+      if (!mounted) return;
       _registryAvailable = true;
       _legacyRecoveryAccountId = registry.accounts.first.id;
       state = state.copyWith(
@@ -306,6 +307,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
         activeAccountId: registry.activeId,
       );
     } catch (e) {
+      if (!mounted) return;
       LoggerService.w('TikTok accounts unavailable, using one account: $e');
       _legacyRecoveryAccountId = TikTokAccountStore.legacyAccountId;
       state = state.copyWith(
@@ -481,8 +483,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       final cacheService = _ref.read(tiktokVideoCacheServiceProvider);
       await cacheService.getCacheDirectory();
       await _loadAccounts();
+      if (!mounted) return;
 
       final cached = await _repoFor(_activeId).getCachedCatalog();
+      if (!mounted) return;
       if (cached != null && cached.videos.isNotEmpty) {
         final processed = _prepareLoaded(cached);
         if (processed != cached) {
@@ -515,7 +519,9 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       state = state.copyWith(isLoading: false);
     } catch (e, st) {
       LoggerService.e('Error initializing TikTokArchiveNotifier: $e', e, st);
-      state = state.copyWith(isLoading: false, errorMessage: e.toString());
+      if (mounted) {
+        state = state.copyWith(isLoading: false, errorMessage: e.toString());
+      }
     }
   }
 

@@ -80,6 +80,7 @@ void main() {
     ITikTokArchiveRepository? repository,
     TikTokAccountStore? store,
     bool showcase = false,
+    bool autoDispose = true,
   }) {
     final c = ProviderContainer(
       overrides: [
@@ -102,7 +103,7 @@ void main() {
         }),
       ],
     );
-    addTearDown(c.dispose);
+    if (autoDispose) addTearDown(c.dispose);
     return c;
   }
 
@@ -111,6 +112,14 @@ void main() {
     await notifier.initialized;
     return notifier;
   }
+
+  test('a notifier disposed while it starts up finishes without error',
+      () async {
+    final c = container(autoDispose: false);
+    final notifier = c.read(tikTokArchiveProvider.notifier);
+    c.dispose();
+    await notifier.initialized;
+  });
 
   test('loads the migrated account catalog into state.catalog', () async {
     await TikTokArchiveStorage(
