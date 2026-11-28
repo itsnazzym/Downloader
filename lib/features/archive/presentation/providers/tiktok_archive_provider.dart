@@ -10,6 +10,7 @@ import '../../domain/entities/tiktok_archive_catalog.dart';
 import '../../domain/entities/tiktok_classification_report.dart';
 import '../../domain/repositories/i_tiktok_archive_repository.dart';
 import '../../data/datasources/tiktok_account_store.dart';
+import '../../data/datasources/tiktok_archive_parser.dart';
 import '../../data/repositories/tiktok_archive_repository_impl.dart';
 import '../../data/services/tiktok_collection_reconciliation_service.dart';
 import '../../../downloader/presentation/providers/downloader_provider.dart';
@@ -19,6 +20,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../core/services/local_server_service.dart';
 import '../../../../core/download/tiktok_video_url.dart';
 import '../../../../core/download/download_file_resolver.dart';
+import 'tiktok_import_routing.dart';
 import 'tiktok_video_cache_provider.dart';
 import '../../../../showcase/showcase_mode.dart';
 import '../../../../showcase/showcase_data.dart';
@@ -466,7 +468,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       if (state.accounts.length == 1 &&
           state.activeAccount?.handle == null &&
           File(defaultPath).existsSync()) {
-        await importFromPath(defaultPath, announce: false);
+        await _runImport(_activeId, defaultPath, announce: false);
         return;
       }
 
@@ -561,9 +563,96 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   /// and no extension sync until the user asks for one.
   Future<void> importFromPath(String filePath, {bool announce = true}) async {
     if (_ref.read(showcaseModeProvider)) return;
+    // Without a usable registry there is a single account: nothing to ask.
+    if (!_registryAvailable) {
+      return _runImport(_activeId, filePath, announce: announce);
+    }
+    state = state.copyWith(isLoading: true, errorMessage: null);
+    String? handle;
+    try {
+      handle = await TikTokArchiveParser.readHandleFromFile(filePath);
+    } catch (e) {
+      // An unreadable file fails with its own message in the import itself.
+      LoggerService.w('Could not read the TikTok handle from $filePath: $e');
+    }
+    switch (routeImport(accounts: state.accounts, handle: handle)) {
+      case UseAccount(:final accountId):
+        await _runImport(
+          accountId,
+          filePath,
+          announce: announce,
+          handle: handle,
+        );
+      case CreateAccount():
+        final created = await createAccount(
+          handle ?? _defaultAccountName(1),
+          handle: handle,
+        );
+        if (created == AccountEditResult.ok) {
+          await _runImport(_activeId, filePath, announce: announce);
+        } else {
+          state = state.copyWith(isLoading: false);
+        }
+      case AskAccount():
+        // A silent import (startup) never asks: it does nothing instead.
+        state = announce
+            ? state.copyWith(
+                isLoading: false,
+                pendingImport: PendingImport(
+                  path: filePath,
+                  handle: handle,
+                  announce: announce,
+                ),
+              )
+            : state.copyWith(isLoading: false);
+    }
+  }
+
+  /// Answers the "which account?" prompt with an existing account or a new
+  /// one. A refused new name keeps the prompt open.
+  Future<AccountEditResult> resolvePendingImport({
+    String? accountId,
+    String? newAccountName,
+  }) async {
+    final pending = state.pendingImport;
+    if (pending == null) return AccountEditResult.unknown;
+    if (accountId != null) {
+      if (!state.accounts.any((a) => a.id == accountId)) {
+        return AccountEditResult.unknown;
+      }
+      // The user picked it on purpose: show it, like any account switch.
+      await switchAccount(accountId);
+    } else {
+      final created = await createAccount(
+        newAccountName ?? '',
+        handle: pending.handle,
+      );
+      if (created != AccountEditResult.ok) return created;
+    }
+    state = state.copyWith(clearPendingImport: true);
+    await _runImport(
+      _activeId,
+      pending.path,
+      announce: pending.announce,
+      handle: pending.handle,
+    );
+    return AccountEditResult.ok;
+  }
+
+  void cancelPendingImport() {
+    state = state.copyWith(clearPendingImport: true);
+  }
+
+  /// Imports [filePath] into [accountId], which is fixed for the whole run: a
+  /// switch of the displayed account meanwhile does not redirect it.
+  Future<void> _runImport(
+    String accountId,
+    String filePath, {
+    required bool announce,
+    String? handle,
+  }) async {
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
-      final accountId = _activeId;
       final rawCatalog = await _repoFor(accountId).importFromFile(filePath);
       final catalog = _purgeUnavailable(rawCatalog);
       if (catalog.videos.length != rawCatalog.videos.length) {
@@ -577,7 +666,8 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
               viewMode: TikTokViewMode.collections,
             )
           : state.copyWith(isLoading: false);
-      if (announce) _reportImport(catalog);
+      await _rememberHandle(accountId, handle);
+      if (announce) _reportImport(catalog, accountId);
     } catch (e, st) {
       LoggerService.e(
         'Failed to import TikTok archive from $filePath: $e',
@@ -589,6 +679,22 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
         errorMessage: 'Échec de l\'importation: $e',
       );
     }
+  }
+
+  /// Stores [handle] on an account that has none, so the next export of that
+  /// TikTok account is recognised without asking.
+  Future<void> _rememberHandle(String accountId, String? handle) async {
+    final normalized = normalizeTikTokHandle(handle);
+    if (normalized == null) return;
+    final account = state.accounts.where((a) => a.id == accountId).firstOrNull;
+    if (account == null || account.handle != null) return;
+    if (state.accounts.any((a) => a.handle == normalized)) return;
+    final accounts = [
+      for (final a in state.accounts)
+        a.id == accountId ? a.copyWith(handle: normalized) : a,
+    ];
+    if (_registryAvailable) await _saveRegistry(accounts, _activeId);
+    state = state.copyWith(accounts: accounts);
   }
 
   /// "N favoris classés dans X/Y collections · M non classés", or null before
@@ -603,11 +709,18 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   /// Says what the import classified and why the rest is not. The export has
   /// no collection membership, so when favorites remain unfiled the extension
   /// sync starts by itself; without an extension the message says what to do.
-  void _reportImport(TikTokArchiveCatalog catalog) {
+  void _reportImport(TikTokArchiveCatalog catalog, String accountId) {
     final report = TikTokClassificationReport.fromCatalog(catalog);
+    final accountName = state.accounts.length > 1
+        ? state.accounts.where((a) => a.id == accountId).firstOrNull
+        : null;
+    final where = accountName == null
+        ? ''
+        : ' dans « ${accountName.displayName} »';
     final summary =
-        'Import terminé : ${report.videos} vidéos, ${report.summary()}.';
-    if (!report.needsSync) {
+        'Import terminé$where : ${report.videos} vidéos, ${report.summary()}.';
+    // The sync works on the displayed account: not after an import elsewhere.
+    if (!report.needsSync || accountId != _activeId) {
       state = state.copyWith(
         syncStatus: TikTokSyncStatus.complete,
         syncMessage: summary,
