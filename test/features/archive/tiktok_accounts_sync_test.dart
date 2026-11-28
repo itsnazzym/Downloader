@@ -57,7 +57,11 @@ void main() {
     initPrefs(await SharedPreferences.getInstance());
   });
   tearDown(() {
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
+    try {
+      if (dir.existsSync()) dir.deleteSync(recursive: true);
+    } on FileSystemException {
+      // A background save may still hold a file on Windows; the OS cleans temp.
+    }
   });
 
   Future<TikTokArchiveCatalog?> savedOf(String id) => TikTokArchiveStorage(

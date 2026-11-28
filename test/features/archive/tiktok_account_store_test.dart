@@ -30,7 +30,11 @@ void main() {
     dir = Directory.systemTemp.createTempSync('tiktok_accounts_');
   });
   tearDown(() {
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
+    try {
+      if (dir.existsSync()) dir.deleteSync(recursive: true);
+    } on FileSystemException {
+      // A background save may still hold a file on Windows; the OS cleans temp.
+    }
   });
 
   String archiveDir() => p.join(dir.path, 'tiktok_archive');
