@@ -410,6 +410,21 @@
     "feedPreview": {
         "message": "معاينة الفيديو"
     },
+    "feedPreviewOpenPage": {
+        "message": "فتح الصفحة الأصلية"
+    },
+    "feedPreviewPrev": {
+        "message": "الفيديو السابق"
+    },
+    "feedPreviewNext": {
+        "message": "الفيديو التالي"
+    },
+    "feedPreviewNoSource": {
+        "message": "لا يمكن تشغيل هذا الفيديو هنا: لم يتم التقاط مصدر قابل للتشغيل."
+    },
+    "feedPreviewFailed": {
+        "message": "فشل التشغيل (رابط منتهي أو وصول مرفوض أو تنسيق غير مدعوم)."
+    },
     "contentSyncButton": {
         "message": "مزامنة المجموعات"
     },

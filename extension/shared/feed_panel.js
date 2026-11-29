@@ -162,6 +162,12 @@
   var previewDlBtn = document.getElementById('preview-dl-btn');
   var previewCloseBtn = document.getElementById('preview-close-btn');
   var previewBackdrop = document.getElementById('preview-backdrop');
+  var previewPrevBtn = document.getElementById('preview-prev-btn');
+  var previewNextBtn = document.getElementById('preview-next-btn');
+  var previewPosition = document.getElementById('preview-position');
+  var previewError = document.getElementById('preview-error');
+  var previewErrorText = document.getElementById('preview-error-text');
+  var previewOpenBtn = document.getElementById('preview-open-btn');
   var currentPreviewItem = null;
   var lastDialogTrigger = null;
 
@@ -1052,67 +1058,148 @@
     });
   }
 
-  function openVideoPreview(item) {
-    if (!item) return;
-    currentPreviewItem = item;
-    if (!previewModal) return;
-    showDialog(previewModal, previewCloseBtn);
-    if (previewModalTitle) {
-      previewModalTitle.textContent = item.title || item.author || 'Aperçu vidéo';
-    }
+  var PREVIEW_MAX_BYTES = 48 * 1024 * 1024; // the page hands the bytes over as base64 in one message
+  var previewToken = 0; // a newer preview (next/prev, close) makes every older callback a no-op
+  var previewObjectUrl = null;
 
-    var videoSource = item.videoSrc || item.url;
-    var isDirectStream = videoSource && (
-      videoSource.indexOf('blob:') === 0 ||
-      videoSource.indexOf('.mp4') !== -1 ||
-      videoSource.indexOf('tiktokcdn') !== -1 ||
-      (videoSource.indexOf('http') === 0 && videoSource.indexOf('tiktok.com/@') === -1)
-    );
+  function setShown(element, shown) {
+    element.classList.toggle('hidden', !shown);
+    element.hidden = !shown;
+  }
 
-    if (previewVideoPlayer && isDirectStream) {
-      previewVideoPlayer.style.display = 'block';
-      if (previewFallbackImg) previewFallbackImg.style.display = 'none';
-      previewVideoPlayer.src = videoSource;
-      previewVideoPlayer.play().catch(function () {
-        fallbackToImagePreview(item);
-      });
-    } else {
-      fallbackToImagePreview(item);
+  function releasePreviewMedia() {
+    previewVideoPlayer.onerror = null;
+    previewVideoPlayer.pause();
+    previewVideoPlayer.removeAttribute('src');
+    previewVideoPlayer.load();
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
     }
   }
 
-  function fallbackToImagePreview(item) {
-    if (previewVideoPlayer) {
-      previewVideoPlayer.pause();
-      previewVideoPlayer.src = '';
-      previewVideoPlayer.style.display = 'none';
-    }
-    if (previewFallbackImg) {
-      if (item.thumbnailUrl) {
+  function updatePreviewNav() {
+    var ids = filteredItems().map(function (it) { return it.id; });
+    var index = currentPreviewItem ? ids.indexOf(currentPreviewItem.id) : -1;
+    previewPrevBtn.disabled = !currentPreviewItem || MDPreview.neighbor(ids, currentPreviewItem.id, -1) === null;
+    previewNextBtn.disabled = !currentPreviewItem || MDPreview.neighbor(ids, currentPreviewItem.id, 1) === null;
+    previewPosition.textContent = index >= 0 ? (index + 1) + ' / ' + ids.length : '';
+  }
+
+  function stepPreview(step) {
+    if (!currentPreviewItem) return;
+    var items = filteredItems();
+    var id = MDPreview.neighbor(items.map(function (it) { return it.id; }), currentPreviewItem.id, step);
+    var next = items.find(function (it) { return it.id === id; });
+    if (next) openVideoPreview(next);
+  }
+
+  // Page-side fetch: its Referer and cookies are the page's own, and it can read the page's blob: URLs.
+  function fetchMediaViaPage(url, onBlobUrl, onFail) {
+    getTargetTab(function (tab) {
+      if (!tab || !tab.id || !api.tabs || !api.tabs.sendMessage) { onFail(); return; }
+      api.tabs.sendMessage(tab.id, { type: 'MD_FETCH_MEDIA', url: url, maxBytes: PREVIEW_MAX_BYTES }, { frameId: 0 }, function (res) {
+        if ((api.runtime && api.runtime.lastError) || !res || !res.ok || !res.base64) { onFail(); return; }
+        try {
+          var binary = atob(res.base64);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          onBlobUrl(URL.createObjectURL(new Blob([bytes], { type: res.mime || 'video/mp4' })));
+        } catch (e) {
+          onFail();
+        }
+      });
+    });
+  }
+
+  function setPreviewError(text) {
+    previewErrorText.textContent = text || '';
+    previewError.hidden = !text;
+  }
+
+  function startPreviewPlayback(item) {
+    var token = ++previewToken;
+    releasePreviewMedia();
+    setPreviewError('');
+    var poster = isSafeThumbnailUrl(item.thumbnailUrl) ? item.thumbnailUrl : '';
+    previewVideoPlayer.poster = poster;
+    setShown(previewVideoPlayer, true);
+    setShown(previewFallbackImg, false);
+
+    var all = MDPreview.sources(item);
+    var direct = all.filter(function (source) { return source.kind === 'direct'; })[0];
+
+    function fail(key, fallback) {
+      if (token !== previewToken) return;
+      releasePreviewMedia();
+      setShown(previewVideoPlayer, false);
+      if (poster) {
         previewFallbackImg.referrerPolicy = 'no-referrer';
-        previewFallbackImg.src = item.thumbnailUrl;
-        previewFallbackImg.classList.remove('hidden');
-        previewFallbackImg.style.display = 'block';
-      } else {
-        previewFallbackImg.classList.add('hidden');
-        previewFallbackImg.style.display = 'none';
+        previewFallbackImg.src = poster;
+        setShown(previewFallbackImg, true);
+      }
+      setPreviewError(t(key, fallback));
+    }
+    function failed() {
+      fail('feedPreviewFailed', 'La lecture a échoué (lien expiré, accès refusé ou format non pris en charge).');
+    }
+    function attach(url, onError) {
+      previewVideoPlayer.onerror = function () { if (token === previewToken) onError(); };
+      previewVideoPlayer.src = url;
+      var started = previewVideoPlayer.play();
+      if (started && started.catch) {
+        started.catch(function (err) {
+          // Autoplay with sound refused is not a failure: play muted. Load errors arrive on `error`.
+          if (token === previewToken && err && err.name === 'NotAllowedError') {
+            previewVideoPlayer.muted = true;
+            previewVideoPlayer.play().catch(function () {});
+          }
+        });
       }
     }
+    function viaPage() {
+      if (!all.length) {
+        fail('feedPreviewNoSource', "Cette vidéo ne peut pas être lue ici : aucune source lisible n'a été capturée.");
+        return;
+      }
+      fetchMediaViaPage(all[0].url, function (blobUrl) {
+        if (token !== previewToken) { URL.revokeObjectURL(blobUrl); return; }
+        previewObjectUrl = blobUrl;
+        attach(blobUrl, failed);
+      }, failed);
+    }
+
+    if (direct) attach(direct.url, viaPage);
+    else viaPage();
+  }
+
+  function openVideoPreview(item) {
+    if (!item || !previewModal) return;
+    if (previewModal.hidden) showDialog(previewModal, previewCloseBtn);
+    currentPreviewItem = item;
+    if (previewModalTitle) {
+      previewModalTitle.textContent = item.title || item.author || 'Aperçu vidéo';
+    }
+    updatePreviewNav();
+    startPreviewPlayback(item);
   }
 
   function closeVideoPreview() {
     if (!previewModal) return;
+    previewToken++;
     hideDialog(previewModal);
-    if (previewVideoPlayer) {
-      previewVideoPlayer.pause();
-      previewVideoPlayer.removeAttribute('src');
-      previewVideoPlayer.load();
-    }
+    releasePreviewMedia();
     currentPreviewItem = null;
   }
 
   if (previewCloseBtn) previewCloseBtn.addEventListener('click', closeVideoPreview);
   if (previewBackdrop) previewBackdrop.addEventListener('click', closeVideoPreview);
+  previewPrevBtn.addEventListener('click', function () { stepPreview(-1); });
+  previewNextBtn.addEventListener('click', function () { stepPreview(1); });
+  previewOpenBtn.addEventListener('click', function () {
+    var url = currentPreviewItem && (currentPreviewItem.pageUrl || currentPreviewItem.url);
+    if (url && isSafeHttpUrl(url) && api.tabs && api.tabs.create) api.tabs.create({ url: url });
+  });
   if (previewDlBtn) {
     previewDlBtn.addEventListener('click', function () {
       if (currentPreviewItem) {
@@ -1178,10 +1265,12 @@
       var shortTitle = item.title && item.title.length > 30 ? (item.title.substring(0, 30) + '…') : (item.title || 'Vidéo');
       setStatus('Localisation de « ' + shortTitle + ' » sur la page…', '');
       if (api.tabs && api.tabs.sendMessage) {
+        // Top frame only (a sub-frame's "not found" would win the race); the items around it let the page find a virtualised card.
         api.tabs.sendMessage(tab.id, {
           type: 'MD_LOCATE_MEDIA',
           item: item,
-        }, function (res) {
+          context: MDPreview.locateContext(store.list('flux'), item.id, 300),
+        }, { frameId: 0 }, function (res) {
           if (api.runtime && api.runtime.lastError) {
             navigateToMediaUrl(item, tab);
             return;
@@ -2708,6 +2797,11 @@
       else if (dialog === previewModal) closeVideoPreview();
       else if (dialog === creatorModal) closeCreatorModal();
       else closeRecoverAccountsModal();
+      return;
+    }
+    if (dialog === previewModal && (event.key === 'ArrowLeft' || event.key === 'ArrowRight') && event.target !== previewVideoPlayer) {
+      event.preventDefault();
+      stepPreview((event.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl') ? 1 : -1);
       return;
     }
     if (event.key !== 'Tab') return;

@@ -410,6 +410,21 @@
     "feedPreview": {
         "message": "Video preview"
     },
+    "feedPreviewOpenPage": {
+        "message": "Open the original page"
+    },
+    "feedPreviewPrev": {
+        "message": "Previous video"
+    },
+    "feedPreviewNext": {
+        "message": "Next video"
+    },
+    "feedPreviewNoSource": {
+        "message": "This video cannot be played here: no playable source was captured."
+    },
+    "feedPreviewFailed": {
+        "message": "Playback failed (expired link, access denied or unsupported format)."
+    },
     "contentSyncButton": {
         "message": "File my favorites"
     },

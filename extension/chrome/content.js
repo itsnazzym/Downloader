@@ -2613,8 +2613,9 @@
     }, { passive: true });
   }
 
-  function locateMediaOnPage(item) {
-    if (!item) return false;
+  // The element showing `item` on the page (its card when there is one), or null when it is not rendered.
+  function findMediaElement(item) {
+    if (!item) return null;
     var targetUrl = (item.url || item.pageUrl || '').split('?')[0].replace(/\/$/, '');
     var targetPath = '';
     try {
@@ -2683,16 +2684,58 @@
       candidate = document.querySelector('video') || document.querySelector('main') || document.body;
     }
 
-    if (!candidate) return false;
+    if (!candidate) return null;
 
-    // Resolve nearest card / player container
+    // Resolve nearest card / player container; a wrapper holding several videos is the feed, not the card.
     var box = candidate.closest ? candidate.closest(
       'article, [class*="card"], [class*="item"], [class*="video-item"], [data-e2e*="item"], [class*="player"], figure, li'
     ) : null;
-    var el = box || candidate;
+    if (box && box.querySelectorAll('video').length > 1) box = null;
+    return box || candidate;
+  }
 
+  // Bottom edge of a fixed/sticky bar pinned to the top of the viewport, so a revealed card is not hidden behind it.
+  function stickyTopInset() {
+    var inset = 0;
+    var bars = document.querySelectorAll('header, nav, [role="banner"], [class*="header"], [class*="Header"]');
+    for (var i = 0; i < bars.length; i++) {
+      var style = window.getComputedStyle(bars[i]);
+      if (style.position !== 'fixed' && style.position !== 'sticky') continue;
+      var r = bars[i].getBoundingClientRect();
+      if (r.top <= 1 && r.bottom > 0 && r.bottom < window.innerHeight * 0.4 && r.width > window.innerWidth * 0.5) {
+        inset = Math.max(inset, r.bottom);
+      }
+    }
+    return inset;
+  }
+
+  // How far to scroll so `rect` sits centred in the free part of the view (its top when it is taller than the view).
+  // Always a real delta: a target that is already close to centre is still centred, never skipped.
+  function scrollDeltaToReveal(rect, viewTop, viewBottom) {
+    var free = viewBottom - viewTop;
+    if (rect.height >= free) return rect.top - viewTop - 8;
+    return rect.top - viewTop - (free - rect.height) / 2;
+  }
+
+  function scrollMediaIntoView(el) {
+    var scroller = findScrollableAncestor(el);
+    var isRoot = !scroller || scroller === document.scrollingElement || scroller === document.documentElement;
+    var box = isRoot ? { top: 0, bottom: window.innerHeight } : scroller.getBoundingClientRect();
+    var viewTop = Math.max(0, box.top, isRoot ? stickyTopInset() : 0);
+    var viewBottom = Math.min(window.innerHeight, box.bottom);
+    var delta = scrollDeltaToReveal(el.getBoundingClientRect(), viewTop, viewBottom);
+    var host = isRoot ? document.documentElement : scroller;
+    // Instant, not smooth: a smooth scroll can start late, be cancelled by any wheel input or be pulled back by a
+    // scroll-snap feed to the snap point it is already on, which read as "nothing happened" for nearby cards.
+    var snap = host.style.scrollSnapType;
+    host.style.scrollSnapType = 'none';
+    (isRoot ? window : scroller).scrollBy({ top: delta, behavior: 'instant' });
+    setTimeout(function () { host.style.scrollSnapType = snap; }, 800);
+  }
+
+  function revealMedia(el) {
     try {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollMediaIntoView(el);
       var origOutline = el.style.outline;
       var origOffset = el.style.outlineOffset;
       var origShadow = el.style.boxShadow;
@@ -2721,6 +2764,71 @@
     } catch (e) {
       return false;
     }
+  }
+
+
+  var LOCATE_MAX_STEPS = 60;
+  var LOCATE_STEP_MS = 150;
+
+  function bareUrl(value) {
+    return String(value || '').split('#')[0].split('?')[0].replace(/\/$/, '');
+  }
+
+  // Which way the target lies: the panel sends the items before and after it in page order (nearest first). One that
+  // is rendered tells where we are in the feed, and so which way to scroll to make a virtualised list render the target.
+  function locateHint(context) {
+    var rendered = {};
+    document.querySelectorAll('a[href]').forEach(function (a) { rendered[bareUrl(a.href)] = true; });
+    var groups = [[context && context.before, 1], [context && context.after, -1]];
+    for (var g = 0; g < groups.length; g++) {
+      var list = Array.isArray(groups[g][0]) ? groups[g][0] : [];
+      for (var i = 0; i < list.length; i++) {
+        if (!rendered[bareUrl(list[i].url)] && !rendered[bareUrl(list[i].pageUrl)]) continue;
+        var el = findMediaElement(list[i]);
+        if (el) return { direction: groups[g][1], anchor: el };
+      }
+    }
+    return null;
+  }
+
+  // Calls done(found). Not rendered yet (virtualised feed): step towards it and wait for the page to render it.
+  function locateMediaOnPage(item, context, done) {
+    var el = findMediaElement(item);
+    if (el) { done(revealMedia(el)); return; }
+    var hint = locateHint(context);
+    if (!hint) { done(false); return; }
+    var host = findScrollableAncestor(hint.anchor) || document.scrollingElement || document.documentElement;
+    var startTop = host.scrollTop;
+    var steps = 0;
+    (function step() {
+      var found = findMediaElement(item);
+      if (found) { done(revealMedia(found)); return; }
+      if (steps++ >= LOCATE_MAX_STEPS) { host.scrollTop = startTop; done(false); return; }
+      host.scrollTop += hint.direction * Math.max(240, host.clientHeight * 0.8);
+      setTimeout(step, LOCATE_STEP_MS);
+    })();
+  }
+
+  // The panel (another origin) cannot read a page's blob: URL nor send the page's Referer, so the page fetches the
+  // media for it and hands the bytes back as base64. Resolves to { mime, base64 }.
+  function fetchMediaAsBase64(url, maxBytes) {
+    if (!/^(https?|blob):/i.test(String(url))) return Promise.reject(new Error('bad_url'));
+    return fetch(url, { credentials: 'include' }).then(function (res) {
+      if (!res.ok) throw new Error('http_' + res.status);
+      var mime = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (mime && mime.indexOf('video/') !== 0 && mime !== 'application/octet-stream') throw new Error('not_video');
+      var declared = Number(res.headers.get('content-length'));
+      if (declared > maxBytes) throw new Error('too_large');
+      return res.arrayBuffer().then(function (buf) {
+        if (buf.byteLength > maxBytes) throw new Error('too_large');
+        var bytes = new Uint8Array(buf);
+        var binary = '';
+        for (var i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return { mime: mime || 'video/mp4', base64: btoa(binary) };
+      });
+    });
   }
 
   if (api.runtime && api.runtime.onMessage) {
@@ -2802,13 +2910,26 @@
         return false;
       }
       if (message.type === 'MD_LOCATE_MEDIA') {
+        // Every frame gets the message and the first answer wins: a sub-frame saying "not found" must not beat the page.
+        if (window !== window.top) return false;
         try {
-          var found = locateMediaOnPage(message.item);
-          sendResponse({ ok: true, found: found });
+          locateMediaOnPage(message.item, message.context, function (found) {
+            sendResponse({ ok: true, found: found });
+          });
         } catch (e) {
           sendResponse({ ok: false, found: false });
         }
-        return false;
+        return true;
+      }
+      if (message.type === 'MD_FETCH_MEDIA') {
+        if (window !== window.top) return false;
+        var cap = Number.isFinite(message.maxBytes) ? message.maxBytes : 0;
+        fetchMediaAsBase64(message.url, cap).then(function (media) {
+          sendResponse({ ok: true, mime: media.mime, base64: media.base64 });
+        }, function (err) {
+          sendResponse({ ok: false, error: String((err && err.message) || err) });
+        });
+        return true;
       }
       if (message.type === 'MD_SYNC_TIKTOK_COLLECTIONS') {
         if (window !== window.top) return false;

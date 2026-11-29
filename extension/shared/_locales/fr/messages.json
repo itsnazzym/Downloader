@@ -410,6 +410,21 @@
     "feedPreview": {
         "message": "Aperçu vidéo"
     },
+    "feedPreviewOpenPage": {
+        "message": "Ouvrir la page d'origine"
+    },
+    "feedPreviewPrev": {
+        "message": "Vidéo précédente"
+    },
+    "feedPreviewNext": {
+        "message": "Vidéo suivante"
+    },
+    "feedPreviewNoSource": {
+        "message": "Cette vidéo ne peut pas être lue ici : aucune source lisible n'a été capturée."
+    },
+    "feedPreviewFailed": {
+        "message": "La lecture a échoué (lien expiré, accès refusé ou format non pris en charge)."
+    },
     "contentSyncButton": {
         "message": "Classer mes favoris"
     },
