@@ -2617,5 +2617,15 @@
   "docsTiktokSync3Body": "Press Sync my collections. The extension fetches your collections' videos from the open TikTok page. Syncing is manual: run it again to refresh.",
   "docsTiktokSync4Title": "If it is refused",
   "docsTiktokSync4Body": "TapLoad refuses the sync when the browser is signed in to a different TikTok account than the selected one. Switch account in TapLoad, or sign in to the right one on TikTok.",
-  "docsTiktokSceneDownloadData": "Download your data"
+  "docsTiktokSceneDownloadData": "Download your data",
+  "docsTransferTitle": "Send to another device",
+  "docsTransferSummary": "Move your library between PC and phone over Wi-Fi.",
+  "docsTransfer1Title": "Same Wi-Fi",
+  "docsTransfer1Body": "Put both devices on the same Wi-Fi. On the other one, open TapLoad or LocalSend in Receive mode.",
+  "docsTransfer2Title": "Find the device",
+  "docsTransfer2Body": "Scan the QR code with the other device, or tap it in the Devices list. Not showing up? Use Connect by IP and type its address.",
+  "docsTransfer3Title": "Choose what to send",
+  "docsTransfer3Body": "Under What to send, pick one or more creators, or the whole library. Turn on the new-only option to skip what the device already has.",
+  "docsTransfer4Title": "Send, then accept",
+  "docsTransfer4Body": "Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it."
 }

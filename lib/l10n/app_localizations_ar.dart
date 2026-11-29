@@ -6834,4 +6834,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsTiktokSceneDownloadData => 'تنزيل بياناتك';
+
+  @override
+  String get docsTransferTitle => 'الإرسال إلى جهاز آخر';
+
+  @override
+  String get docsTransferSummary =>
+      'انقل مكتبتك بين الحاسوب والهاتف عبر Wi-Fi.';
+
+  @override
+  String get docsTransfer1Title => 'شبكة Wi-Fi نفسها';
+
+  @override
+  String get docsTransfer1Body =>
+      'ضع الجهازين على شبكة Wi-Fi نفسها. على الجهاز الآخر افتح TapLoad أو LocalSend في وضع الاستقبال.';
+
+  @override
+  String get docsTransfer2Title => 'اعثر على الجهاز';
+
+  @override
+  String get docsTransfer2Body =>
+      'امسح رمز QR بالجهاز الآخر، أو المس الجهاز في قائمة الأجهزة. لا يظهر؟ استخدم الاتصال عبر IP واكتب عنوانه.';
+
+  @override
+  String get docsTransfer3Title => 'اختر ما تريد إرساله';
+
+  @override
+  String get docsTransfer3Body =>
+      'ضمن «ما الذي يُرسل» اختر منشئًا أو أكثر، أو المكتبة بالكامل. فعّل خيار الجديد فقط لتجاوز ما لدى الجهاز.';
+
+  @override
+  String get docsTransfer4Title => 'أرسل ثم اقبل';
+
+  @override
+  String get docsTransfer4Body =>
+      'اضغط «إرسال». على الجهاز الآخر اقبل النقل الوارد. إذا طلب رمز PIN فأدخله.';
 }

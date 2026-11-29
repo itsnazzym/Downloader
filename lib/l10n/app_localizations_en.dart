@@ -6835,4 +6835,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsTiktokSceneDownloadData => 'Download your data';
+
+  @override
+  String get docsTransferTitle => 'Send to another device';
+
+  @override
+  String get docsTransferSummary =>
+      'Move your library between PC and phone over Wi-Fi.';
+
+  @override
+  String get docsTransfer1Title => 'Same Wi-Fi';
+
+  @override
+  String get docsTransfer1Body =>
+      'Put both devices on the same Wi-Fi. On the other one, open TapLoad or LocalSend in Receive mode.';
+
+  @override
+  String get docsTransfer2Title => 'Find the device';
+
+  @override
+  String get docsTransfer2Body =>
+      'Scan the QR code with the other device, or tap it in the Devices list. Not showing up? Use Connect by IP and type its address.';
+
+  @override
+  String get docsTransfer3Title => 'Choose what to send';
+
+  @override
+  String get docsTransfer3Body =>
+      'Under What to send, pick one or more creators, or the whole library. Turn on the new-only option to skip what the device already has.';
+
+  @override
+  String get docsTransfer4Title => 'Send, then accept';
+
+  @override
+  String get docsTransfer4Body =>
+      'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.';
 }

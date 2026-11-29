@@ -11469,6 +11469,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download your data'**
   String get docsTiktokSceneDownloadData;
+
+  /// No description provided for @docsTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to another device'**
+  String get docsTransferTitle;
+
+  /// No description provided for @docsTransferSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your library between PC and phone over Wi-Fi.'**
+  String get docsTransferSummary;
+
+  /// No description provided for @docsTransfer1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Same Wi-Fi'**
+  String get docsTransfer1Title;
+
+  /// No description provided for @docsTransfer1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Put both devices on the same Wi-Fi. On the other one, open TapLoad or LocalSend in Receive mode.'**
+  String get docsTransfer1Body;
+
+  /// No description provided for @docsTransfer2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the device'**
+  String get docsTransfer2Title;
+
+  /// No description provided for @docsTransfer2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code with the other device, or tap it in the Devices list. Not showing up? Use Connect by IP and type its address.'**
+  String get docsTransfer2Body;
+
+  /// No description provided for @docsTransfer3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to send'**
+  String get docsTransfer3Title;
+
+  /// No description provided for @docsTransfer3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Under What to send, pick one or more creators, or the whole library. Turn on the new-only option to skip what the device already has.'**
+  String get docsTransfer3Body;
+
+  /// No description provided for @docsTransfer4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send, then accept'**
+  String get docsTransfer4Title;
+
+  /// No description provided for @docsTransfer4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.'**
+  String get docsTransfer4Body;
 }
 
 class _AppLocalizationsDelegate

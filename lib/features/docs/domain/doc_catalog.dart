@@ -1,5 +1,6 @@
 import 'package:tapload/core/platform/platform_info.dart';
 
+import '../presentation/tutorials/device_transfer.dart';
 import '../presentation/tutorials/extension_panel.dart';
 import '../presentation/tutorials/install_extension.dart';
 import '../presentation/tutorials/pair_extension.dart';
@@ -16,6 +17,7 @@ final List<DocTutorial> docTutorials = <DocTutorial>[
   tiktokImportTutorial,
   tiktokAccountsTutorial,
   tiktokSyncTutorial,
+  deviceTransferTutorial,
 ];
 
 List<DocTutorial> docTutorialsFor(DocPlatform platform) => [
