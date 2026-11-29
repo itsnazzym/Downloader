@@ -60,6 +60,25 @@ void main() {
     expect(find.text('4 étapes'), findsOneWidget);
   });
 
+  testWidgets('on a phone the hub carries a Docs title bar', (tester) async {
+    await pumpDocs(tester, view(), size: const Size(390, 800));
+    expect(find.text('Docs'), findsOneWidget);
+    expect(find.text('Tuto shared'), findsOneWidget);
+  });
+
+  testWidgets('the reader keeps its own header, without the settings bar', (
+    tester,
+  ) async {
+    await pumpDocs(
+      tester,
+      view(tutorialId: 'shared'),
+      size: const Size(390, 800),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Docs'), findsNothing);
+    expect(find.text('Étape 1 sur 3'), findsOneWidget);
+  });
+
   testWidgets('hub hides Windows-only tutorials on Android', (tester) async {
     await pumpDocs(tester, view(platform: DocPlatform.android));
     expect(find.text('Tuto shared'), findsOneWidget);

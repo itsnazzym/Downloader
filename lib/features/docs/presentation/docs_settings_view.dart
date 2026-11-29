@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tapload/features/docs/domain/doc_catalog.dart';
+import 'package:tapload/core/ui/settings/widgets/settings_app_bar.dart';
 import 'package:tapload/features/docs/domain/doc_model.dart';
+import 'package:tapload/l10n/l10n_ext.dart';
 
 import 'docs_home.dart';
 import 'docs_reader.dart';
@@ -62,9 +64,15 @@ class _DocsSettingsViewState extends State<DocsSettingsView> {
         onClose: () => setState(() => _openId = null),
       );
     }
-    return DocsHome(
-      tutorials: available,
-      onOpen: (t) => setState(() => _openId = t.id),
+    // The bar is the settings pages' own: absent inside a design's frame, a
+    // title with a back button on phones. The reader has its own header.
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: buildSettingsAppBar(context, title: context.l10n.settingsDocs),
+      body: DocsHome(
+        tutorials: available,
+        onOpen: (t) => setState(() => _openId = t.id),
+      ),
     );
   }
 }
