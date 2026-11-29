@@ -242,8 +242,17 @@
                 <button type="button" id="preview-close-btn" class="preview-close-btn" aria-label="Fermer" data-i18n-aria="closeBtn">✕</button>
             </div>
             <div class="preview-media-container">
-                <video id="preview-video-player" controls autoplay playsinline loop muted></video>
+                <video id="preview-video-player" controls autoplay playsinline loop></video>
                 <img id="preview-fallback-img" class="preview-img-fallback hidden" alt="Aperçu miniature">
+                <div id="preview-error" class="preview-error" role="alert" hidden>
+                    <span id="preview-error-text" class="preview-error-text"></span>
+                    <button type="button" id="preview-open-btn" class="preview-open-btn" data-i18n="feedPreviewOpenPage">Ouvrir la page d'origine</button>
+                </div>
+            </div>
+            <div class="preview-nav">
+                <button type="button" id="preview-prev-btn" class="preview-nav-btn" aria-label="Précédente" data-i18n-aria="feedPreviewPrev" title="Précédente">‹</button>
+                <span id="preview-position" class="preview-position" aria-live="polite"></span>
+                <button type="button" id="preview-next-btn" class="preview-nav-btn" aria-label="Suivante" data-i18n-aria="feedPreviewNext" title="Suivante">›</button>
             </div>
             <div class="preview-footer">
                 <span id="preview-modal-title" class="preview-title"></span>
@@ -372,6 +381,7 @@
     <script src="feed_store.js"></script>
     <script src="x_actions_ui.js"></script>
     <script src="selection.js"></script>
+    <script src="preview.js"></script>
     <script src="download_tracker.js"></script>
     <script src="feed_panel.js"></script>
 </body>

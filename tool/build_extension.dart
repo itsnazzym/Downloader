@@ -56,6 +56,7 @@ Future<void> main(List<String> args) async {
       'x_actions.js',
       'x_actions_ui.js',
       'selection.js',
+      'preview.js',
       'download_tracker.js',
       'badge.js',
       'stream_sniffer.js',
