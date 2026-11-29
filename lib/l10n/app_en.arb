@@ -2537,5 +2537,13 @@
   "archiveAccountLastOne": "The last account cannot be deleted.",
   "archiveAccountUnavailable": "Accounts are not available right now.",
   "archiveAccountForgetHandle": "Forget @{handle}",
-  "@archiveAccountForgetHandle": {"placeholders": {"handle": {"type": "String"}}}
+  "@archiveAccountForgetHandle": {"placeholders": {"handle": {"type": "String"}}},
+  "archiveUnavailableTotal": "{count} unavailable",
+  "@archiveUnavailableTotal": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "archiveUnavailableDeleted": "{count} deleted",
+  "@archiveUnavailableDeleted": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "archiveUnavailablePrivate": "{count} private",
+  "@archiveUnavailablePrivate": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "archiveUnavailableChecking": "Checking {done}/{total}",
+  "@archiveUnavailableChecking": {"placeholders": {"done": {"type": "int", "format": "decimalPattern"}, "total": {"type": "int", "format": "decimalPattern"}}}
 }

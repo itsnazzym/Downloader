@@ -18,11 +18,13 @@ import 'package:tapload/core/theme/theme_presets.dart';
 import 'package:tapload/features/archive/data/datasources/tiktok_account_store.dart';
 import 'package:tapload/features/archive/data/datasources/tiktok_archive_storage.dart';
 import 'package:tapload/features/archive/data/repositories/tiktok_archive_repository_impl.dart';
+import 'package:tapload/features/archive/data/services/tiktok_availability_verifier.dart';
+import 'package:tapload/features/archive/data/services/tiktok_video_cache_service.dart';
+import 'package:tapload/features/archive/domain/entities/tiktok_archive_catalog.dart';
 import 'package:tapload/features/archive/presentation/providers/tiktok_archive_provider.dart';
-import 'package:tapload/features/designs/porcelaine/porcelaine_workspace_model.dart';
+import 'package:tapload/features/archive/presentation/providers/tiktok_video_cache_provider.dart';
 import 'package:tapload/features/designs/signal/signal_home.dart';
 import 'package:tapload/features/downloader/presentation/providers/downloader_provider.dart';
-import 'package:tapload/features/downloader/presentation/providers/filtered_downloads_provider.dart';
 import 'package:tapload/features/onboarding/data/onboarding_store.dart';
 import 'package:tapload/features/transfer/presentation/transfer_controller.dart';
 import 'package:tapload/l10n/app_localizations.dart';
@@ -48,6 +50,7 @@ void main() {
     ThemePreset preset,
     Brightness brightness, {
     required Future<void> Function(ProviderContainer c, WidgetTester t) steps,
+    List<Override> overrides = const [],
   }) async {
     tester.view.physicalSize = const Size(2560, 1600);
     tester.view.devicePixelRatio = 2;
@@ -95,6 +98,7 @@ void main() {
           TikTokAccountStore(supportDirectory: dir),
         ),
         tikTokAutoDiscoveryPathProvider.overrideWithValue(null),
+        ...overrides,
         transferControllerProvider.overrideWith(
           (ref) => FakeTransferController(ref),
         ),
@@ -193,6 +197,77 @@ void main() {
             find.text('De quel compte vient cette archive ?'),
             findsOneWidget,
           );
+        },
+      );
+    });
+
+    testWidgets('$id: sync message with the unavailable tally', (tester) async {
+      // The notifier words the tally in the language of the settings.
+      await prefs.setString('locale', 'fr');
+      addTearDown(() => prefs.remove('locale'));
+      final cache = Directory.systemTemp.createTempSync('unavailable_cache_');
+      addTearDown(() {
+        try {
+          cache.deleteSync(recursive: true);
+        } on FileSystemException {
+          // A background write may still hold a file on Windows.
+        }
+      });
+      await render(
+        tester,
+        '${id}_unavailable',
+        preset,
+        brightness,
+        overrides: [
+          tiktokVideoCacheServiceProvider.overrideWith((ref) {
+            final service = TikTokVideoCacheService(cacheDirectory: cache);
+            ref.onDispose(service.dispose);
+            return service;
+          }),
+          tiktokAvailabilityVerifierFactoryProvider.overrideWith(
+            (ref) => () => TikTokAvailabilityVerifier(
+              // x0..x5 deleted, x6 private, the rest still online.
+              probe: (videoId, url) async {
+                final digit = int.parse(videoId.substring(1)) % 10;
+                return digit < 6
+                    ? TikTokAvailability.deleted
+                    : digit == 6
+                    ? TikTokAvailability.private
+                    : TikTokAvailability.available;
+              },
+              pause: Duration.zero,
+              delay: (d) async {},
+            ),
+          ),
+        ],
+        steps: (c, t) async {
+          final notifier = c.read(tikTokArchiveProvider.notifier);
+          final showcase = createShowcaseArchive();
+          final unfiled = [
+            for (var i = 0; i < 40; i++)
+              TikTokArchiveItem(
+                id: 'x$i',
+                url: 'https://www.tiktok.com/@/video/x$i',
+                date: DateTime(2026, 1, 1),
+                isFavorite: true,
+                isLiked: false,
+              ),
+          ];
+          await t.runAsync(() async {
+            await notifier.debugCommitCatalog(
+              c.read(tikTokArchiveProvider).activeAccountId!,
+              showcase.copyWith(videos: [...showcase.videos, ...unfiled]),
+            );
+            await notifier.debugCheckUnavailable();
+            notifier.setExtensionSyncResult(
+              ok: true,
+              message:
+                  '2 collections et 4 vidéos synchronisées. '
+                  '4 favoris classés dans 2/2 collections · 40 non classés.',
+            );
+          });
+          await t.pump(const Duration(milliseconds: 600));
+          expect(find.textContaining('28 introuvables'), findsOneWidget);
         },
       );
     });

@@ -11001,6 +11001,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forget @{handle}'**
   String archiveAccountForgetHandle(String handle);
+
+  /// No description provided for @archiveUnavailableTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unavailable'**
+  String archiveUnavailableTotal(int count);
+
+  /// No description provided for @archiveUnavailableDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} deleted'**
+  String archiveUnavailableDeleted(int count);
+
+  /// No description provided for @archiveUnavailablePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} private'**
+  String archiveUnavailablePrivate(int count);
+
+  /// No description provided for @archiveUnavailableChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {done}/{total}'**
+  String archiveUnavailableChecking(int done, int total);
 }
 
 class _AppLocalizationsDelegate

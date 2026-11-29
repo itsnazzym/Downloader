@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapload/features/archive/data/services/tiktok_video_cache_service.dart';
@@ -232,6 +233,154 @@ void main() {
     expect(isAvailable, isTrue);
 
     if (await videoFile.exists()) await videoFile.delete();
+  });
+
+  group('probeAvailability', () {
+    late HttpServer server;
+    var status = 200;
+    var body = '';
+
+    String page(Map<String, dynamic> detail) =>
+        '<html><script id="__UNIVERSAL_DATA_FOR_REHYDRATION__" '
+        'type="application/json">'
+        '${jsonEncode({
+          '__DEFAULT_SCOPE__': {'webapp.video-detail': detail},
+        })}</script></html>';
+
+    Future<TikTokAvailability> probe([String id = 'v1']) =>
+        service.probeAvailability(
+          id,
+          url: 'http://127.0.0.1:${server.port}/video/$id',
+        );
+
+    setUp(() async {
+      // The test binding answers every HttpClient with a 400: use the real one.
+      HttpOverrides.global = null;
+      status = 200;
+      body = '';
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      server.listen((request) {
+        request.response
+          ..statusCode = status
+          ..write(body)
+          ..close();
+      });
+    });
+    tearDown(() => server.close(force: true));
+
+    test('HTTP 404 is deleted', () async {
+      status = 404;
+      expect(await probe(), TikTokAvailability.deleted);
+    });
+
+    test('code 10204 without item is deleted', () async {
+      body = page({'statusCode': 10204, 'statusMsg': "item doesn't exist"});
+      expect(await probe(), TikTokAvailability.deleted);
+    });
+
+    test('code 10222 is private', () async {
+      body = page({'statusCode': 10222, 'statusMsg': ''});
+      expect(await probe(), TikTokAvailability.private);
+    });
+
+    test('status_self_see is private', () async {
+      body = page({'statusCode': 10000, 'statusMsg': 'status_self_see'});
+      expect(await probe(), TikTokAvailability.private);
+    });
+
+    test('an item struct means available even with a status message', () async {
+      body = page({
+        'statusCode': 0,
+        'statusMsg': '',
+        'itemInfo': {
+          'itemStruct': {'id': 'v1'},
+        },
+      });
+      expect(await probe(), TikTokAvailability.available);
+    });
+
+    test('rate limits, protections and unreadable pages are unknown', () async {
+      status = 429;
+      expect(await probe(), TikTokAvailability.unknown);
+      status = 503;
+      expect(await probe(), TikTokAvailability.unknown);
+      status = 200;
+      body = '<html>captcha</html>';
+      expect(await probe(), TikTokAvailability.unknown);
+    });
+
+    test('a refused connection is unknown', () async {
+      final port = server.port;
+      await server.close(force: true);
+      expect(
+        await service.probeAvailability(
+          'v1',
+          url: 'http://127.0.0.1:$port/video/v1',
+        ),
+        TikTokAvailability.unknown,
+      );
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    });
+
+    test('probing never records, checkAvailability does', () async {
+      status = 404;
+      await probe('gone_1');
+      expect(service.unavailableIds, isEmpty);
+
+      final available = await service.checkAvailability(
+        'gone_1',
+        url: 'http://127.0.0.1:${server.port}/video/gone_1',
+      );
+      expect(available, isFalse);
+      expect(service.unavailableIds, contains('gone_1'));
+    });
+  });
+
+  group('recordUnavailableBatch', () {
+    test('records every id, notifies once and survives a reload', () async {
+      final events = <Set<String>>[];
+      final sub = service.unavailableIdsStream.listen(events.add);
+
+      await service.recordUnavailableBatch({
+        'a': TikTokAvailability.deleted,
+        'b': TikTokAvailability.private,
+      });
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events, hasLength(1));
+      expect(service.unavailableIds, {'a', 'b'});
+
+      final index = File(p.join(tempDir.path, 'unavailable_index.json'));
+      expect(jsonDecode(await index.readAsString()), unorderedEquals(['a', 'b']));
+
+      // A fresh service trusts the markers: they are not wiped as legacy ones.
+      final reloaded = TikTokVideoCacheService(cacheDirectory: tempDir);
+      expect(await reloaded.getCachedVideoPath('a'), isNull);
+      expect(await reloaded.getCachedVideoPath('b'), isNull);
+      expect(reloaded.isUnavailable('a'), isTrue);
+      expect(reloaded.isUnavailable('b'), isTrue);
+      reloaded.dispose();
+      await sub.cancel();
+    });
+
+    test('markers carry the reason', () async {
+      await service.recordUnavailableBatch({
+        'gone': TikTokAvailability.deleted,
+        'hidden': TikTokAvailability.private,
+      });
+      final gone = File(p.join(tempDir.path, 'gone.unavailable'));
+      final hidden = File(p.join(tempDir.path, 'hidden.unavailable'));
+      expect(await gone.readAsString(), contains('10204'));
+      expect(await hidden.readAsString(), contains('10222'));
+    });
+
+    test('ignores available and unknown results', () async {
+      await service.recordUnavailableBatch({
+        'ok': TikTokAvailability.available,
+        'later': TikTokAvailability.unknown,
+      });
+      expect(service.unavailableIds, isEmpty);
+    });
   });
 }
 
