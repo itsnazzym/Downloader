@@ -520,8 +520,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get doNotDisturb => 'Ne pas déranger';
 
   @override
-  String get doNotDisturbDesc =>
-      'Couper les notifications de l\'app et de l\'extension';
+  String get doNotDisturbDesc => 'Couper toutes les notifications de l\'app';
 
   @override
   String get cookiesFromBrowser => 'Cookies du navigateur';

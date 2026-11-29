@@ -513,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doNotDisturb => 'Do not disturb';
 
   @override
-  String get doNotDisturbDesc => 'Silence all app and extension notifications';
+  String get doNotDisturbDesc => 'Silence all app notifications';
 
   @override
   String get cookiesFromBrowser => 'Cookies from browser';

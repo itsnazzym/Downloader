@@ -226,7 +226,7 @@
   "adultSites": "Sites pour adultes",
   "adultSitesDesc": "Activer le contenu soumis à restriction d'âge",
   "doNotDisturb": "Ne pas déranger",
-  "doNotDisturbDesc": "Couper les notifications de l'app et de l'extension",
+  "doNotDisturbDesc": "Couper toutes les notifications de l'app",
   "cookiesFromBrowser": "Cookies du navigateur",
   "extensionApiToken": "Jeton API de l'extension",
   "localServerPort": "Port du serveur local",

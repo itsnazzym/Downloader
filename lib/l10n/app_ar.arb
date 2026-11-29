@@ -226,7 +226,7 @@
   "adultSites": "مواقع للبالغين",
   "adultSitesDesc": "تفعيل المحتوى المقيد بالعمر",
   "doNotDisturb": "عدم الإزعاج",
-  "doNotDisturbDesc": "كتم إشعارات التطبيق والإضافة",
+  "doNotDisturbDesc": "كتم جميع إشعارات التطبيق",
   "cookiesFromBrowser": "ملفات تعريف الارتباط من المتصفح",
   "extensionApiToken": "رمز API للإضافة",
   "localServerPort": "منفذ الخادم المحلي",

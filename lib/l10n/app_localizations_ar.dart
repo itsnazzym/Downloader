@@ -513,7 +513,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get doNotDisturb => 'عدم الإزعاج';
 
   @override
-  String get doNotDisturbDesc => 'كتم إشعارات التطبيق والإضافة';
+  String get doNotDisturbDesc => 'كتم جميع إشعارات التطبيق';
 
   @override
   String get cookiesFromBrowser => 'ملفات تعريف الارتباط من المتصفح';

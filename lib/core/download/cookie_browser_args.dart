@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 class CookieBrowserArgs {
   static const String defaultBrowser = 'firefox';
 
@@ -96,9 +98,20 @@ class CookieBrowserArgs {
     return trimmed;
   }
 
+  // Browsers whose cookie store yt-dlp failed to read this session (Chrome and
+  // Edge encrypt it so only the browser itself can open it). Retrying them on
+  // every download just adds a failed yt-dlp run before the real one.
+  static final Set<String> _unreadable = <String>{};
+
+  static void markUnreadable(String browser) =>
+      _unreadable.add(browser.trim().toLowerCase());
+
+  @visibleForTesting
+  static void resetUnreadable() => _unreadable.clear();
+
   static List<String> ytDlpArgs(String? browser) {
     final resolved = resolve(browser, autoDetect: true);
-    if (resolved == 'none') {
+    if (resolved == 'none' || _unreadable.contains(resolved)) {
       return const [];
     }
     return ['--cookies-from-browser', resolved];

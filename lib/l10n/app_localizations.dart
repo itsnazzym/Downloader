@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @doNotDisturbDesc.
   ///
   /// In en, this message translates to:
-  /// **'Silence all app and extension notifications'**
+  /// **'Silence all app notifications'**
   String get doNotDisturbDesc;
 
   /// No description provided for @cookiesFromBrowser.

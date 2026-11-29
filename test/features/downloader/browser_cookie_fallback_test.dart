@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tapload/core/download/cookie_browser_args.dart';
 import 'package:tapload/core/download/yt_dlp_cookie_args.dart';
 import 'package:tapload/core/services/binary/binary_locator.dart';
 import 'package:tapload/core/services/binary/process_runner.dart';
@@ -42,6 +43,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   downloadRetryTests();
   setUp(YtDlpSource.metadataProbeLimiter.reset);
+  // The source remembers unreadable browsers for the session: isolate tests.
+  setUp(CookieBrowserArgs.resetUnreadable);
 
   group('YtDlpCookieArgs.isBrowserCookieError', () {
     test('detects browser cookie extraction failures', () {
@@ -112,6 +115,15 @@ void main() {
       expect(runner.calls, hasLength(2));
       expect(runner.calls.first, contains('--cookies-from-browser'));
       expect(runner.calls.last, isNot(contains('--cookies-from-browser')));
+
+      // Remembered: the next fetch does not retry the unreadable browser.
+      runner.calls.clear();
+      await source.fetchMetadata(
+        'https://www.youtube.com/watch?v=BaW_jenozKc',
+        cookieBrowser: 'chrome',
+      );
+      expect(runner.calls, hasLength(1));
+      expect(runner.calls.single, isNot(contains('--cookies-from-browser')));
     },
     skip: Platform.isAndroid ? 'Android never uses browser cookies' : false,
   );

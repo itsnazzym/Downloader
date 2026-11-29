@@ -226,7 +226,7 @@
   "adultSites": "Adult sites",
   "adultSitesDesc": "Enable support for age-restricted content",
   "doNotDisturb": "Do not disturb",
-  "doNotDisturbDesc": "Silence all app and extension notifications",
+  "doNotDisturbDesc": "Silence all app notifications",
   "cookiesFromBrowser": "Cookies from browser",
   "extensionApiToken": "Extension API token",
   "localServerPort": "Local server port",
