@@ -6734,4 +6734,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsPanelSceneSend => 'Send selection';
+
+  @override
+  String get docsTiktokImportTitle => 'Import a TikTok archive';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'Load your favorites and likes from TikTok\'s JSON export.';
+
+  @override
+  String get docsTiktokImport1Title => 'Request your data from TikTok';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'In TikTok, request your data as a JSON file (Settings › Account › Download your data). TikTok tells you when it is ready.';
+
+  @override
+  String get docsTiktokImport2Title => 'Import the file in Archives';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'In TapLoad, open Archives and choose Import your TikTok export, then pick the JSON file. Your favorites and likes load.';
+
+  @override
+  String get docsTiktokImport3Title => 'Choose the account';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'If the file matches none of your accounts, TapLoad asks which account it comes from. Pick one or create a new account.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'Manage several accounts';
+
+  @override
+  String get docsTiktokAccountsSummary =>
+      'Keep one archive per TikTok account.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'The account bar';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'At the top of Archives, the bar shows which account\'s archive is on screen. With one account, tap its name to rename it.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'Switch accounts';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'From two accounts on, the name becomes a selector: pick an account to show its archive.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'Rename, delete, add';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'The same menu has Rename account, Delete account (permanent, with a confirmation) and New account.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'Forget the handle';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'If an account is tied to the wrong TikTok handle, or you renamed it on TikTok, Forget @handle detaches it. The next import or sync ties it again.';
+
+  @override
+  String get docsTiktokSyncTitle => 'Sync your collections';
+
+  @override
+  String get docsTiktokSyncSummary =>
+      'Refresh your TikTok collections from the browser.';
+
+  @override
+  String get docsTiktokSync1Title => 'Keep TikTok open';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'Open tiktok.com in a browser where the TapLoad extension is paired, signed in to your TikTok account.';
+
+  @override
+  String get docsTiktokSync2Title => 'Pick the account';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'In Archives, select the account to update in the account bar. The sync is bound to the account on screen when you start it.';
+
+  @override
+  String get docsTiktokSync3Title => 'Start the sync';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'Press Sync my collections. The extension fetches your collections\' videos from the open TikTok page. Syncing is manual: run it again to refresh.';
+
+  @override
+  String get docsTiktokSync4Title => 'If it is refused';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'TapLoad refuses the sync when the browser is signed in to a different TikTok account than the selected one. Switch account in TapLoad, or sign in to the right one on TikTok.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'Download your data';
 }

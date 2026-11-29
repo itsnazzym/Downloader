@@ -11295,6 +11295,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send selection'**
   String get docsPanelSceneSend;
+
+  /// No description provided for @docsTiktokImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a TikTok archive'**
+  String get docsTiktokImportTitle;
+
+  /// No description provided for @docsTiktokImportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Load your favorites and likes from TikTok\'s JSON export.'**
+  String get docsTiktokImportSummary;
+
+  /// No description provided for @docsTiktokImport1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request your data from TikTok'**
+  String get docsTiktokImport1Title;
+
+  /// No description provided for @docsTiktokImport1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In TikTok, request your data as a JSON file (Settings › Account › Download your data). TikTok tells you when it is ready.'**
+  String get docsTiktokImport1Body;
+
+  /// No description provided for @docsTiktokImport2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the file in Archives'**
+  String get docsTiktokImport2Title;
+
+  /// No description provided for @docsTiktokImport2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In TapLoad, open Archives and choose Import your TikTok export, then pick the JSON file. Your favorites and likes load.'**
+  String get docsTiktokImport2Body;
+
+  /// No description provided for @docsTiktokImport3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account'**
+  String get docsTiktokImport3Title;
+
+  /// No description provided for @docsTiktokImport3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If the file matches none of your accounts, TapLoad asks which account it comes from. Pick one or create a new account.'**
+  String get docsTiktokImport3Body;
+
+  /// No description provided for @docsTiktokAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage several accounts'**
+  String get docsTiktokAccountsTitle;
+
+  /// No description provided for @docsTiktokAccountsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep one archive per TikTok account.'**
+  String get docsTiktokAccountsSummary;
+
+  /// No description provided for @docsTiktokAccounts1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The account bar'**
+  String get docsTiktokAccounts1Title;
+
+  /// No description provided for @docsTiktokAccounts1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'At the top of Archives, the bar shows which account\'s archive is on screen. With one account, tap its name to rename it.'**
+  String get docsTiktokAccounts1Body;
+
+  /// No description provided for @docsTiktokAccounts2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch accounts'**
+  String get docsTiktokAccounts2Title;
+
+  /// No description provided for @docsTiktokAccounts2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'From two accounts on, the name becomes a selector: pick an account to show its archive.'**
+  String get docsTiktokAccounts2Body;
+
+  /// No description provided for @docsTiktokAccounts3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename, delete, add'**
+  String get docsTiktokAccounts3Title;
+
+  /// No description provided for @docsTiktokAccounts3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The same menu has Rename account, Delete account (permanent, with a confirmation) and New account.'**
+  String get docsTiktokAccounts3Body;
+
+  /// No description provided for @docsTiktokAccounts4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget the handle'**
+  String get docsTiktokAccounts4Title;
+
+  /// No description provided for @docsTiktokAccounts4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account is tied to the wrong TikTok handle, or you renamed it on TikTok, Forget @handle detaches it. The next import or sync ties it again.'**
+  String get docsTiktokAccounts4Body;
+
+  /// No description provided for @docsTiktokSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync your collections'**
+  String get docsTiktokSyncTitle;
+
+  /// No description provided for @docsTiktokSyncSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh your TikTok collections from the browser.'**
+  String get docsTiktokSyncSummary;
+
+  /// No description provided for @docsTiktokSync1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep TikTok open'**
+  String get docsTiktokSync1Title;
+
+  /// No description provided for @docsTiktokSync1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tiktok.com in a browser where the TapLoad extension is paired, signed in to your TikTok account.'**
+  String get docsTiktokSync1Body;
+
+  /// No description provided for @docsTiktokSync2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the account'**
+  String get docsTiktokSync2Title;
+
+  /// No description provided for @docsTiktokSync2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In Archives, select the account to update in the account bar. The sync is bound to the account on screen when you start it.'**
+  String get docsTiktokSync2Body;
+
+  /// No description provided for @docsTiktokSync3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the sync'**
+  String get docsTiktokSync3Title;
+
+  /// No description provided for @docsTiktokSync3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Sync my collections. The extension fetches your collections\' videos from the open TikTok page. Syncing is manual: run it again to refresh.'**
+  String get docsTiktokSync3Body;
+
+  /// No description provided for @docsTiktokSync4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is refused'**
+  String get docsTiktokSync4Title;
+
+  /// No description provided for @docsTiktokSync4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad refuses the sync when the browser is signed in to a different TikTok account than the selected one. Switch account in TapLoad, or sign in to the right one on TikTok.'**
+  String get docsTiktokSync4Body;
+
+  /// No description provided for @docsTiktokSceneDownloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your data'**
+  String get docsTiktokSceneDownloadData;
 }
 
 class _AppLocalizationsDelegate

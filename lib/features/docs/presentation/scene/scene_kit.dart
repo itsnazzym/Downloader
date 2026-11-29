@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:tapload/core/platform/platform_info.dart';
 import 'package:tapload/core/theme/app_colors.dart';
+import 'package:tapload/features/docs/domain/doc_model.dart';
 
 // Simplified replicas of TapLoad's screens, coloured from the active design.
 // They take their texts from the caller so every label is localized.
@@ -504,6 +506,62 @@ class SceneThumb extends StatelessWidget {
                 child: Icon(Icons.check_rounded, size: 11, color: c.onPrimary),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The window on desktop, a phone on Android, for screens both share.
+class SceneFrame extends StatelessWidget {
+  const SceneFrame({super.key, required this.child, this.activeRail = 1});
+
+  final Widget child;
+  final int activeRail;
+
+  @override
+  Widget build(BuildContext context) => PlatformInfo.isMobile
+      ? ScenePhone(child: child)
+      : SceneWindow(activeRail: activeRail, child: child);
+}
+
+/// The canvas size matching [SceneFrame] on this platform.
+DocSceneSize adaptiveSceneSize() =>
+    PlatformInfo.isMobile ? DocSceneSize.phone : DocSceneSize.window;
+
+/// The account name pill of the archive screen.
+class SceneAccountPill extends StatelessWidget {
+  const SceneAccountPill(this.name, {super.key, this.chevron = false});
+
+  final String name;
+  final bool chevron;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: c.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.account_circle_outlined, size: 16, color: c.primary),
+          const SizedBox(width: 6),
+          Text(
+            name,
+            maxLines: 1,
+            style: TextStyle(
+              color: c.textPrimary,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (chevron)
+            Icon(Icons.expand_more_rounded, size: 16, color: c.textSecondary),
         ],
       ),
     );

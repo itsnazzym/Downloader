@@ -6817,4 +6817,105 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsPanelSceneSend => 'Envoyer la sélection';
+
+  @override
+  String get docsTiktokImportTitle => 'Importer une archive TikTok';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'Charge tes favoris et tes J’aime depuis l’export JSON de TikTok.';
+
+  @override
+  String get docsTiktokImport1Title => 'Demande tes données à TikTok';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'Dans TikTok, demande tes données au format JSON (Paramètres › Compte › Télécharger tes données). TikTok te prévient quand le fichier est prêt.';
+
+  @override
+  String get docsTiktokImport2Title => 'Importe le fichier dans Archives';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'Dans TapLoad, ouvre Archives et choisis Importer votre export TikTok, puis sélectionne le fichier JSON. Tes favoris et tes J’aime se chargent.';
+
+  @override
+  String get docsTiktokImport3Title => 'Choisis le compte';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'Si le fichier ne correspond à aucun de tes comptes, TapLoad demande de quel compte il vient. Choisis-en un ou crée-en un nouveau.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'Gérer plusieurs comptes';
+
+  @override
+  String get docsTiktokAccountsSummary =>
+      'Garde une archive par compte TikTok.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'La barre de compte';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'En haut d’Archives, la barre indique le compte dont l’archive est affichée. Avec un seul compte, touche son nom pour le renommer.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'Passe d’un compte à l’autre';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'À partir de deux comptes, le nom devient un sélecteur : choisis un compte pour afficher son archive.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'Renomme, supprime, ajoute';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'Le même menu propose Renommer le compte, Supprimer le compte (définitif, avec confirmation) et Nouveau compte.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'Oublier le pseudo';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'Si un compte est rattaché au mauvais pseudo TikTok, ou si tu l’as renommé sur TikTok, Oublier @pseudo le détache. Le prochain import ou la prochaine synchro le rattache à nouveau.';
+
+  @override
+  String get docsTiktokSyncTitle => 'Synchroniser les collections';
+
+  @override
+  String get docsTiktokSyncSummary =>
+      'Actualise tes collections TikTok depuis le navigateur.';
+
+  @override
+  String get docsTiktokSync1Title => 'Garde TikTok ouvert';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'Ouvre tiktok.com dans un navigateur où l’extension TapLoad est appairée, connecté à ton compte TikTok.';
+
+  @override
+  String get docsTiktokSync2Title => 'Choisis le compte';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'Dans Archives, sélectionne dans la barre le compte à mettre à jour. La synchro est liée au compte affiché quand tu la lances.';
+
+  @override
+  String get docsTiktokSync3Title => 'Lance la synchro';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'Appuie sur Synchroniser mes collections. L’extension récupère les vidéos de tes collections depuis la page TikTok ouverte. La synchro est manuelle : relance-la pour actualiser.';
+
+  @override
+  String get docsTiktokSync4Title => 'Si elle est refusée';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'TapLoad refuse la synchro quand le navigateur est connecté à un autre compte TikTok que celui sélectionné. Change de compte dans TapLoad, ou connecte-toi au bon compte sur TikTok.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'Télécharger tes données';
 }

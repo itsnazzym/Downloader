@@ -6735,4 +6735,103 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsPanelSceneSend => 'إرسال المحدد';
+
+  @override
+  String get docsTiktokImportTitle => 'استيراد أرشيف تيك توك';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'حمّل مفضلاتك وإعجاباتك من ملف JSON الذي يصدّره تيك توك.';
+
+  @override
+  String get docsTiktokImport1Title => 'اطلب بياناتك من تيك توك';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'في تيك توك، اطلب بياناتك بصيغة JSON (الإعدادات › الحساب › تنزيل بياناتك). يخبرك تيك توك عندما يصبح الملف جاهزًا.';
+
+  @override
+  String get docsTiktokImport2Title => 'استورد الملف في الأرشيف';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'في TapLoad افتح الأرشيف واختر «استيراد ملف تيك توك»، ثم اختر ملف JSON. تُحمَّل مفضلاتك وإعجاباتك.';
+
+  @override
+  String get docsTiktokImport3Title => 'اختر الحساب';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'إذا لم يطابق الملف أيًّا من حساباتك، يسأل TapLoad عن الحساب الذي يعود إليه. اختر حسابًا أو أنشئ حسابًا جديدًا.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'إدارة عدة حسابات';
+
+  @override
+  String get docsTiktokAccountsSummary => 'احتفظ بأرشيف لكل حساب تيك توك.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'شريط الحساب';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'في أعلى الأرشيف يبيّن الشريط الحساب الذي يُعرض أرشيفه. مع حساب واحد، المس اسمه لتغييره.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'انتقل بين الحسابات';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'بدءًا من حسابين يصبح الاسم محدِّدًا: اختر حسابًا لعرض أرشيفه.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'أعد التسمية واحذف وأضف';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'تضم القائمة نفسها إعادة تسمية الحساب وحذف الحساب (نهائي مع تأكيد) وحسابًا جديدًا.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'نسيان المعرّف';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'إذا ارتبط حساب بمعرّف تيك توك خاطئ، أو غيّرت معرّفه على تيك توك، فإن «نسيان @المعرّف» يفصله. يربطه الاستيراد أو المزامنة التالية من جديد.';
+
+  @override
+  String get docsTiktokSyncTitle => 'مزامنة المجموعات';
+
+  @override
+  String get docsTiktokSyncSummary => 'حدّث مجموعات تيك توك من المتصفح.';
+
+  @override
+  String get docsTiktokSync1Title => 'أبقِ تيك توك مفتوحًا';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'افتح tiktok.com في متصفح تم فيه إقران إضافة TapLoad، وسجّل الدخول إلى حسابك على تيك توك.';
+
+  @override
+  String get docsTiktokSync2Title => 'اختر الحساب';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'في الأرشيف اختر من الشريط الحساب المراد تحديثه. ترتبط المزامنة بالحساب المعروض عند بدئها.';
+
+  @override
+  String get docsTiktokSync3Title => 'ابدأ المزامنة';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'اضغط «مزامنة مجموعاتي». تجلب الإضافة فيديوهات مجموعاتك من صفحة تيك توك المفتوحة. المزامنة يدوية: أعد تشغيلها للتحديث.';
+
+  @override
+  String get docsTiktokSync4Title => 'إذا رُفضت';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'يرفض TapLoad المزامنة عندما يكون المتصفح مسجّلًا بحساب تيك توك مختلف عن الحساب المحدد. بدّل الحساب في TapLoad، أو سجّل الدخول إلى الحساب الصحيح على تيك توك.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'تنزيل بياناتك';
 }
