@@ -349,7 +349,7 @@ void main() {
 
     expect(
       t.c.read(tikTokArchiveProvider).syncMessage,
-      '5 vidéos synchronisées. 3 introuvables (2 supprimées, 1 privée)',
+      '3 introuvables (2 supprimées, 1 privée). 5 vidéos synchronisées.',
     );
   });
 
@@ -367,13 +367,13 @@ void main() {
 
     expect(
       t.c.read(tikTokArchiveProvider).syncMessage,
-      'Fait. Vérification 1/2 · 1 introuvable (1 supprimée)',
+      'Vérification 1/2 · 1 introuvable (1 supprimée). Fait.',
     );
     second.complete();
     await t.n.debugUnavailableCheck;
     expect(
       t.c.read(tikTokArchiveProvider).syncMessage,
-      'Fait. 1 introuvable (1 supprimée)',
+      '1 introuvable (1 supprimée). Fait.',
     );
   });
 

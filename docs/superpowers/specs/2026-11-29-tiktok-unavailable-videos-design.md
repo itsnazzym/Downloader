@@ -36,7 +36,8 @@ counters, and the user cannot tell why they were not classified.
 5. **Never delete files.** Downloaded files and `downloadListProvider` rows are not
    touched: the local copy still plays and is often the only one left.
 6. **One line in the sync message.** The notifier keeps the base message of the
-   sync and appends one line, refreshed with each batch and at the end:
+   sync and puts one line in front of it (the designs cut a long message to one
+   line, so a trailing tally would never be seen), refreshed with each batch and at the end:
    running `Vérification 3 200/14 044 · 2 800 introuvables (2 100 supprimées, 700 privées)`,
    done `11 200 introuvables (8 900 supprimées, 2 300 privées)`. Nothing is shown when
    nothing is found. Words come from the ARB files (fr, en, ar). Every design already

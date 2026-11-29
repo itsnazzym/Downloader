@@ -14,8 +14,6 @@ import '../../data/datasources/tiktok_archive_parser.dart';
 import '../../data/repositories/tiktok_archive_repository_impl.dart';
 import '../../data/services/tiktok_availability_verifier.dart';
 import '../../data/services/tiktok_collection_reconciliation_service.dart';
-import '../../data/services/tiktok_video_cache_service.dart'
-    show TikTokAvailability;
 import '../../../downloader/presentation/providers/downloader_provider.dart';
 import '../../../../core/logger/logger_service.dart';
 import '../../../../core/providers/settings_provider.dart';
@@ -246,6 +244,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
 
   @visibleForTesting
   Future<void> get debugUnavailableCheck => _unavailableCheck;
+
+  @visibleForTesting
+  Future<void> debugCheckUnavailable() =>
+      _unavailableCheck = _checkUnavailable(_activeId);
 
   late final Future<void> initialized;
 
@@ -1061,11 +1063,16 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     return parts.isEmpty ? null : parts.join(' · ');
   }
 
+  /// First, not last: the designs cut a long sync message to one line, and the
+  /// tally is what the user is waiting for.
+  String _withLine(String message, String? line) =>
+      line == null ? message : '$line. $message';
+
   void _setUnavailableLine(String? line) {
     _unavailableLine = line;
     final base = _baseSyncMessage;
     if (base == null || state.syncMessage != _composedSyncMessage) return;
-    _composedSyncMessage = line == null ? base : '$base $line';
+    _composedSyncMessage = _withLine(base, line);
     state = state.copyWith(syncMessage: _composedSyncMessage);
   }
 
@@ -1290,7 +1297,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     _extensionSyncRequestId++;
     final line = ok ? _unavailableLine : null;
     _baseSyncMessage = ok ? message : null;
-    _composedSyncMessage = line == null ? message : '$message $line';
+    _composedSyncMessage = _withLine(message, line);
     state = state.copyWith(
       syncStatus: !ok
           ? TikTokSyncStatus.failed
