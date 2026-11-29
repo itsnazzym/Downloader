@@ -605,6 +605,44 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     }
   }
 
+  /// Recounts every collection from [videos], using the same membership rules
+  /// as the collection filter so a card never disagrees with its own list.
+  /// The virtual "Favoris non classés" / "Vidéos Likées" collections have no
+  /// ids and their videos carry no collection name, so they need dedicated
+  /// rules (counting by name would always give 0).
+  @visibleForTesting
+  static List<TikTokCollectionItem> recountCollections(
+    List<TikTokArchiveItem> videos,
+    List<TikTokCollectionItem> collections,
+  ) {
+    return collections
+        .map((col) {
+          final int count;
+          if (col.name == 'Vidéos Likées') {
+            count = videos.where((v) => v.isLiked).length;
+          } else if (col.name == 'Favoris non classés') {
+            count = videos
+                .where(
+                  (v) =>
+                      v.isFavorite &&
+                      v.collectionIds.isEmpty &&
+                      (v.collectionName == null ||
+                          v.collectionName == 'Vidéos Likées' ||
+                          v.collectionName == 'Favoris non classés'),
+                )
+                .length;
+          } else if (col.id != null && col.id!.isNotEmpty) {
+            count = videos.where((v) => v.collectionIds.contains(col.id)).length;
+          } else {
+            count = videos
+                .where((v) => v.collectionName?.split(' · ').contains(col.name) ?? false)
+                .length;
+          }
+          return col.copyWith(videoCount: count);
+        })
+        .toList(growable: false);
+  }
+
   TikTokArchiveCatalog _purgeUnavailable(TikTokArchiveCatalog catalog) {
     final unavailableIds =
         _ref.read(tiktokUnavailableIdsProvider).valueOrNull ??
@@ -619,17 +657,10 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       return catalog;
     }
 
-    final updatedCollections = catalog.collections
-        .map((col) {
-          final count = remainingVideos.where((v) {
-            if (col.id != null && col.id!.isNotEmpty) {
-              return v.collectionIds.contains(col.id);
-            }
-            return v.collectionName == col.name;
-          }).length;
-          return col.copyWith(videoCount: count);
-        })
-        .toList(growable: false);
+    final updatedCollections = recountCollections(
+      remainingVideos,
+      catalog.collections,
+    );
 
     return catalog.copyWith(
       videos: remainingVideos,
