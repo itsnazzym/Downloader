@@ -11067,6 +11067,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advanced'**
   String get docsCategoryAdvanced;
+
+  /// No description provided for @oledLeadDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Short guides to the trickier features.'**
+  String get oledLeadDocs;
 }
 
 class _AppLocalizationsDelegate

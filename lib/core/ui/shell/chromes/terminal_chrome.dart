@@ -572,6 +572,7 @@ class _StatusLine extends StatelessWidget {
       '/settings/system' => l10n.settingsSystem,
       '/settings/plugins' => l10n.settingsPlugins,
       '/settings/smart_organizer' => l10n.smartOrganization,
+      '/settings/docs' => l10n.settingsDocs,
       _ => l10n.settingsGeneral,
     };
     return label.toLowerCase();

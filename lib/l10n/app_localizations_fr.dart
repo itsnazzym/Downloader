@@ -6686,4 +6686,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsCategoryAdvanced => 'Avancé';
+
+  @override
+  String get oledLeadDocs =>
+      'De courts guides pour les fonctions les moins évidentes.';
 }

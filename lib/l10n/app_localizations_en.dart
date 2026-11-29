@@ -6605,4 +6605,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsCategoryAdvanced => 'Advanced';
+
+  @override
+  String get oledLeadDocs => 'Short guides to the trickier features.';
 }

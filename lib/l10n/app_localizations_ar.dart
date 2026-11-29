@@ -6607,4 +6607,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsCategoryAdvanced => 'متقدم';
+
+  @override
+  String get oledLeadDocs => 'أدلة قصيرة للميزات الأقل وضوحًا.';
 }

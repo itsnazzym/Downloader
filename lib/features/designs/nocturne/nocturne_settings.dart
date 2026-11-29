@@ -49,6 +49,7 @@ class NocturneSettings extends StatelessWidget {
       l10n.smartOrganization,
       Icons.auto_awesome_motion_outlined,
     ),
+    ('/settings/docs', l10n.settingsDocs, Icons.menu_book_outlined),
   ];
 
   @override
