@@ -513,7 +513,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get doNotDisturb => 'عدم الإزعاج';
 
   @override
-  String get doNotDisturbDesc => 'كتم إشعارات التطبيق والإضافة';
+  String get doNotDisturbDesc => 'كتم جميع إشعارات التطبيق';
 
   @override
   String get cookiesFromBrowser => 'ملفات تعريف الارتباط من المتصفح';
@@ -849,6 +849,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get smartGuessScope =>
       'مطابقة أنماط بدون اتصال على العنوان (مسلسلات وموسيقى ودروس).';
+
+  @override
+  String get cookiesUnreadableTitle =>
+      'تعذّرت قراءة ملفات تعريف الارتباط للمتصفح';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'لم يتمكن TapLoad من قراءة ملفات تعريف الارتباط في $browser، لذا يستمر التنزيل بدون تسجيل دخولك. اختر Firefox أو اقرن الإضافة من الإعدادات > متقدم.';
+  }
 
   @override
   String get customRules => 'قواعد مخصصة';

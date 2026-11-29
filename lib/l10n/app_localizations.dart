@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @doNotDisturbDesc.
   ///
   /// In en, this message translates to:
-  /// **'Silence all app and extension notifications'**
+  /// **'Silence all app notifications'**
   String get doNotDisturbDesc;
 
   /// No description provided for @cookiesFromBrowser.
@@ -1671,6 +1671,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline pattern matching on the title (series, music, tutorials).'**
   String get smartGuessScope;
+
+  /// No description provided for @cookiesUnreadableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser cookies unreadable'**
+  String get cookiesUnreadableTitle;
+
+  /// No description provided for @cookiesUnreadableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad could not read the cookies of {browser}, so this download continues without your login. Pick Firefox or pair the extension in Settings > Advanced.'**
+  String cookiesUnreadableBody(String browser);
 
   /// No description provided for @customRules.
   ///

@@ -520,8 +520,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get doNotDisturb => 'Ne pas déranger';
 
   @override
-  String get doNotDisturbDesc =>
-      'Couper les notifications de l\'app et de l\'extension';
+  String get doNotDisturbDesc => 'Couper toutes les notifications de l\'app';
 
   @override
   String get cookiesFromBrowser => 'Cookies du navigateur';
@@ -868,6 +867,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get smartGuessScope =>
       'Détection hors ligne sur le titre (séries, musique, tutoriels).';
+
+  @override
+  String get cookiesUnreadableTitle => 'Cookies du navigateur illisibles';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'TapLoad n\'a pas pu lire les cookies de $browser : le téléchargement continue sans votre connexion. Choisissez Firefox ou appairez l\'extension dans Réglages > Avancé.';
+  }
 
   @override
   String get customRules => 'Règles personnalisées';

@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import '../../domain/entities/download_request.dart';
 import '../../domain/exceptions/yt_dlp_exception.dart';
 import '../../../../../core/logger/logger_service.dart';
+import '../../../../../core/services/notification_service.dart';
 import '../../../../../core/services/binary/binary_locator.dart';
 import '../../../../../core/services/binary/process_runner.dart';
 import '../../../../../core/download/cookie_browser_args.dart';
@@ -215,6 +216,7 @@ class YtDlpSource {
         LoggerService.w(
           'Browser cookies unreadable, retrying metadata without them',
         );
+        _noteUnreadableBrowserCookies(cookieBrowser);
         result = await _processRunner.run(
           ytDlp,
           YtDlpCookieArgs.withoutBrowserCookies(args),
@@ -336,6 +338,7 @@ class YtDlpSource {
         // A cancel that landed between the two processes must not restart it.
         if (started || _cancelRequested.contains(id)) rethrow;
         LoggerService.w('Browser cookies unreadable, retrying without them');
+        _noteUnreadableBrowserCookies(request.cookieBrowser);
         yield* _downloadUnlocked(id, request, allowBrowserCookies: false);
       }
     } finally {
@@ -1104,6 +1107,14 @@ class DownloadProgressEvent {
 
 /// yt-dlp could not read the browser cookie store; [download] retries once
 /// without browser cookies.
+/// Remembers that [cookieBrowser]'s cookies cannot be read and tells the user
+/// once. Later downloads skip the doomed `--cookies-from-browser` attempt.
+void _noteUnreadableBrowserCookies(String? cookieBrowser) {
+  final browser = CookieBrowserArgs.resolve(cookieBrowser, autoDetect: true);
+  CookieBrowserArgs.markUnreadable(browser);
+  unawaited(NotificationService().showBrowserCookiesUnreadable(browser));
+}
+
 class _BrowserCookiesUnreadable extends YtDlpException {
   _BrowserCookiesUnreadable(String log)
     : super(

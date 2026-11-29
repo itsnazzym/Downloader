@@ -513,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doNotDisturb => 'Do not disturb';
 
   @override
-  String get doNotDisturbDesc => 'Silence all app and extension notifications';
+  String get doNotDisturbDesc => 'Silence all app notifications';
 
   @override
   String get cookiesFromBrowser => 'Cookies from browser';
@@ -854,6 +854,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get smartGuessScope =>
       'Offline pattern matching on the title (series, music, tutorials).';
+
+  @override
+  String get cookiesUnreadableTitle => 'Browser cookies unreadable';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'TapLoad could not read the cookies of $browser, so this download continues without your login. Pick Firefox or pair the extension in Settings > Advanced.';
+  }
 
   @override
   String get customRules => 'Custom Rules';

@@ -202,6 +202,9 @@ class ShowcaseDownloaderRepository implements IDownloaderRepository {
   }
 
   @override
+  Future<String> holdDownload(DownloadRequest request) => startDownload(request);
+
+  @override
   Future<String> startDownload(DownloadRequest request) async {
     final id = 'showcase-added-${_items.length + 1}';
     _replace(

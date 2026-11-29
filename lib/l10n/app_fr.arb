@@ -226,7 +226,7 @@
   "adultSites": "Sites pour adultes",
   "adultSitesDesc": "Activer le contenu soumis à restriction d'âge",
   "doNotDisturb": "Ne pas déranger",
-  "doNotDisturbDesc": "Couper les notifications de l'app et de l'extension",
+  "doNotDisturbDesc": "Couper toutes les notifications de l'app",
   "cookiesFromBrowser": "Cookies du navigateur",
   "extensionApiToken": "Jeton API de l'extension",
   "localServerPort": "Port du serveur local",
@@ -408,6 +408,15 @@
   "smartGuessTitle": "Détection par motifs",
   "smartGuessDesc": "Classe automatiquement les fichiers selon des motifs courants : séries, musique, tutoriels.",
   "smartGuessScope": "Détection hors ligne sur le titre (séries, musique, tutoriels).",
+  "cookiesUnreadableTitle": "Cookies du navigateur illisibles",
+  "cookiesUnreadableBody": "TapLoad n'a pas pu lire les cookies de {browser} : le téléchargement continue sans votre connexion. Choisissez Firefox ou appairez l'extension dans Réglages > Avancé.",
+  "@cookiesUnreadableBody": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      }
+    }
+  },
   "customRules": "Règles personnalisées",
   "addRule": "Ajouter une règle",
   "noRulesDefined": "Aucune règle. Ajoutez-en une avec le bouton +.",

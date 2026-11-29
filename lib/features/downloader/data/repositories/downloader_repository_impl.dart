@@ -321,9 +321,16 @@ class DownloaderRepositoryImpl implements IDownloaderRepository {
   Stream<DownloadItem> get downloadUpdateStream => _controller.stream;
 
   @override
-  Future<String> startDownload(DownloadRequest request) async {
+  Future<String> startDownload(DownloadRequest request) =>
+      _addDownload(request, hold: false);
+
+  @override
+  Future<String> holdDownload(DownloadRequest request) =>
+      _addDownload(request, hold: true);
+
+  Future<String> _addDownload(DownloadRequest request, {required bool hold}) async {
     final id = const Uuid().v4();
-    LoggerService.i('Starting download: ${request.url}');
+    LoggerService.i('${hold ? 'Holding' : 'Starting'} download: ${request.url}');
 
     DownloadRequest effectiveRequest = request;
     if (request.url.contains('kick.com') && !request.maxSpeedMode) {
@@ -347,11 +354,13 @@ class DownloaderRepositoryImpl implements IDownloaderRepository {
       request: effectiveRequest,
       title: initialTitle,
       sortOrder: nextOrder,
-      status: DownloadStatus.extracting,
+      status: hold ? DownloadStatus.paused : DownloadStatus.extracting,
+      speed: hold ? 'Paused' : '',
     );
     _update(item);
 
-    unawaited(_startDownloadProcess(id, effectiveRequest));
+    // A held download waits for resumeDownload ("resume all").
+    if (!hold) unawaited(_startDownloadProcess(id, effectiveRequest));
     return id;
   }
 

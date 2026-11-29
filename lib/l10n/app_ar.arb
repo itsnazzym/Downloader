@@ -226,7 +226,7 @@
   "adultSites": "مواقع للبالغين",
   "adultSitesDesc": "تفعيل المحتوى المقيد بالعمر",
   "doNotDisturb": "عدم الإزعاج",
-  "doNotDisturbDesc": "كتم إشعارات التطبيق والإضافة",
+  "doNotDisturbDesc": "كتم جميع إشعارات التطبيق",
   "cookiesFromBrowser": "ملفات تعريف الارتباط من المتصفح",
   "extensionApiToken": "رمز API للإضافة",
   "localServerPort": "منفذ الخادم المحلي",
@@ -408,6 +408,15 @@
   "smartGuessTitle": "الكشف بالأنماط",
   "smartGuessDesc": "يصنّف الملفات تلقائياً حسب أنماط شائعة: مسلسلات وموسيقى ودروس.",
   "smartGuessScope": "مطابقة أنماط بدون اتصال على العنوان (مسلسلات وموسيقى ودروس).",
+  "cookiesUnreadableTitle": "تعذّرت قراءة ملفات تعريف الارتباط للمتصفح",
+  "cookiesUnreadableBody": "لم يتمكن TapLoad من قراءة ملفات تعريف الارتباط في {browser}، لذا يستمر التنزيل بدون تسجيل دخولك. اختر Firefox أو اقرن الإضافة من الإعدادات > متقدم.",
+  "@cookiesUnreadableBody": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      }
+    }
+  },
   "customRules": "قواعد مخصصة",
   "addRule": "إضافة قاعدة",
   "noRulesDefined": "لا توجد قواعد. أضف واحدة بزر +.",
