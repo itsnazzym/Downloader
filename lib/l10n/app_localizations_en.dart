@@ -6608,4 +6608,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oledLeadDocs => 'Short guides to the trickier features.';
+
+  @override
+  String get docsPairTitle => 'Pair the extension';
+
+  @override
+  String get docsPairSummary =>
+      'Link your browser to TapLoad with a 4-digit code.';
+
+  @override
+  String get docsPair1Title => 'Read the code in the extension';
+
+  @override
+  String get docsPair1Body =>
+      'Click the TapLoad icon in your browser. It shows a 4-digit code and waits for your approval.';
+
+  @override
+  String get docsPair2Title => 'Compare it in TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'TapLoad shows the same request. Check that both codes match, leading zeros included.';
+
+  @override
+  String get docsPair3Title => 'Allow the browser';
+
+  @override
+  String get docsPair3Body =>
+      'Click Allow. Deny pauses new requests for 10 minutes, Always deny for 24 hours, and a request expires after 2 minutes.';
+
+  @override
+  String get docsPair4Title => 'Find and remove browsers';
+
+  @override
+  String get docsPair4Body =>
+      'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once.';
+
+  @override
+  String get docsPairScenePending => 'Waiting for approval in the app';
+
+  @override
+  String get docsPairSceneCodeLabel => 'Comparison code';
 }

@@ -6610,4 +6610,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oledLeadDocs => 'أدلة قصيرة للميزات الأقل وضوحًا.';
+
+  @override
+  String get docsPairTitle => 'اقتران الإضافة';
+
+  @override
+  String get docsPairSummary => 'اربط متصفحك بـ TapLoad برمز من 4 أرقام.';
+
+  @override
+  String get docsPair1Title => 'اقرأ الرمز في الإضافة';
+
+  @override
+  String get docsPair1Body =>
+      'انقر على أيقونة TapLoad في المتصفح. يظهر رمز من 4 أرقام بانتظار موافقتك.';
+
+  @override
+  String get docsPair2Title => 'قارنه في TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'يعرض TapLoad الطلب نفسه. تأكد أن الرمزين متطابقان، بما في ذلك الأصفار في البداية.';
+
+  @override
+  String get docsPair3Title => 'اسمح للمتصفح';
+
+  @override
+  String get docsPair3Body =>
+      'انقر على «سماح». «رفض» يوقف الطلبات 10 دقائق و«الرفض دائمًا» 24 ساعة، وينتهي الطلب بعد دقيقتين.';
+
+  @override
+  String get docsPair4Title => 'اعثر على المتصفحات وأزلها';
+
+  @override
+  String get docsPair4Body =>
+      'الإعدادات › الإضافات › إضافة المتصفح تعرض كل متصفح مقترن. «إبطال» يقطع الاتصال فورًا.';
+
+  @override
+  String get docsPairScenePending => 'بانتظار الموافقة في التطبيق';
+
+  @override
+  String get docsPairSceneCodeLabel => 'رمز المقارنة';
 }

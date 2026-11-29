@@ -1,9 +1,10 @@
 import 'package:tapload/core/platform/platform_info.dart';
 
+import '../presentation/tutorials/pair_extension.dart';
 import 'doc_model.dart';
 
 /// Every tutorial, in the order the hub lists them within a category.
-final List<DocTutorial> docTutorials = <DocTutorial>[];
+final List<DocTutorial> docTutorials = <DocTutorial>[pairExtensionTutorial];
 
 List<DocTutorial> docTutorialsFor(DocPlatform platform) => [
   for (final t in docTutorials)

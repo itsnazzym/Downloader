@@ -403,7 +403,12 @@ class _QrPainter extends CustomPainter {
         paint,
       );
       canvas.drawRect(
-        Rect.fromLTWH((x + 0.7) * cell, (y + 0.7) * cell, 1.6 * cell, 1.6 * cell),
+        Rect.fromLTWH(
+          (x + 0.7) * cell,
+          (y + 0.7) * cell,
+          1.6 * cell,
+          1.6 * cell,
+        ),
         Paint()..color = Colors.white,
       );
       canvas.drawRect(

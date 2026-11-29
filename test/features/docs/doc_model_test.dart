@@ -7,28 +7,27 @@ import 'package:tapload/features/docs/presentation/doc_marker.dart';
 
 void main() {
   test('contrastRatio follows WCAG for white on black', () {
-    expect(
-      contrastRatio(Colors.white, Colors.black),
-      closeTo(21, 0.01),
-    );
+    expect(contrastRatio(Colors.white, Colors.black), closeTo(21, 0.01));
   });
 
-  test('docMarkerColor reaches 3:1 on surface and background of every preset',
-      () {
-    for (final preset in ThemePresets.all) {
-      final marker = docMarkerColor(preset);
-      expect(
-        contrastRatio(marker, preset.surface),
-        greaterThanOrEqualTo(3),
-        reason: '${preset.id} surface',
-      );
-      expect(
-        contrastRatio(marker, preset.background),
-        greaterThanOrEqualTo(3),
-        reason: '${preset.id} background',
-      );
-    }
-  });
+  test(
+    'docMarkerColor reaches 3:1 on surface and background of every preset',
+    () {
+      for (final preset in ThemePresets.all) {
+        final marker = docMarkerColor(preset);
+        expect(
+          contrastRatio(marker, preset.surface),
+          greaterThanOrEqualTo(3),
+          reason: '${preset.id} surface',
+        );
+        expect(
+          contrastRatio(marker, preset.background),
+          greaterThanOrEqualTo(3),
+          reason: '${preset.id} background',
+        );
+      }
+    },
+  );
 
   test('docTutorialById returns null for null and unknown ids', () {
     expect(docTutorialById(null), isNull);

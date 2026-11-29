@@ -87,24 +87,28 @@ class _SceneStageState extends State<SceneStage> {
   @override
   Widget build(BuildContext context) {
     final size = widget.size.size;
-    return FittedBox(
-      fit: BoxFit.contain,
-      child: SizedBox(
-        key: _stageKey,
-        width: size.width,
-        height: size.height,
-        child: _AnchorScope(
-          anchors: _anchors,
-          child: Stack(
-            children: [
-              Positioned.fill(child: widget.scene),
-              Positioned.fill(
-                child: DocAnnotationLayer(
-                  annotations: widget.annotations,
-                  anchors: _anchors,
+    // A scene is a picture of the app: text scaling must not reflow it.
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(
+          key: _stageKey,
+          width: size.width,
+          height: size.height,
+          child: _AnchorScope(
+            anchors: _anchors,
+            child: Stack(
+              children: [
+                Positioned.fill(child: widget.scene),
+                Positioned.fill(
+                  child: DocAnnotationLayer(
+                    annotations: widget.annotations,
+                    anchors: _anchors,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

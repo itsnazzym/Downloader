@@ -15,11 +15,7 @@ Widget host(
     child: Directionality(
       textDirection: dir,
       child: Center(
-        child: SizedBox(
-          width: size.width,
-          height: size.height,
-          child: child,
-        ),
+        child: SizedBox(width: size.width, height: size.height, child: child),
       ),
     ),
   );

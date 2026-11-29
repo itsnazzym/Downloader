@@ -11073,6 +11073,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short guides to the trickier features.'**
   String get oledLeadDocs;
+
+  /// No description provided for @docsPairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair the extension'**
+  String get docsPairTitle;
+
+  /// No description provided for @docsPairSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your browser to TapLoad with a 4-digit code.'**
+  String get docsPairSummary;
+
+  /// No description provided for @docsPair1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the code in the extension'**
+  String get docsPair1Title;
+
+  /// No description provided for @docsPair1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the TapLoad icon in your browser. It shows a 4-digit code and waits for your approval.'**
+  String get docsPair1Body;
+
+  /// No description provided for @docsPair2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it in TapLoad'**
+  String get docsPair2Title;
+
+  /// No description provided for @docsPair2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad shows the same request. Check that both codes match, leading zeros included.'**
+  String get docsPair2Body;
+
+  /// No description provided for @docsPair3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the browser'**
+  String get docsPair3Title;
+
+  /// No description provided for @docsPair3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click Allow. Deny pauses new requests for 10 minutes, Always deny for 24 hours, and a request expires after 2 minutes.'**
+  String get docsPair3Body;
+
+  /// No description provided for @docsPair4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and remove browsers'**
+  String get docsPair4Title;
+
+  /// No description provided for @docsPair4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once.'**
+  String get docsPair4Body;
+
+  /// No description provided for @docsPairScenePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval in the app'**
+  String get docsPairScenePending;
+
+  /// No description provided for @docsPairSceneCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison code'**
+  String get docsPairSceneCodeLabel;
 }
 
 class _AppLocalizationsDelegate

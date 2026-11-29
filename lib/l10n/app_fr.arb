@@ -2143,5 +2143,17 @@
   "docsCategoryTiktok": "TikTok",
   "docsCategoryDevices": "Appareils",
   "docsCategoryAdvanced": "Avancé",
-  "oledLeadDocs": "De courts guides pour les fonctions les moins évidentes."
+  "oledLeadDocs": "De courts guides pour les fonctions les moins évidentes.",
+  "docsPairTitle": "Appairer l’extension",
+  "docsPairSummary": "Relie ton navigateur à TapLoad avec un code à 4 chiffres.",
+  "docsPair1Title": "Lis le code dans l’extension",
+  "docsPair1Body": "Clique sur l’icône TapLoad du navigateur. Un code à 4 chiffres s’affiche, en attente de ton accord.",
+  "docsPair2Title": "Compare-le dans TapLoad",
+  "docsPair2Body": "TapLoad affiche la même demande. Vérifie que les deux codes sont identiques, zéros compris.",
+  "docsPair3Title": "Autorise le navigateur",
+  "docsPair3Body": "Clique sur Autoriser. Refuser bloque les demandes 10 minutes, Toujours refuser 24 heures, et une demande expire après 2 minutes.",
+  "docsPair4Title": "Retrouve et retire les navigateurs",
+  "docsPair4Body": "Réglages › Plugins › Extension navigateur liste chaque navigateur appairé. Révoquer le déconnecte aussitôt.",
+  "docsPairScenePending": "En attente de validation dans l’application",
+  "docsPairSceneCodeLabel": "Code de comparaison"
 }

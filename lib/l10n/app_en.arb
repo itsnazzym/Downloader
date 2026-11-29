@@ -2551,5 +2551,17 @@
   "docsCategoryTiktok": "TikTok",
   "docsCategoryDevices": "Devices",
   "docsCategoryAdvanced": "Advanced",
-  "oledLeadDocs": "Short guides to the trickier features."
+  "oledLeadDocs": "Short guides to the trickier features.",
+  "docsPairTitle": "Pair the extension",
+  "docsPairSummary": "Link your browser to TapLoad with a 4-digit code.",
+  "docsPair1Title": "Read the code in the extension",
+  "docsPair1Body": "Click the TapLoad icon in your browser. It shows a 4-digit code and waits for your approval.",
+  "docsPair2Title": "Compare it in TapLoad",
+  "docsPair2Body": "TapLoad shows the same request. Check that both codes match, leading zeros included.",
+  "docsPair3Title": "Allow the browser",
+  "docsPair3Body": "Click Allow. Deny pauses new requests for 10 minutes, Always deny for 24 hours, and a request expires after 2 minutes.",
+  "docsPair4Title": "Find and remove browsers",
+  "docsPair4Body": "Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once.",
+  "docsPairScenePending": "Waiting for approval in the app",
+  "docsPairSceneCodeLabel": "Comparison code"
 }

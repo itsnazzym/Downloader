@@ -26,34 +26,35 @@ void main() {
   tearDown(() => PlatformInfo.debugForceMobile = null);
 
   for (final preset in ThemePresets.all) {
-    testWidgets('${preset.id}: /settings/docs renders and the section is listed', (
-      tester,
-    ) async {
-      // On another section the page does not say "Docs" itself: only the
-      // design's section list can.
-      final (_, router) = await pumpFullApp(
-        tester,
-        '/settings/advanced',
-        preset: preset,
-      );
-      expect(find.byType(DocsSettingsView), findsNothing);
-      // Pastille keeps its less-used sections in a « more » menu.
-      if (preset.id == 'pastille') {
-        await tester.tap(find.byIcon(Icons.more_horiz_rounded));
-        await tester.pump(const Duration(milliseconds: 400));
-      }
-      expect(docsLabel, findsWidgets);
-      if (preset.id == 'pastille') {
-        await tester.tapAt(const Offset(5, 5));
-        await tester.pump(const Duration(milliseconds: 400));
-      }
-      router.go('/settings/docs');
-      await settle(tester);
-      expect(find.byType(DocsSettingsView), findsOneWidget);
-      expect(docsLabel, findsWidgets);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-    });
+    testWidgets(
+      '${preset.id}: /settings/docs renders and the section is listed',
+      (tester) async {
+        // On another section the page does not say "Docs" itself: only the
+        // design's section list can.
+        final (_, router) = await pumpFullApp(
+          tester,
+          '/settings/advanced',
+          preset: preset,
+        );
+        expect(find.byType(DocsSettingsView), findsNothing);
+        // Pastille keeps its less-used sections in a « more » menu.
+        if (preset.id == 'pastille') {
+          await tester.tap(find.byIcon(Icons.more_horiz_rounded));
+          await tester.pump(const Duration(milliseconds: 400));
+        }
+        expect(docsLabel, findsWidgets);
+        if (preset.id == 'pastille') {
+          await tester.tapAt(const Offset(5, 5));
+          await tester.pump(const Duration(milliseconds: 400));
+        }
+        router.go('/settings/docs');
+        await settle(tester);
+        expect(find.byType(DocsSettingsView), findsOneWidget);
+        expect(docsLabel, findsWidgets);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
   }
 
   testWidgets('the Android settings hub has a Docs row', (tester) async {
@@ -69,9 +70,7 @@ void main() {
           initialLocation: '/settings',
           pages: {'/settings': () => const AdaptiveSettingsHome()},
         ),
-        overrides: [
-          ...baseOverrides(),
-        ],
+        overrides: [...baseOverrides()],
       ),
     );
     await settle(tester);

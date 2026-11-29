@@ -10,71 +10,73 @@ import 'docs_test_harness.dart';
 void main() {
   for (final preset in ThemePresets.all) {
     for (final locale in const [Locale('fr'), Locale('ar')]) {
-      testWidgets('kit pieces draw without errors: ${preset.id} ${locale.languageCode}',
-          (tester) async {
-        await pumpDocs(
-          tester,
-          Column(
-            children: [
-              SizedBox(
-                width: 480,
-                height: 300,
-                child: SceneStage(
-                  size: DocSceneSize.window,
-                  annotations: const [],
-                  scene: SceneWindow(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SceneRow(
-                          title: 'Chrome',
-                          subtitle: 'Connecté',
-                          leading: Icon(Icons.public, size: 18),
-                          trailing: SceneToggle(),
-                        ),
-                        const SizedBox(height: 8),
-                        const SceneCard(child: Text('Carte')),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: const [
-                            SceneButton('Autoriser'),
-                            SizedBox(width: 8),
-                            SceneButton('Refuser', primary: false),
-                          ],
-                        ),
-                      ],
+      testWidgets(
+        'kit pieces draw without errors: ${preset.id} ${locale.languageCode}',
+        (tester) async {
+          await pumpDocs(
+            tester,
+            Column(
+              children: [
+                SizedBox(
+                  width: 480,
+                  height: 300,
+                  child: SceneStage(
+                    size: DocSceneSize.window,
+                    annotations: const [],
+                    scene: SceneWindow(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SceneRow(
+                            title: 'Chrome',
+                            subtitle: 'Connecté',
+                            leading: Icon(Icons.public, size: 18),
+                            trailing: SceneToggle(),
+                          ),
+                          const SizedBox(height: 8),
+                          const SceneCard(child: Text('Carte')),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: const [
+                              SceneButton('Autoriser'),
+                              SizedBox(width: 8),
+                              SceneButton('Refuser', primary: false),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(
-                width: 260,
-                height: 300,
-                child: SceneStage(
-                  size: DocSceneSize.phone,
-                  annotations: const [],
-                  scene: const ScenePhone(child: Center(child: SceneQr())),
-                ),
-              ),
-              SizedBox(
-                width: 180,
-                height: 270,
-                child: SceneStage(
-                  size: DocSceneSize.popup,
-                  annotations: const [],
-                  scene: const ScenePopup(
-                    child: Center(child: SceneCode('0042')),
+                SizedBox(
+                  width: 260,
+                  height: 300,
+                  child: SceneStage(
+                    size: DocSceneSize.phone,
+                    annotations: const [],
+                    scene: const ScenePhone(child: Center(child: SceneQr())),
                   ),
                 ),
-              ),
-            ],
-          ),
-          preset: preset,
-          locale: locale,
-          size: const Size(1000, 1200),
-        );
-        expect(tester.takeException(), isNull);
-      });
+                SizedBox(
+                  width: 180,
+                  height: 270,
+                  child: SceneStage(
+                    size: DocSceneSize.popup,
+                    annotations: const [],
+                    scene: const ScenePopup(
+                      child: Center(child: SceneCode('0042')),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            preset: preset,
+            locale: locale,
+            size: const Size(1000, 1200),
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   }
 

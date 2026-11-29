@@ -6690,4 +6690,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get oledLeadDocs =>
       'De courts guides pour les fonctions les moins évidentes.';
+
+  @override
+  String get docsPairTitle => 'Appairer l’extension';
+
+  @override
+  String get docsPairSummary =>
+      'Relie ton navigateur à TapLoad avec un code à 4 chiffres.';
+
+  @override
+  String get docsPair1Title => 'Lis le code dans l’extension';
+
+  @override
+  String get docsPair1Body =>
+      'Clique sur l’icône TapLoad du navigateur. Un code à 4 chiffres s’affiche, en attente de ton accord.';
+
+  @override
+  String get docsPair2Title => 'Compare-le dans TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'TapLoad affiche la même demande. Vérifie que les deux codes sont identiques, zéros compris.';
+
+  @override
+  String get docsPair3Title => 'Autorise le navigateur';
+
+  @override
+  String get docsPair3Body =>
+      'Clique sur Autoriser. Refuser bloque les demandes 10 minutes, Toujours refuser 24 heures, et une demande expire après 2 minutes.';
+
+  @override
+  String get docsPair4Title => 'Retrouve et retire les navigateurs';
+
+  @override
+  String get docsPair4Body =>
+      'Réglages › Plugins › Extension navigateur liste chaque navigateur appairé. Révoquer le déconnecte aussitôt.';
+
+  @override
+  String get docsPairScenePending =>
+      'En attente de validation dans l’application';
+
+  @override
+  String get docsPairSceneCodeLabel => 'Code de comparaison';
 }

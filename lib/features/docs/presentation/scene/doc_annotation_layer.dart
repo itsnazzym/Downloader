@@ -112,6 +112,7 @@ class DocAnnotationLayerState extends State<DocAnnotationLayer>
   Widget build(BuildContext context) {
     final color = docMarkerColor(AppColors.of(context).preset);
     final direction = Directionality.of(context);
+    final fontFamily = Theme.of(context).textTheme.bodyMedium?.fontFamily;
     return IgnorePointer(
       child: ListenableBuilder(
         listenable: Listenable.merge([_controller, widget.anchors]),
@@ -123,6 +124,7 @@ class DocAnnotationLayerState extends State<DocAnnotationLayer>
             progress: _controller.value,
             color: color,
             direction: direction,
+            fontFamily: fontFamily,
           ),
         ),
       ),
@@ -137,6 +139,7 @@ class _AnnotationPainter extends CustomPainter {
     required this.progress,
     required this.color,
     required this.direction,
+    required this.fontFamily,
   });
 
   final List<DocAnnotation> annotations;
@@ -144,6 +147,7 @@ class _AnnotationPainter extends CustomPainter {
   final double progress;
   final Color color;
   final TextDirection direction;
+  final String? fontFamily;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -236,6 +240,7 @@ class _AnnotationPainter extends CustomPainter {
         text: '$number',
         style: TextStyle(
           color: on,
+          fontFamily: fontFamily,
           fontSize: 12,
           fontWeight: FontWeight.w700,
           height: 1,

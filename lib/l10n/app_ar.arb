@@ -2143,5 +2143,17 @@
   "docsCategoryTiktok": "تيك توك",
   "docsCategoryDevices": "الأجهزة",
   "docsCategoryAdvanced": "متقدم",
-  "oledLeadDocs": "أدلة قصيرة للميزات الأقل وضوحًا."
+  "oledLeadDocs": "أدلة قصيرة للميزات الأقل وضوحًا.",
+  "docsPairTitle": "اقتران الإضافة",
+  "docsPairSummary": "اربط متصفحك بـ TapLoad برمز من 4 أرقام.",
+  "docsPair1Title": "اقرأ الرمز في الإضافة",
+  "docsPair1Body": "انقر على أيقونة TapLoad في المتصفح. يظهر رمز من 4 أرقام بانتظار موافقتك.",
+  "docsPair2Title": "قارنه في TapLoad",
+  "docsPair2Body": "يعرض TapLoad الطلب نفسه. تأكد أن الرمزين متطابقان، بما في ذلك الأصفار في البداية.",
+  "docsPair3Title": "اسمح للمتصفح",
+  "docsPair3Body": "انقر على «سماح». «رفض» يوقف الطلبات 10 دقائق و«الرفض دائمًا» 24 ساعة، وينتهي الطلب بعد دقيقتين.",
+  "docsPair4Title": "اعثر على المتصفحات وأزلها",
+  "docsPair4Body": "الإعدادات › الإضافات › إضافة المتصفح تعرض كل متصفح مقترن. «إبطال» يقطع الاتصال فورًا.",
+  "docsPairScenePending": "بانتظار الموافقة في التطبيق",
+  "docsPairSceneCodeLabel": "رمز المقارنة"
 }

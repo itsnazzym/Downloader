@@ -44,14 +44,12 @@ final winOnly = fake(
   category: DocCategory.advanced,
 );
 
-Widget view({
-  String? tutorialId,
-  DocPlatform platform = DocPlatform.windows,
-}) => DocsSettingsView(
-  tutorialId: tutorialId,
-  tutorials: [shared, winOnly],
-  platform: platform,
-);
+Widget view({String? tutorialId, DocPlatform platform = DocPlatform.windows}) =>
+    DocsSettingsView(
+      tutorialId: tutorialId,
+      tutorials: [shared, winOnly],
+      platform: platform,
+    );
 
 void main() {
   testWidgets('hub lists tutorials by category on Windows', (tester) async {
@@ -132,21 +130,22 @@ void main() {
   });
 
   for (final locale in const [Locale('fr'), Locale('ar')]) {
-    testWidgets('hub and reader fit 320 px at text scale 1.5 (${locale.languageCode})', (
-      tester,
-    ) async {
-      await pumpDocs(
-        tester,
-        view(),
-        locale: locale,
-        size: const Size(320, 640),
-        textScale: 1.5,
-      );
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Tuto shared'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-    });
+    testWidgets(
+      'hub and reader fit 320 px at text scale 1.5 (${locale.languageCode})',
+      (tester) async {
+        await pumpDocs(
+          tester,
+          view(),
+          locale: locale,
+          size: const Size(320, 640),
+          textScale: 1.5,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text('Tuto shared'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
   }
 }

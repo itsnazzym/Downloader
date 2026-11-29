@@ -166,7 +166,7 @@ class _DocsReaderState extends State<DocsReader> {
       ),
     );
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560, maxHeight: 340),
+      constraints: const BoxConstraints(maxWidth: 640, maxHeight: 400),
       child: PerspectiveTilt(
         child: DecoratedBox(
           decoration: frame,
