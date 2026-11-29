@@ -80,6 +80,7 @@ List<(String, String)> _sections(BuildContext context) {
     ('/settings/plugins', l10n.settingsPlugins),
     ('/settings/advanced', l10n.settingsAdvanced),
     ('/settings/smart_organizer', l10n.smartOrganization),
+    ('/settings/docs', l10n.settingsDocs),
   ];
 }
 

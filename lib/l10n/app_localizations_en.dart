@@ -6602,4 +6602,378 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Checking $doneString/$totalString';
   }
+
+  @override
+  String get settingsDocs => 'Docs';
+
+  @override
+  String docsStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docsStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get docsPrevious => 'Previous';
+
+  @override
+  String get docsNext => 'Next';
+
+  @override
+  String get docsDone => 'Done';
+
+  @override
+  String get docsAllTutorials => 'All tutorials';
+
+  @override
+  String get docsCategoryExtension => 'Browser extension';
+
+  @override
+  String get docsCategoryTiktok => 'TikTok';
+
+  @override
+  String get docsCategoryDevices => 'Devices';
+
+  @override
+  String get docsCategoryAdvanced => 'Advanced';
+
+  @override
+  String get oledLeadDocs => 'Short guides to the trickier features.';
+
+  @override
+  String get docsPairTitle => 'Pair the extension';
+
+  @override
+  String get docsPairSummary =>
+      'Link your browser to TapLoad with a 4-digit code.';
+
+  @override
+  String get docsPair1Title => 'Read the code in the extension';
+
+  @override
+  String get docsPair1Body =>
+      'Click the TapLoad icon in your browser. It shows a 4-digit code and waits for your approval.';
+
+  @override
+  String get docsPair2Title => 'Compare it in TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'TapLoad shows the same request. Check that both codes match, leading zeros included.';
+
+  @override
+  String get docsPair3Title => 'Allow the browser';
+
+  @override
+  String get docsPair3Body =>
+      'Click Allow. Deny pauses new requests for 10 minutes. Always deny blocks that browser until you choose Unblock in the Browser extension settings. A request expires after 2 minutes.';
+
+  @override
+  String get docsPair4Title => 'Find and remove browsers';
+
+  @override
+  String get docsPair4Body =>
+      'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once, and that browser can ask again after 10 minutes.';
+
+  @override
+  String get docsPairScenePending => 'Waiting for approval in the app';
+
+  @override
+  String get docsPairSceneCodeLabel => 'Comparison code';
+
+  @override
+  String get docsInstallTitle => 'Install the extension';
+
+  @override
+  String get docsInstallSummary =>
+      'Add TapLoad to Chrome, Edge, Brave or Firefox.';
+
+  @override
+  String get docsInstall1Title => 'Pick your browser';
+
+  @override
+  String get docsInstall1Body =>
+      'Open Settings › Plugins › Browser extension, then click Install in Chrome (also for Edge and Brave) or Install in Firefox.';
+
+  @override
+  String get docsInstall2Title => 'Let TapLoad prepare it';
+
+  @override
+  String get docsInstall2Body =>
+      'A window downloads the files, copies their path and opens the browser\'s install page. Keep it open until it finishes.';
+
+  @override
+  String get docsInstall3Title => 'Load the extension';
+
+  @override
+  String get docsInstall3Body =>
+      'Chrome, Edge, Brave: turn on Developer mode, choose Load unpacked, then paste the path with Ctrl+V. Firefox: confirm the add-on.';
+
+  @override
+  String get docsInstall4Title => 'Pin the icon';
+
+  @override
+  String get docsInstall4Body =>
+      'Pin TapLoad in the browser\'s extensions menu. You will click it to pair the browser: see the next tutorial.';
+
+  @override
+  String get docsInstallSceneDevMode => 'Developer mode';
+
+  @override
+  String get docsInstallSceneLoad => 'Load unpacked';
+
+  @override
+  String get docsInstallSceneExtensions => 'Extensions';
+
+  @override
+  String get docsPanelTitle => 'Use the video panel';
+
+  @override
+  String get docsPanelSummary =>
+      'Select videos on X or TikTok and send them to TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'Open the panel';
+
+  @override
+  String get docsPanel1Body =>
+      'On a page with videos, open the extension popup and choose Open video panel. It lists the videos found on the page.';
+
+  @override
+  String get docsPanel2Title => 'Select videos';
+
+  @override
+  String get docsPanel2Body =>
+      'Click a card to select it, Shift+click to select a range, or drag across cards. On a touch screen, long-press then drag.';
+
+  @override
+  String get docsPanel3Title => 'Send and follow';
+
+  @override
+  String get docsPanel3Body =>
+      'Choose Send selection. The panel then follows the TapLoad queue live: progress, speed, time left, with cancel and retry.';
+
+  @override
+  String get docsPanel4Title => 'Like and bookmark on X';
+
+  @override
+  String get docsPanel4Body =>
+      'X cards have Like and Bookmark buttons. They use your own x.com session, ask for a one-time confirmation, and need a signed-in x.com tab open.';
+
+  @override
+  String get docsPanelSceneOpen => 'Open video panel';
+
+  @override
+  String get docsPanelSceneSend => 'Send selection';
+
+  @override
+  String get docsTiktokImportTitle => 'Import a TikTok archive';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'Load your favorites and likes from TikTok\'s JSON export.';
+
+  @override
+  String get docsTiktokImport1Title => 'Request your data from TikTok';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'In TikTok, request your data as a JSON file (Settings › Account › Download your data). TikTok tells you when it is ready.';
+
+  @override
+  String get docsTiktokImport2Title => 'Import the file in Archives';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'In TapLoad, open Archives and choose Import your TikTok export, then pick the JSON file. Your favorites and likes load.';
+
+  @override
+  String get docsTiktokImport3Title => 'Choose the account';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'If the file matches none of your accounts, TapLoad asks which account it comes from. Pick one or create a new account.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'Manage several accounts';
+
+  @override
+  String get docsTiktokAccountsSummary =>
+      'Keep one archive per TikTok account.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'The account bar';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'At the top of Archives, the bar shows which account\'s archive is on screen. With one account, tap its name to rename it.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'Switch accounts';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'From two accounts on, the name becomes a selector: pick an account to show its archive.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'Rename, delete, add';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'The same menu has Rename account, Delete account (permanent, with a confirmation) and New account.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'Forget the handle';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'If an account is tied to the wrong TikTok handle, or you renamed it on TikTok, Forget @handle detaches it. The next import or sync ties it again.';
+
+  @override
+  String get docsTiktokSyncTitle => 'Sync your collections';
+
+  @override
+  String get docsTiktokSyncSummary =>
+      'Refresh your TikTok collections from the browser.';
+
+  @override
+  String get docsTiktokSync1Title => 'Keep TikTok open';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'Open tiktok.com in a browser where the TapLoad extension is paired, signed in to your TikTok account.';
+
+  @override
+  String get docsTiktokSync2Title => 'Pick the account';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'In Archives, select the account to update in the account bar. The sync is bound to the account on screen when you start it.';
+
+  @override
+  String get docsTiktokSync3Title => 'Start the sync';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'Press Sync my collections. The extension fetches your collections\' videos from the open TikTok page. Syncing is manual: run it again to refresh.';
+
+  @override
+  String get docsTiktokSync4Title => 'If it is refused';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'TapLoad refuses the sync when the browser is signed in to a different TikTok account than the selected one. Switch account in TapLoad, or sign in to the right one on TikTok.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'Download your data';
+
+  @override
+  String get docsTransferTitle => 'Send to another device';
+
+  @override
+  String get docsTransferSummary =>
+      'Move your library between PC and phone over Wi-Fi.';
+
+  @override
+  String get docsTransfer1Title => 'Same Wi-Fi';
+
+  @override
+  String get docsTransfer1Body =>
+      'Put both devices on the same Wi-Fi. On the other one, open TapLoad or LocalSend in Receive mode.';
+
+  @override
+  String get docsTransfer2Title => 'Find the device';
+
+  @override
+  String get docsTransfer2Body =>
+      'Scan the QR code with the other device, or tap it in the Devices list. Not showing up? Use Connect by IP and type its address.';
+
+  @override
+  String get docsTransfer3Title => 'Choose what to send';
+
+  @override
+  String get docsTransfer3Body =>
+      'Under What to send, pick one or more creators, or the whole library. Turn on the new-only option to skip what the device already has.';
+
+  @override
+  String get docsTransfer4Title => 'Send, then accept';
+
+  @override
+  String get docsTransfer4Body =>
+      'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.';
+
+  @override
+  String get docsTorTitle => 'Route downloads through Tor';
+
+  @override
+  String get docsTorSummary =>
+      'Send your downloads through the bundled Tor, on Windows.';
+
+  @override
+  String get docsTor1Title => 'Turn on the proxy';
+
+  @override
+  String get docsTor1Body =>
+      'Open Settings › Advanced and switch on Use Proxy. TapLoad starts the Tor it ships with, in the background.';
+
+  @override
+  String get docsTor2Title => 'Wait for Tor to be ready';
+
+  @override
+  String get docsTor2Body =>
+      'The first start can take a few minutes. The line under the switch goes from Starting Tor… to Tor is ready at 127.0.0.1:9050. If a Tor is already running there, TapLoad uses it and never stops it.';
+
+  @override
+  String get docsTor3Title => 'If Tor is unavailable';
+
+  @override
+  String get docsTor3Body =>
+      'With Tor on but unreachable, downloads fail instead of going out without the proxy, so your connection is never exposed by mistake. Switch it off or restart Tor, then retry.';
+
+  @override
+  String get docsSmartTitle => 'Sort downloads automatically';
+
+  @override
+  String get docsSmartSummary =>
+      'Rules move finished downloads into the right folder.';
+
+  @override
+  String get docsSmart1Title => 'Open Smart organization';
+
+  @override
+  String get docsSmart1Body =>
+      'Settings › Smart organization lists your custom rules. Add one with the + button.';
+
+  @override
+  String get docsSmart2Title => 'Write a rule';
+
+  @override
+  String get docsSmart2Body =>
+      'Give it a name, a keyword (or a regex) and a target subfolder (pick it with the folder button). You can turn a rule off without deleting it.';
+
+  @override
+  String get docsSmart3Title => 'What happens when a download ends';
+
+  @override
+  String get docsSmart3Body =>
+      'When a download finishes, TapLoad tests your active rules on its title and file name. The first match moves the file to that rule\'s folder.';
+
+  @override
+  String get docsSmart4Title => 'Smart guess and existing files';
+
+  @override
+  String get docsSmart4Body =>
+      'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.';
+
+  @override
+  String get docsSmartSceneRuleName => 'Podcasts';
 }

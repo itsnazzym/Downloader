@@ -75,6 +75,11 @@ class SettingsHubView extends StatelessWidget {
           path: '/settings/smart_organizer',
         ),
       ],
+      _HubEntry(
+        title: l10n.settingsDocs,
+        icon: Icons.menu_book_outlined,
+        path: '/settings/docs',
+      ),
     ];
 
     return Scaffold(
@@ -536,6 +541,7 @@ class _OledSettingsHubState extends ConsumerState<_OledSettingsHub> {
               ),
               _HubRow(label: l10n.settingsPlugins, path: '/settings/plugins'),
               _HubRow(label: l10n.settingsAdvanced, path: '/settings/advanced'),
+              _HubRow(label: l10n.settingsDocs, path: '/settings/docs'),
               if (ref
                   .watch(featureActivationProvider)
                   .isEnabledById('statistics'))

@@ -37,6 +37,7 @@ class PastilleSettings extends StatelessWidget {
   static List<(String, String)> _more(AppLocalizations l10n) => [
     ('/settings/advanced', l10n.settingsAdvanced),
     ('/settings/smart_organizer', l10n.smartOrganization),
+    ('/settings/docs', l10n.settingsDocs),
   ];
 
   @override

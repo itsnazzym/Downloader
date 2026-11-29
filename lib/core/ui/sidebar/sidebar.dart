@@ -379,6 +379,12 @@ class AppSidebar extends ConsumerWidget {
                     isSelected: location == '/settings/smart_organizer',
                     onTap: () => context.go('/settings/smart_organizer'),
                   ),
+                  SidebarNavItem(
+                    icon: Icons.menu_book_outlined,
+                    label: l10n.settingsDocs,
+                    isSelected: location == '/settings/docs',
+                    onTap: () => context.go('/settings/docs'),
+                  ),
                 ],
               ),
               const Gap(AppSpacing.m),

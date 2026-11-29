@@ -32,6 +32,7 @@ class OledSettings extends StatelessWidget {
       l10n.smartOrganization,
       l10n.oledLeadOrganizer,
     ),
+    ('/settings/docs', l10n.settingsDocs, l10n.oledLeadDocs),
   ];
 
   @override

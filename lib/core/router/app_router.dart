@@ -13,6 +13,7 @@ import '../ui/settings/system_settings_view.dart';
 import '../ui/settings/appearance_settings_view.dart';
 import '../ui/settings/plugins_settings_view.dart';
 import '../ui/settings/smart_organizer_settings_view.dart';
+import '../../features/docs/presentation/docs_settings_view.dart';
 import '../../features/stats/presentation/views/stats_view.dart';
 import '../../features/transfer/presentation/transfer_view.dart';
 import '../../features/archive/presentation/views/tiktok_archive_view.dart';
@@ -147,6 +148,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const DesignedPage(
               route: DesignRoute.settings,
               fallback: SmartOrganizerSettingsView(),
+            ),
+          ),
+          GoRoute(
+            path: '/settings/docs',
+            builder: (context, state) => DesignedPage(
+              route: DesignRoute.settings,
+              fallback: DocsSettingsView(
+                tutorialId: state.uri.queryParameters['t'],
+              ),
             ),
           ),
         ],

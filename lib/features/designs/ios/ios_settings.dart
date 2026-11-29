@@ -71,6 +71,12 @@ List<IosSettingsSection> iosSettingsSections(AppLocalizations l10n) => [
     icon: Icons.auto_awesome_rounded,
     tint: IosTints.pink,
   ),
+  (
+    path: '/settings/docs',
+    label: l10n.settingsDocs,
+    icon: Icons.menu_book_rounded,
+    tint: IosTints.gray,
+  ),
 ];
 
 /// iOS's settings (mockup iOS-Reglages.dc.html): the chrome lists the

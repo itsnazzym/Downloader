@@ -134,6 +134,7 @@ class TerminalSettings extends ConsumerWidget {
       ('y', '/settings/system', l10n.settingsSystem),
       ('u', '/settings/plugins', l10n.settingsPlugins),
       ('m', '/settings/smart_organizer', l10n.smartOrganization),
+      ('d', '/settings/docs', l10n.settingsDocs),
     ];
     final title = sections
         .firstWhere((s) => s.$2 == path, orElse: () => sections.first)

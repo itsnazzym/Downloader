@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Docs section in the settings (every design, desktop and Android): nine short step-by-step tutorials (install and pair the browser extension, use its video panel, import a TikTok archive, manage several TikTok accounts, sync TikTok collections, send to another device, route downloads through Tor, sort downloads with smart organization), each with an animated, theme-aware illustration annotated with rings, arrows and numbered steps, in French, English and Arabic.
 - Browser extension pairing: the extension is approved in the app with a 4-digit code comparison instead of a pasted token. The popup shows the code, "Waiting for approval in the app", Denied / Access removed with the remaining delay, a Try again button after an expiry, and "Update the app" for older apps; the manual token moved to a collapsed Advanced section and the "?" badge disappears once connected.
 - Paired browsers list in the app settings with per-browser revocation (closes the socket at once and pauses new invitations for 10 minutes); only extension origins can pair, and web pages are refused.
 - Browser extension 2.2.0: Like and Bookmark buttons on X cards, using the user's own x.com session from the content script, with a one-time warning, request throttling and a rate-limit message.
