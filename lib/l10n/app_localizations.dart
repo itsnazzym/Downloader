@@ -11025,6 +11025,648 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking {done}/{total}'**
   String archiveUnavailableChecking(int done, int total);
+
+  /// No description provided for @settingsDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs'**
+  String get settingsDocs;
+
+  /// No description provided for @docsStepCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} step} other{{count} steps}}'**
+  String docsStepCount(int count);
+
+  /// No description provided for @docsStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String docsStepOf(int current, int total);
+
+  /// No description provided for @docsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get docsPrevious;
+
+  /// No description provided for @docsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get docsNext;
+
+  /// No description provided for @docsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get docsDone;
+
+  /// No description provided for @docsAllTutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'All tutorials'**
+  String get docsAllTutorials;
+
+  /// No description provided for @docsCategoryExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser extension'**
+  String get docsCategoryExtension;
+
+  /// No description provided for @docsCategoryTiktok.
+  ///
+  /// In en, this message translates to:
+  /// **'TikTok'**
+  String get docsCategoryTiktok;
+
+  /// No description provided for @docsCategoryDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get docsCategoryDevices;
+
+  /// No description provided for @docsCategoryAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get docsCategoryAdvanced;
+
+  /// No description provided for @oledLeadDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Short guides to the trickier features.'**
+  String get oledLeadDocs;
+
+  /// No description provided for @docsPairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair the extension'**
+  String get docsPairTitle;
+
+  /// No description provided for @docsPairSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your browser to TapLoad with a 4-digit code.'**
+  String get docsPairSummary;
+
+  /// No description provided for @docsPair1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the code in the extension'**
+  String get docsPair1Title;
+
+  /// No description provided for @docsPair1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the TapLoad icon in your browser. It shows a 4-digit code and waits for your approval.'**
+  String get docsPair1Body;
+
+  /// No description provided for @docsPair2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it in TapLoad'**
+  String get docsPair2Title;
+
+  /// No description provided for @docsPair2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad shows the same request. Check that both codes match, leading zeros included.'**
+  String get docsPair2Body;
+
+  /// No description provided for @docsPair3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the browser'**
+  String get docsPair3Title;
+
+  /// No description provided for @docsPair3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click Allow. Deny pauses new requests for 10 minutes. Always deny blocks that browser until you choose Unblock in the Browser extension settings. A request expires after 2 minutes.'**
+  String get docsPair3Body;
+
+  /// No description provided for @docsPair4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and remove browsers'**
+  String get docsPair4Title;
+
+  /// No description provided for @docsPair4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once, and that browser can ask again after 10 minutes.'**
+  String get docsPair4Body;
+
+  /// No description provided for @docsPairScenePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval in the app'**
+  String get docsPairScenePending;
+
+  /// No description provided for @docsPairSceneCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison code'**
+  String get docsPairSceneCodeLabel;
+
+  /// No description provided for @docsInstallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the extension'**
+  String get docsInstallTitle;
+
+  /// No description provided for @docsInstallSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add TapLoad to Chrome, Edge, Brave or Firefox.'**
+  String get docsInstallSummary;
+
+  /// No description provided for @docsInstall1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your browser'**
+  String get docsInstall1Title;
+
+  /// No description provided for @docsInstall1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings › Plugins › Browser extension, then click Install in Chrome (also for Edge and Brave) or Install in Firefox.'**
+  String get docsInstall1Body;
+
+  /// No description provided for @docsInstall2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Let TapLoad prepare it'**
+  String get docsInstall2Title;
+
+  /// No description provided for @docsInstall2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A window downloads the files, copies their path and opens the browser\'s install page. Keep it open until it finishes.'**
+  String get docsInstall2Body;
+
+  /// No description provided for @docsInstall3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the extension'**
+  String get docsInstall3Title;
+
+  /// No description provided for @docsInstall3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Chrome, Edge, Brave: turn on Developer mode, choose Load unpacked, then paste the path with Ctrl+V. Firefox: confirm the add-on.'**
+  String get docsInstall3Body;
+
+  /// No description provided for @docsInstall4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin the icon'**
+  String get docsInstall4Title;
+
+  /// No description provided for @docsInstall4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin TapLoad in the browser\'s extensions menu. You will click it to pair the browser: see the next tutorial.'**
+  String get docsInstall4Body;
+
+  /// No description provided for @docsInstallSceneDevMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get docsInstallSceneDevMode;
+
+  /// No description provided for @docsInstallSceneLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load unpacked'**
+  String get docsInstallSceneLoad;
+
+  /// No description provided for @docsInstallSceneExtensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensions'**
+  String get docsInstallSceneExtensions;
+
+  /// No description provided for @docsPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the video panel'**
+  String get docsPanelTitle;
+
+  /// No description provided for @docsPanelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Select videos on X or TikTok and send them to TapLoad.'**
+  String get docsPanelSummary;
+
+  /// No description provided for @docsPanel1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the panel'**
+  String get docsPanel1Title;
+
+  /// No description provided for @docsPanel1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On a page with videos, open the extension popup and choose Open video panel. It lists the videos found on the page.'**
+  String get docsPanel1Body;
+
+  /// No description provided for @docsPanel2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Select videos'**
+  String get docsPanel2Title;
+
+  /// No description provided for @docsPanel2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a card to select it, Shift+click to select a range, or drag across cards. On a touch screen, long-press then drag.'**
+  String get docsPanel2Body;
+
+  /// No description provided for @docsPanel3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and follow'**
+  String get docsPanel3Title;
+
+  /// No description provided for @docsPanel3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Send selection. The panel then follows the TapLoad queue live: progress, speed, time left, with cancel and retry.'**
+  String get docsPanel3Body;
+
+  /// No description provided for @docsPanel4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Like and bookmark on X'**
+  String get docsPanel4Title;
+
+  /// No description provided for @docsPanel4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'X cards have Like and Bookmark buttons. They use your own x.com session, ask for a one-time confirmation, and need a signed-in x.com tab open.'**
+  String get docsPanel4Body;
+
+  /// No description provided for @docsPanelSceneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video panel'**
+  String get docsPanelSceneOpen;
+
+  /// No description provided for @docsPanelSceneSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send selection'**
+  String get docsPanelSceneSend;
+
+  /// No description provided for @docsTiktokImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a TikTok archive'**
+  String get docsTiktokImportTitle;
+
+  /// No description provided for @docsTiktokImportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Load your favorites and likes from TikTok\'s JSON export.'**
+  String get docsTiktokImportSummary;
+
+  /// No description provided for @docsTiktokImport1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request your data from TikTok'**
+  String get docsTiktokImport1Title;
+
+  /// No description provided for @docsTiktokImport1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In TikTok, request your data as a JSON file (Settings › Account › Download your data). TikTok tells you when it is ready.'**
+  String get docsTiktokImport1Body;
+
+  /// No description provided for @docsTiktokImport2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the file in Archives'**
+  String get docsTiktokImport2Title;
+
+  /// No description provided for @docsTiktokImport2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In TapLoad, open Archives and choose Import your TikTok export, then pick the JSON file. Your favorites and likes load.'**
+  String get docsTiktokImport2Body;
+
+  /// No description provided for @docsTiktokImport3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account'**
+  String get docsTiktokImport3Title;
+
+  /// No description provided for @docsTiktokImport3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If the file matches none of your accounts, TapLoad asks which account it comes from. Pick one or create a new account.'**
+  String get docsTiktokImport3Body;
+
+  /// No description provided for @docsTiktokAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage several accounts'**
+  String get docsTiktokAccountsTitle;
+
+  /// No description provided for @docsTiktokAccountsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep one archive per TikTok account.'**
+  String get docsTiktokAccountsSummary;
+
+  /// No description provided for @docsTiktokAccounts1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The account bar'**
+  String get docsTiktokAccounts1Title;
+
+  /// No description provided for @docsTiktokAccounts1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'At the top of Archives, the bar shows which account\'s archive is on screen. With one account, tap its name to rename it.'**
+  String get docsTiktokAccounts1Body;
+
+  /// No description provided for @docsTiktokAccounts2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch accounts'**
+  String get docsTiktokAccounts2Title;
+
+  /// No description provided for @docsTiktokAccounts2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'From two accounts on, the name becomes a selector: pick an account to show its archive.'**
+  String get docsTiktokAccounts2Body;
+
+  /// No description provided for @docsTiktokAccounts3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename, delete, add'**
+  String get docsTiktokAccounts3Title;
+
+  /// No description provided for @docsTiktokAccounts3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The same menu has Rename account, Delete account (permanent, with a confirmation) and New account.'**
+  String get docsTiktokAccounts3Body;
+
+  /// No description provided for @docsTiktokAccounts4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget the handle'**
+  String get docsTiktokAccounts4Title;
+
+  /// No description provided for @docsTiktokAccounts4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account is tied to the wrong TikTok handle, or you renamed it on TikTok, Forget @handle detaches it. The next import or sync ties it again.'**
+  String get docsTiktokAccounts4Body;
+
+  /// No description provided for @docsTiktokSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync your collections'**
+  String get docsTiktokSyncTitle;
+
+  /// No description provided for @docsTiktokSyncSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh your TikTok collections from the browser.'**
+  String get docsTiktokSyncSummary;
+
+  /// No description provided for @docsTiktokSync1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep TikTok open'**
+  String get docsTiktokSync1Title;
+
+  /// No description provided for @docsTiktokSync1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tiktok.com in a browser where the TapLoad extension is paired, signed in to your TikTok account.'**
+  String get docsTiktokSync1Body;
+
+  /// No description provided for @docsTiktokSync2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the account'**
+  String get docsTiktokSync2Title;
+
+  /// No description provided for @docsTiktokSync2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In Archives, select the account to update in the account bar. The sync is bound to the account on screen when you start it.'**
+  String get docsTiktokSync2Body;
+
+  /// No description provided for @docsTiktokSync3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the sync'**
+  String get docsTiktokSync3Title;
+
+  /// No description provided for @docsTiktokSync3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Sync my collections. The extension fetches your collections\' videos from the open TikTok page. Syncing is manual: run it again to refresh.'**
+  String get docsTiktokSync3Body;
+
+  /// No description provided for @docsTiktokSync4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is refused'**
+  String get docsTiktokSync4Title;
+
+  /// No description provided for @docsTiktokSync4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad refuses the sync when the browser is signed in to a different TikTok account than the selected one. Switch account in TapLoad, or sign in to the right one on TikTok.'**
+  String get docsTiktokSync4Body;
+
+  /// No description provided for @docsTiktokSceneDownloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your data'**
+  String get docsTiktokSceneDownloadData;
+
+  /// No description provided for @docsTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to another device'**
+  String get docsTransferTitle;
+
+  /// No description provided for @docsTransferSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your library between PC and phone over Wi-Fi.'**
+  String get docsTransferSummary;
+
+  /// No description provided for @docsTransfer1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Same Wi-Fi'**
+  String get docsTransfer1Title;
+
+  /// No description provided for @docsTransfer1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Put both devices on the same Wi-Fi. On the other one, open TapLoad or LocalSend in Receive mode.'**
+  String get docsTransfer1Body;
+
+  /// No description provided for @docsTransfer2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the device'**
+  String get docsTransfer2Title;
+
+  /// No description provided for @docsTransfer2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code with the other device, or tap it in the Devices list. Not showing up? Use Connect by IP and type its address.'**
+  String get docsTransfer2Body;
+
+  /// No description provided for @docsTransfer3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to send'**
+  String get docsTransfer3Title;
+
+  /// No description provided for @docsTransfer3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Under What to send, pick one or more creators, or the whole library. Turn on the new-only option to skip what the device already has.'**
+  String get docsTransfer3Body;
+
+  /// No description provided for @docsTransfer4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send, then accept'**
+  String get docsTransfer4Title;
+
+  /// No description provided for @docsTransfer4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.'**
+  String get docsTransfer4Body;
+
+  /// No description provided for @docsTorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route downloads through Tor'**
+  String get docsTorTitle;
+
+  /// No description provided for @docsTorSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your downloads through the bundled Tor, on Windows.'**
+  String get docsTorSummary;
+
+  /// No description provided for @docsTor1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the proxy'**
+  String get docsTor1Title;
+
+  /// No description provided for @docsTor1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings › Advanced and switch on Use Proxy. TapLoad starts the Tor it ships with, in the background.'**
+  String get docsTor1Body;
+
+  /// No description provided for @docsTor2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for Tor to be ready'**
+  String get docsTor2Title;
+
+  /// No description provided for @docsTor2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The first start can take a few minutes. The line under the switch goes from Starting Tor… to Tor is ready at 127.0.0.1:9050. If a Tor is already running there, TapLoad uses it and never stops it.'**
+  String get docsTor2Body;
+
+  /// No description provided for @docsTor3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'If Tor is unavailable'**
+  String get docsTor3Title;
+
+  /// No description provided for @docsTor3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'With Tor on but unreachable, downloads fail instead of going out without the proxy, so your connection is never exposed by mistake. Switch it off or restart Tor, then retry.'**
+  String get docsTor3Body;
+
+  /// No description provided for @docsSmartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort downloads automatically'**
+  String get docsSmartTitle;
+
+  /// No description provided for @docsSmartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules move finished downloads into the right folder.'**
+  String get docsSmartSummary;
+
+  /// No description provided for @docsSmart1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Smart organization'**
+  String get docsSmart1Title;
+
+  /// No description provided for @docsSmart1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings › Smart organization lists your custom rules. Add one with the + button.'**
+  String get docsSmart1Body;
+
+  /// No description provided for @docsSmart2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a rule'**
+  String get docsSmart2Title;
+
+  /// No description provided for @docsSmart2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name, a keyword (or a regex) and a target subfolder (pick it with the folder button). You can turn a rule off without deleting it.'**
+  String get docsSmart2Body;
+
+  /// No description provided for @docsSmart3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when a download ends'**
+  String get docsSmart3Title;
+
+  /// No description provided for @docsSmart3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When a download finishes, TapLoad tests your active rules on its title and file name. The first match moves the file to that rule\'s folder.'**
+  String get docsSmart3Body;
+
+  /// No description provided for @docsSmart4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart guess and existing files'**
+  String get docsSmart4Title;
+
+  /// No description provided for @docsSmart4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.'**
+  String get docsSmart4Body;
+
+  /// No description provided for @docsSmartSceneRuleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Podcasts'**
+  String get docsSmartSceneRuleName;
 }
 
 class _AppLocalizationsDelegate

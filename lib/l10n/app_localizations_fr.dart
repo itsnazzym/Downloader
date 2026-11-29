@@ -6701,4 +6701,380 @@ class AppLocalizationsFr extends AppLocalizations {
 
     return 'Vérification $doneString/$totalString';
   }
+
+  @override
+  String get settingsDocs => 'Docs';
+
+  @override
+  String docsStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '$count étape',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docsStepOf(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get docsPrevious => 'Précédent';
+
+  @override
+  String get docsNext => 'Suivant';
+
+  @override
+  String get docsDone => 'Terminer';
+
+  @override
+  String get docsAllTutorials => 'Tous les tutoriels';
+
+  @override
+  String get docsCategoryExtension => 'Extension navigateur';
+
+  @override
+  String get docsCategoryTiktok => 'TikTok';
+
+  @override
+  String get docsCategoryDevices => 'Appareils';
+
+  @override
+  String get docsCategoryAdvanced => 'Avancé';
+
+  @override
+  String get oledLeadDocs =>
+      'De courts guides pour les fonctions les moins évidentes.';
+
+  @override
+  String get docsPairTitle => 'Appairer l’extension';
+
+  @override
+  String get docsPairSummary =>
+      'Relie ton navigateur à TapLoad avec un code à 4 chiffres.';
+
+  @override
+  String get docsPair1Title => 'Lis le code dans l’extension';
+
+  @override
+  String get docsPair1Body =>
+      'Clique sur l’icône TapLoad du navigateur. Un code à 4 chiffres s’affiche, en attente de ton accord.';
+
+  @override
+  String get docsPair2Title => 'Compare-le dans TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'TapLoad affiche la même demande. Vérifie que les deux codes sont identiques, zéros compris.';
+
+  @override
+  String get docsPair3Title => 'Autorise le navigateur';
+
+  @override
+  String get docsPair3Body =>
+      'Clique sur Autoriser. Refuser bloque les demandes 10 minutes. Toujours refuser bloque ce navigateur jusqu’à ce que tu choisisses Débloquer dans les réglages de l’extension. Une demande expire après 2 minutes.';
+
+  @override
+  String get docsPair4Title => 'Retrouve et retire les navigateurs';
+
+  @override
+  String get docsPair4Body =>
+      'Réglages › Plugins › Extension navigateur liste chaque navigateur appairé. Révoquer le déconnecte aussitôt ; il pourra redemander après 10 minutes.';
+
+  @override
+  String get docsPairScenePending =>
+      'En attente de validation dans l’application';
+
+  @override
+  String get docsPairSceneCodeLabel => 'Code de comparaison';
+
+  @override
+  String get docsInstallTitle => 'Installer l’extension';
+
+  @override
+  String get docsInstallSummary =>
+      'Ajoute TapLoad à Chrome, Edge, Brave ou Firefox.';
+
+  @override
+  String get docsInstall1Title => 'Choisis ton navigateur';
+
+  @override
+  String get docsInstall1Body =>
+      'Ouvre Réglages › Plugins › Extension navigateur, puis clique sur Installer dans Chrome (aussi pour Edge et Brave) ou sur Installer dans Firefox.';
+
+  @override
+  String get docsInstall2Title => 'Laisse TapLoad la préparer';
+
+  @override
+  String get docsInstall2Body =>
+      'Une fenêtre télécharge les fichiers, copie leur chemin et ouvre la page d’installation du navigateur. Garde-la ouverte jusqu’à la fin.';
+
+  @override
+  String get docsInstall3Title => 'Charge l’extension';
+
+  @override
+  String get docsInstall3Body =>
+      'Chrome, Edge, Brave : active le mode développeur, choisis Charger l’extension non empaquetée, puis colle le chemin avec Ctrl+V. Firefox : confirme l’ajout du module.';
+
+  @override
+  String get docsInstall4Title => 'Épingle l’icône';
+
+  @override
+  String get docsInstall4Body =>
+      'Épingle TapLoad dans le menu des extensions du navigateur. Tu cliqueras dessus pour appairer le navigateur : voir le tuto suivant.';
+
+  @override
+  String get docsInstallSceneDevMode => 'Mode développeur';
+
+  @override
+  String get docsInstallSceneLoad => 'Charger l’extension non empaquetée';
+
+  @override
+  String get docsInstallSceneExtensions => 'Extensions';
+
+  @override
+  String get docsPanelTitle => 'Utiliser le panneau vidéo';
+
+  @override
+  String get docsPanelSummary =>
+      'Sélectionne des vidéos sur X ou TikTok et envoie-les à TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'Ouvre le panneau';
+
+  @override
+  String get docsPanel1Body =>
+      'Sur une page avec des vidéos, ouvre le popup de l’extension et choisis Ouvrir le panneau vidéo. Il liste les vidéos repérées sur la page.';
+
+  @override
+  String get docsPanel2Title => 'Sélectionne des vidéos';
+
+  @override
+  String get docsPanel2Body =>
+      'Clique sur une carte pour la sélectionner, Maj+clic pour une plage, ou glisse sur plusieurs cartes. Sur écran tactile, appuie longtemps puis glisse.';
+
+  @override
+  String get docsPanel3Title => 'Envoie et suis';
+
+  @override
+  String get docsPanel3Body =>
+      'Choisis Envoyer la sélection. Le panneau suit ensuite la file de TapLoad en direct : progression, vitesse, temps restant, avec annuler et réessayer.';
+
+  @override
+  String get docsPanel4Title => 'Like et favori sur X';
+
+  @override
+  String get docsPanel4Body =>
+      'Les cartes X ont des boutons Like et Favori. Ils passent par ta propre session x.com, demandent une confirmation unique et exigent un onglet x.com ouvert et connecté.';
+
+  @override
+  String get docsPanelSceneOpen => 'Ouvrir le panneau vidéo';
+
+  @override
+  String get docsPanelSceneSend => 'Envoyer la sélection';
+
+  @override
+  String get docsTiktokImportTitle => 'Importer une archive TikTok';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'Charge tes favoris et tes J’aime depuis l’export JSON de TikTok.';
+
+  @override
+  String get docsTiktokImport1Title => 'Demande tes données à TikTok';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'Dans TikTok, demande tes données au format JSON (Paramètres › Compte › Télécharger tes données). TikTok te prévient quand le fichier est prêt.';
+
+  @override
+  String get docsTiktokImport2Title => 'Importe le fichier dans Archives';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'Dans TapLoad, ouvre Archives et choisis Importer votre export TikTok, puis sélectionne le fichier JSON. Tes favoris et tes J’aime se chargent.';
+
+  @override
+  String get docsTiktokImport3Title => 'Choisis le compte';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'Si le fichier ne correspond à aucun de tes comptes, TapLoad demande de quel compte il vient. Choisis-en un ou crée-en un nouveau.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'Gérer plusieurs comptes';
+
+  @override
+  String get docsTiktokAccountsSummary =>
+      'Garde une archive par compte TikTok.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'La barre de compte';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'En haut d’Archives, la barre indique le compte dont l’archive est affichée. Avec un seul compte, touche son nom pour le renommer.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'Passe d’un compte à l’autre';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'À partir de deux comptes, le nom devient un sélecteur : choisis un compte pour afficher son archive.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'Renomme, supprime, ajoute';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'Le même menu propose Renommer le compte, Supprimer le compte (définitif, avec confirmation) et Nouveau compte.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'Oublier le pseudo';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'Si un compte est rattaché au mauvais pseudo TikTok, ou si tu l’as renommé sur TikTok, Oublier @pseudo le détache. Le prochain import ou la prochaine synchro le rattache à nouveau.';
+
+  @override
+  String get docsTiktokSyncTitle => 'Synchroniser les collections';
+
+  @override
+  String get docsTiktokSyncSummary =>
+      'Actualise tes collections TikTok depuis le navigateur.';
+
+  @override
+  String get docsTiktokSync1Title => 'Garde TikTok ouvert';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'Ouvre tiktok.com dans un navigateur où l’extension TapLoad est appairée, connecté à ton compte TikTok.';
+
+  @override
+  String get docsTiktokSync2Title => 'Choisis le compte';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'Dans Archives, sélectionne dans la barre le compte à mettre à jour. La synchro est liée au compte affiché quand tu la lances.';
+
+  @override
+  String get docsTiktokSync3Title => 'Lance la synchro';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'Appuie sur Synchroniser mes collections. L’extension récupère les vidéos de tes collections depuis la page TikTok ouverte. La synchro est manuelle : relance-la pour actualiser.';
+
+  @override
+  String get docsTiktokSync4Title => 'Si elle est refusée';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'TapLoad refuse la synchro quand le navigateur est connecté à un autre compte TikTok que celui sélectionné. Change de compte dans TapLoad, ou connecte-toi au bon compte sur TikTok.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'Télécharger tes données';
+
+  @override
+  String get docsTransferTitle => 'Envoyer vers un autre appareil';
+
+  @override
+  String get docsTransferSummary =>
+      'Transfère ta bibliothèque entre PC et téléphone, via le Wi-Fi.';
+
+  @override
+  String get docsTransfer1Title => 'Même Wi-Fi';
+
+  @override
+  String get docsTransfer1Body =>
+      'Mets les deux appareils sur le même Wi-Fi. Sur l’autre, ouvre TapLoad ou LocalSend en mode Recevoir.';
+
+  @override
+  String get docsTransfer2Title => 'Trouve l’appareil';
+
+  @override
+  String get docsTransfer2Body =>
+      'Scanne le QR code avec l’autre appareil, ou touche-le dans la liste Appareils. Il n’apparaît pas ? Utilise Connexion par IP et saisis son adresse.';
+
+  @override
+  String get docsTransfer3Title => 'Choisis quoi envoyer';
+
+  @override
+  String get docsTransfer3Body =>
+      'Dans Quoi envoyer, choisis un ou plusieurs créateurs, ou toute la bibliothèque. Active l’option des nouveautés pour ignorer ce que l’appareil a déjà.';
+
+  @override
+  String get docsTransfer4Title => 'Envoie, puis accepte';
+
+  @override
+  String get docsTransfer4Body =>
+      'Appuie sur Envoyer. Sur l’autre appareil, accepte le transfert entrant. S’il demande un PIN, saisis-le.';
+
+  @override
+  String get docsTorTitle => 'Passer par Tor';
+
+  @override
+  String get docsTorSummary =>
+      'Fais passer tes téléchargements par le Tor intégré, sous Windows.';
+
+  @override
+  String get docsTor1Title => 'Active le proxy';
+
+  @override
+  String get docsTor1Body =>
+      'Ouvre Réglages › Avancé et active Utiliser un proxy. TapLoad démarre en arrière-plan le Tor qui l’accompagne.';
+
+  @override
+  String get docsTor2Title => 'Attends que Tor soit prêt';
+
+  @override
+  String get docsTor2Body =>
+      'Le premier démarrage peut prendre quelques minutes. La ligne sous l’interrupteur passe de Démarrage de Tor… à Tor est prêt sur 127.0.0.1:9050. Si un Tor tourne déjà sur ce port, TapLoad l’utilise sans jamais l’arrêter.';
+
+  @override
+  String get docsTor3Title => 'Si Tor est indisponible';
+
+  @override
+  String get docsTor3Body =>
+      'Avec Tor activé mais injoignable, les téléchargements échouent au lieu de partir sans proxy : ta connexion n’est jamais exposée par erreur. Désactive l’interrupteur ou relance Tor, puis réessaie.';
+
+  @override
+  String get docsSmartTitle => 'Trier les téléchargements automatiquement';
+
+  @override
+  String get docsSmartSummary =>
+      'Des règles rangent les téléchargements terminés dans le bon dossier.';
+
+  @override
+  String get docsSmart1Title => 'Ouvre Organisation intelligente';
+
+  @override
+  String get docsSmart1Body =>
+      'Réglages › Organisation intelligente liste tes règles personnalisées. Ajoute-en une avec le bouton +.';
+
+  @override
+  String get docsSmart2Title => 'Écris une règle';
+
+  @override
+  String get docsSmart2Body =>
+      'Donne-lui un nom, un mot-clé (ou une regex) et un sous-dossier cible (choisis-le avec le bouton dossier). Tu peux désactiver une règle sans la supprimer.';
+
+  @override
+  String get docsSmart3Title => 'Ce qui se passe à la fin d’un téléchargement';
+
+  @override
+  String get docsSmart3Body =>
+      'Quand un téléchargement se termine, TapLoad teste tes règles actives sur son titre et son nom de fichier. La première qui correspond déplace le fichier dans son dossier.';
+
+  @override
+  String get docsSmart4Title => 'Détection intelligente et fichiers existants';
+
+  @override
+  String get docsSmart4Body =>
+      'Active la détection intelligente pour ranger les fichiers sans règle dans des dossiers de catégorie (musique, séries, tutoriels). Organiser les fichiers existants analyse un dossier avec tes règles.';
+
+  @override
+  String get docsSmartSceneRuleName => 'Podcasts';
 }

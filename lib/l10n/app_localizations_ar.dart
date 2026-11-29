@@ -6601,4 +6601,377 @@ class AppLocalizationsAr extends AppLocalizations {
 
     return 'جارٍ التحقق $doneString/$totalString';
   }
+
+  @override
+  String get settingsDocs => 'الدليل';
+
+  @override
+  String docsStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطوة',
+      many: '$count خطوة',
+      few: '$count خطوات',
+      two: 'خطوتان',
+      one: 'خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docsStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get docsPrevious => 'السابق';
+
+  @override
+  String get docsNext => 'التالي';
+
+  @override
+  String get docsDone => 'إنهاء';
+
+  @override
+  String get docsAllTutorials => 'كل الدروس';
+
+  @override
+  String get docsCategoryExtension => 'إضافة المتصفح';
+
+  @override
+  String get docsCategoryTiktok => 'تيك توك';
+
+  @override
+  String get docsCategoryDevices => 'الأجهزة';
+
+  @override
+  String get docsCategoryAdvanced => 'متقدم';
+
+  @override
+  String get oledLeadDocs => 'أدلة قصيرة للميزات الأقل وضوحًا.';
+
+  @override
+  String get docsPairTitle => 'اقتران الإضافة';
+
+  @override
+  String get docsPairSummary => 'اربط متصفحك بـ TapLoad برمز من 4 أرقام.';
+
+  @override
+  String get docsPair1Title => 'اقرأ الرمز في الإضافة';
+
+  @override
+  String get docsPair1Body =>
+      'انقر على أيقونة TapLoad في المتصفح. يظهر رمز من 4 أرقام بانتظار موافقتك.';
+
+  @override
+  String get docsPair2Title => 'قارنه في TapLoad';
+
+  @override
+  String get docsPair2Body =>
+      'يعرض TapLoad الطلب نفسه. تأكد أن الرمزين متطابقان، بما في ذلك الأصفار في البداية.';
+
+  @override
+  String get docsPair3Title => 'اسمح للمتصفح';
+
+  @override
+  String get docsPair3Body =>
+      'انقر على «سماح». «رفض» يوقف الطلبات 10 دقائق. «الرفض دائمًا» يحظر ذلك المتصفح إلى أن تختار «إلغاء الحظر» في إعدادات إضافة المتصفح. ينتهي الطلب بعد دقيقتين.';
+
+  @override
+  String get docsPair4Title => 'اعثر على المتصفحات وأزلها';
+
+  @override
+  String get docsPair4Body =>
+      'الإعدادات › الإضافات › إضافة المتصفح تعرض كل متصفح مقترن. «إبطال» يقطع الاتصال فورًا، ويمكن لذلك المتصفح أن يطلب الإقران من جديد بعد 10 دقائق.';
+
+  @override
+  String get docsPairScenePending => 'بانتظار الموافقة في التطبيق';
+
+  @override
+  String get docsPairSceneCodeLabel => 'رمز المقارنة';
+
+  @override
+  String get docsInstallTitle => 'تثبيت الإضافة';
+
+  @override
+  String get docsInstallSummary =>
+      'أضف TapLoad إلى Chrome أو Edge أو Brave أو Firefox.';
+
+  @override
+  String get docsInstall1Title => 'اختر متصفحك';
+
+  @override
+  String get docsInstall1Body =>
+      'افتح الإعدادات › الإضافات › إضافة المتصفح، ثم انقر «تثبيت في Chrome» (ينطبق أيضًا على Edge وBrave) أو «تثبيت في Firefox».';
+
+  @override
+  String get docsInstall2Title => 'دع TapLoad يجهّزها';
+
+  @override
+  String get docsInstall2Body =>
+      'تنزّل نافذة الملفات وتنسخ مسارها وتفتح صفحة التثبيت في المتصفح. أبقها مفتوحة حتى تنتهي.';
+
+  @override
+  String get docsInstall3Title => 'حمّل الإضافة';
+
+  @override
+  String get docsInstall3Body =>
+      'في Chrome وEdge وBrave: فعّل وضع المطوّر، واختر «تحميل إضافة غير مضغوطة»، ثم الصق المسار بـ Ctrl+V. في Firefox: أكّد إضافة الوحدة.';
+
+  @override
+  String get docsInstall4Title => 'ثبّت الأيقونة';
+
+  @override
+  String get docsInstall4Body =>
+      'ثبّت TapLoad في قائمة إضافات المتصفح. ستنقر عليها لإقران المتصفح: راجع الدرس التالي.';
+
+  @override
+  String get docsInstallSceneDevMode => 'وضع المطوّر';
+
+  @override
+  String get docsInstallSceneLoad => 'تحميل إضافة غير مضغوطة';
+
+  @override
+  String get docsInstallSceneExtensions => 'الإضافات';
+
+  @override
+  String get docsPanelTitle => 'استخدام لوحة الفيديو';
+
+  @override
+  String get docsPanelSummary =>
+      'حدّد فيديوهات على X أو تيك توك وأرسلها إلى TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'افتح اللوحة';
+
+  @override
+  String get docsPanel1Body =>
+      'في صفحة تحتوي على فيديوهات، افتح نافذة الإضافة واختر «فتح لوحة الفيديو». تعرض اللوحة الفيديوهات الموجودة في الصفحة.';
+
+  @override
+  String get docsPanel2Title => 'حدّد الفيديوهات';
+
+  @override
+  String get docsPanel2Body =>
+      'انقر على بطاقة لتحديدها، أو Shift+نقر لتحديد نطاق، أو اسحب فوق عدة بطاقات. على شاشة اللمس اضغط مطولًا ثم اسحب.';
+
+  @override
+  String get docsPanel3Title => 'أرسل وتابع';
+
+  @override
+  String get docsPanel3Body =>
+      'اختر «إرسال المحدد». ثم تتابع اللوحة قائمة TapLoad مباشرة: التقدّم والسرعة والوقت المتبقي مع الإلغاء وإعادة المحاولة.';
+
+  @override
+  String get docsPanel4Title => 'إعجاب ومفضلة على X';
+
+  @override
+  String get docsPanel4Body =>
+      'تحتوي بطاقات X على زرَّي الإعجاب والمفضلة. يستخدمان جلسة x.com الخاصة بك، ويطلبان تأكيدًا لمرة واحدة، ويتطلبان علامة تبويب x.com مفتوحة ومسجّلة الدخول.';
+
+  @override
+  String get docsPanelSceneOpen => 'فتح لوحة الفيديو';
+
+  @override
+  String get docsPanelSceneSend => 'إرسال المحدد';
+
+  @override
+  String get docsTiktokImportTitle => 'استيراد أرشيف تيك توك';
+
+  @override
+  String get docsTiktokImportSummary =>
+      'حمّل مفضلاتك وإعجاباتك من ملف JSON الذي يصدّره تيك توك.';
+
+  @override
+  String get docsTiktokImport1Title => 'اطلب بياناتك من تيك توك';
+
+  @override
+  String get docsTiktokImport1Body =>
+      'في تيك توك، اطلب بياناتك بصيغة JSON (الإعدادات › الحساب › تنزيل بياناتك). يخبرك تيك توك عندما يصبح الملف جاهزًا.';
+
+  @override
+  String get docsTiktokImport2Title => 'استورد الملف في الأرشيف';
+
+  @override
+  String get docsTiktokImport2Body =>
+      'في TapLoad افتح الأرشيف واختر «استيراد ملف تيك توك»، ثم اختر ملف JSON. تُحمَّل مفضلاتك وإعجاباتك.';
+
+  @override
+  String get docsTiktokImport3Title => 'اختر الحساب';
+
+  @override
+  String get docsTiktokImport3Body =>
+      'إذا لم يطابق الملف أيًّا من حساباتك، يسأل TapLoad عن الحساب الذي يعود إليه. اختر حسابًا أو أنشئ حسابًا جديدًا.';
+
+  @override
+  String get docsTiktokAccountsTitle => 'إدارة عدة حسابات';
+
+  @override
+  String get docsTiktokAccountsSummary => 'احتفظ بأرشيف لكل حساب تيك توك.';
+
+  @override
+  String get docsTiktokAccounts1Title => 'شريط الحساب';
+
+  @override
+  String get docsTiktokAccounts1Body =>
+      'في أعلى الأرشيف يبيّن الشريط الحساب الذي يُعرض أرشيفه. مع حساب واحد، المس اسمه لتغييره.';
+
+  @override
+  String get docsTiktokAccounts2Title => 'انتقل بين الحسابات';
+
+  @override
+  String get docsTiktokAccounts2Body =>
+      'بدءًا من حسابين يصبح الاسم محدِّدًا: اختر حسابًا لعرض أرشيفه.';
+
+  @override
+  String get docsTiktokAccounts3Title => 'أعد التسمية واحذف وأضف';
+
+  @override
+  String get docsTiktokAccounts3Body =>
+      'تضم القائمة نفسها إعادة تسمية الحساب وحذف الحساب (نهائي مع تأكيد) وحسابًا جديدًا.';
+
+  @override
+  String get docsTiktokAccounts4Title => 'نسيان المعرّف';
+
+  @override
+  String get docsTiktokAccounts4Body =>
+      'إذا ارتبط حساب بمعرّف تيك توك خاطئ، أو غيّرت معرّفه على تيك توك، فإن «نسيان @المعرّف» يفصله. يربطه الاستيراد أو المزامنة التالية من جديد.';
+
+  @override
+  String get docsTiktokSyncTitle => 'مزامنة المجموعات';
+
+  @override
+  String get docsTiktokSyncSummary => 'حدّث مجموعات تيك توك من المتصفح.';
+
+  @override
+  String get docsTiktokSync1Title => 'أبقِ تيك توك مفتوحًا';
+
+  @override
+  String get docsTiktokSync1Body =>
+      'افتح tiktok.com في متصفح تم فيه إقران إضافة TapLoad، وسجّل الدخول إلى حسابك على تيك توك.';
+
+  @override
+  String get docsTiktokSync2Title => 'اختر الحساب';
+
+  @override
+  String get docsTiktokSync2Body =>
+      'في الأرشيف اختر من الشريط الحساب المراد تحديثه. ترتبط المزامنة بالحساب المعروض عند بدئها.';
+
+  @override
+  String get docsTiktokSync3Title => 'ابدأ المزامنة';
+
+  @override
+  String get docsTiktokSync3Body =>
+      'اضغط «مزامنة مجموعاتي». تجلب الإضافة فيديوهات مجموعاتك من صفحة تيك توك المفتوحة. المزامنة يدوية: أعد تشغيلها للتحديث.';
+
+  @override
+  String get docsTiktokSync4Title => 'إذا رُفضت';
+
+  @override
+  String get docsTiktokSync4Body =>
+      'يرفض TapLoad المزامنة عندما يكون المتصفح مسجّلًا بحساب تيك توك مختلف عن الحساب المحدد. بدّل الحساب في TapLoad، أو سجّل الدخول إلى الحساب الصحيح على تيك توك.';
+
+  @override
+  String get docsTiktokSceneDownloadData => 'تنزيل بياناتك';
+
+  @override
+  String get docsTransferTitle => 'الإرسال إلى جهاز آخر';
+
+  @override
+  String get docsTransferSummary =>
+      'انقل مكتبتك بين الحاسوب والهاتف عبر Wi-Fi.';
+
+  @override
+  String get docsTransfer1Title => 'شبكة Wi-Fi نفسها';
+
+  @override
+  String get docsTransfer1Body =>
+      'ضع الجهازين على شبكة Wi-Fi نفسها. على الجهاز الآخر افتح TapLoad أو LocalSend في وضع الاستقبال.';
+
+  @override
+  String get docsTransfer2Title => 'اعثر على الجهاز';
+
+  @override
+  String get docsTransfer2Body =>
+      'امسح رمز QR بالجهاز الآخر، أو المس الجهاز في قائمة الأجهزة. لا يظهر؟ استخدم الاتصال عبر IP واكتب عنوانه.';
+
+  @override
+  String get docsTransfer3Title => 'اختر ما تريد إرساله';
+
+  @override
+  String get docsTransfer3Body =>
+      'ضمن «ما الذي يُرسل» اختر منشئًا أو أكثر، أو المكتبة بالكامل. فعّل خيار الجديد فقط لتجاوز ما لدى الجهاز.';
+
+  @override
+  String get docsTransfer4Title => 'أرسل ثم اقبل';
+
+  @override
+  String get docsTransfer4Body =>
+      'اضغط «إرسال». على الجهاز الآخر اقبل النقل الوارد. إذا طلب رمز PIN فأدخله.';
+
+  @override
+  String get docsTorTitle => 'المرور عبر Tor';
+
+  @override
+  String get docsTorSummary => 'مرّر تنزيلاتك عبر Tor المدمج، على Windows.';
+
+  @override
+  String get docsTor1Title => 'فعّل الوكيل';
+
+  @override
+  String get docsTor1Body =>
+      'افتح الإعدادات › متقدم وفعّل «استخدام وكيل». يشغّل TapLoad في الخلفية Tor المرفق معه.';
+
+  @override
+  String get docsTor2Title => 'انتظر حتى يصبح Tor جاهزًا';
+
+  @override
+  String get docsTor2Body =>
+      'قد يستغرق التشغيل الأول بضع دقائق. ينتقل السطر تحت المفتاح من «جارٍ تشغيل Tor…» إلى «Tor جاهز على 127.0.0.1:9050». إذا كان Tor يعمل أصلًا على هذا المنفذ فإن TapLoad يستخدمه ولا يوقفه أبدًا.';
+
+  @override
+  String get docsTor3Title => 'إذا لم يكن Tor متاحًا';
+
+  @override
+  String get docsTor3Body =>
+      'عند تفعيل Tor مع تعذّر الوصول إليه تفشل التنزيلات بدل أن تخرج بلا وكيل، فلا ينكشف اتصالك عن طريق الخطأ. أوقف المفتاح أو أعد تشغيل Tor ثم أعد المحاولة.';
+
+  @override
+  String get docsSmartTitle => 'فرز التنزيلات تلقائيًا';
+
+  @override
+  String get docsSmartSummary =>
+      'قواعد تنقل التنزيلات المكتملة إلى المجلد المناسب.';
+
+  @override
+  String get docsSmart1Title => 'افتح التنظيم الذكي';
+
+  @override
+  String get docsSmart1Body =>
+      'الإعدادات › تنظيم ذكي تعرض قواعدك المخصصة. أضف قاعدة بزر +.';
+
+  @override
+  String get docsSmart2Title => 'اكتب قاعدة';
+
+  @override
+  String get docsSmart2Body =>
+      'أعطها اسمًا وكلمة مفتاحية (أو تعبيرًا نمطيًا) ومجلدًا فرعيًا هدفًا (اخترْه بزر المجلد). يمكنك إيقاف قاعدة دون حذفها.';
+
+  @override
+  String get docsSmart3Title => 'ما يحدث عند انتهاء التنزيل';
+
+  @override
+  String get docsSmart3Body =>
+      'عند انتهاء التنزيل يختبر TapLoad قواعدك المفعّلة على عنوانه واسم ملفه. أول قاعدة مطابقة تنقل الملف إلى مجلدها.';
+
+  @override
+  String get docsSmart4Title => 'التخمين الذكي والملفات الحالية';
+
+  @override
+  String get docsSmart4Body =>
+      'فعّل التخمين الذكي لفرز الملفات التي لا تطابق أي قاعدة في مجلدات فئات مثل الموسيقى والمسلسلات والدروس. «تنظيم الملفات الحالية» يفحص مجلدًا بقواعدك.';
+
+  @override
+  String get docsSmartSceneRuleName => 'بودكاست';
 }

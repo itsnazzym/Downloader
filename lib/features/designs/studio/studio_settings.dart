@@ -36,6 +36,7 @@ class StudioSettings extends StatelessWidget {
       ('/settings/system', l10n.settingsSystem),
       ('/settings/plugins', l10n.settingsPlugins),
       ('/settings/smart_organizer', l10n.smartOrganization),
+      ('/settings/docs', l10n.settingsDocs),
     ];
     final general = path == '/settings' || path == '/settings/general';
     final appearance = path.startsWith('/settings/appearance');
