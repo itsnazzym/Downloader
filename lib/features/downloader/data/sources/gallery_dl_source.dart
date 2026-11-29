@@ -82,7 +82,7 @@ class GalleryDlSource {
 
     args.addAll(CookieBrowserArgs.ytDlpArgs(request.cookieBrowser));
     LoggerService.i(
-      'GalleryDlSource: Using ${CookieBrowserArgs.resolve(request.cookieBrowser)} cookies',
+      'GalleryDlSource: Using ${CookieBrowserArgs.resolve(request.cookieBrowser, autoDetect: true)} cookies',
     );
 
     // The URL to download (must be last)
