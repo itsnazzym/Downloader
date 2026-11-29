@@ -11145,6 +11145,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comparison code'**
   String get docsPairSceneCodeLabel;
+
+  /// No description provided for @docsInstallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the extension'**
+  String get docsInstallTitle;
+
+  /// No description provided for @docsInstallSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add TapLoad to Chrome, Edge, Brave or Firefox.'**
+  String get docsInstallSummary;
+
+  /// No description provided for @docsInstall1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your browser'**
+  String get docsInstall1Title;
+
+  /// No description provided for @docsInstall1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings › Plugins › Browser extension, then click Install in Chrome (also for Edge and Brave) or Install in Firefox.'**
+  String get docsInstall1Body;
+
+  /// No description provided for @docsInstall2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Let TapLoad prepare it'**
+  String get docsInstall2Title;
+
+  /// No description provided for @docsInstall2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A window downloads the files, copies their path and opens the browser\'s install page. Keep it open until it finishes.'**
+  String get docsInstall2Body;
+
+  /// No description provided for @docsInstall3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the extension'**
+  String get docsInstall3Title;
+
+  /// No description provided for @docsInstall3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Chrome, Edge, Brave: turn on Developer mode, choose Load unpacked, then paste the path with Ctrl+V. Firefox: confirm the add-on.'**
+  String get docsInstall3Body;
+
+  /// No description provided for @docsInstall4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin the icon'**
+  String get docsInstall4Title;
+
+  /// No description provided for @docsInstall4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin TapLoad in the browser\'s extensions menu. You will click it to pair the browser: see the next tutorial.'**
+  String get docsInstall4Body;
+
+  /// No description provided for @docsInstallSceneDevMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get docsInstallSceneDevMode;
+
+  /// No description provided for @docsInstallSceneLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load unpacked'**
+  String get docsInstallSceneLoad;
+
+  /// No description provided for @docsInstallSceneExtensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Extensions'**
+  String get docsInstallSceneExtensions;
+
+  /// No description provided for @docsPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the video panel'**
+  String get docsPanelTitle;
+
+  /// No description provided for @docsPanelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Select videos on X or TikTok and send them to TapLoad.'**
+  String get docsPanelSummary;
+
+  /// No description provided for @docsPanel1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the panel'**
+  String get docsPanel1Title;
+
+  /// No description provided for @docsPanel1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On a page with videos, open the extension popup and choose Open video panel. It lists the videos found on the page.'**
+  String get docsPanel1Body;
+
+  /// No description provided for @docsPanel2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Select videos'**
+  String get docsPanel2Title;
+
+  /// No description provided for @docsPanel2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a card to select it, Shift+click to select a range, or drag across cards. On a touch screen, long-press then drag.'**
+  String get docsPanel2Body;
+
+  /// No description provided for @docsPanel3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and follow'**
+  String get docsPanel3Title;
+
+  /// No description provided for @docsPanel3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Send selection. The panel then follows the TapLoad queue live: progress, speed, time left, with cancel and retry.'**
+  String get docsPanel3Body;
+
+  /// No description provided for @docsPanel4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Like and bookmark on X'**
+  String get docsPanel4Title;
+
+  /// No description provided for @docsPanel4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'X cards have Like and Bookmark buttons. They use your own x.com session, ask for a one-time confirmation, and need a signed-in x.com tab open.'**
+  String get docsPanel4Body;
+
+  /// No description provided for @docsPanelSceneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video panel'**
+  String get docsPanelSceneOpen;
+
+  /// No description provided for @docsPanelSceneSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send selection'**
+  String get docsPanelSceneSend;
 }
 
 class _AppLocalizationsDelegate

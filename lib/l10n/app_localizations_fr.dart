@@ -6732,4 +6732,89 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsPairSceneCodeLabel => 'Code de comparaison';
+
+  @override
+  String get docsInstallTitle => 'Installer l’extension';
+
+  @override
+  String get docsInstallSummary =>
+      'Ajoute TapLoad à Chrome, Edge, Brave ou Firefox.';
+
+  @override
+  String get docsInstall1Title => 'Choisis ton navigateur';
+
+  @override
+  String get docsInstall1Body =>
+      'Ouvre Réglages › Plugins › Extension navigateur, puis clique sur Installer dans Chrome (aussi pour Edge et Brave) ou sur Installer dans Firefox.';
+
+  @override
+  String get docsInstall2Title => 'Laisse TapLoad la préparer';
+
+  @override
+  String get docsInstall2Body =>
+      'Une fenêtre télécharge les fichiers, copie leur chemin et ouvre la page d’installation du navigateur. Garde-la ouverte jusqu’à la fin.';
+
+  @override
+  String get docsInstall3Title => 'Charge l’extension';
+
+  @override
+  String get docsInstall3Body =>
+      'Chrome, Edge, Brave : active le mode développeur, choisis Charger l’extension non empaquetée, puis colle le chemin avec Ctrl+V. Firefox : confirme l’ajout du module.';
+
+  @override
+  String get docsInstall4Title => 'Épingle l’icône';
+
+  @override
+  String get docsInstall4Body =>
+      'Épingle TapLoad dans le menu des extensions du navigateur. Tu cliqueras dessus pour appairer le navigateur : voir le tuto suivant.';
+
+  @override
+  String get docsInstallSceneDevMode => 'Mode développeur';
+
+  @override
+  String get docsInstallSceneLoad => 'Charger l’extension non empaquetée';
+
+  @override
+  String get docsInstallSceneExtensions => 'Extensions';
+
+  @override
+  String get docsPanelTitle => 'Utiliser le panneau vidéo';
+
+  @override
+  String get docsPanelSummary =>
+      'Sélectionne des vidéos sur X ou TikTok et envoie-les à TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'Ouvre le panneau';
+
+  @override
+  String get docsPanel1Body =>
+      'Sur une page avec des vidéos, ouvre le popup de l’extension et choisis Ouvrir le panneau vidéo. Il liste les vidéos repérées sur la page.';
+
+  @override
+  String get docsPanel2Title => 'Sélectionne des vidéos';
+
+  @override
+  String get docsPanel2Body =>
+      'Clique sur une carte pour la sélectionner, Maj+clic pour une plage, ou glisse sur plusieurs cartes. Sur écran tactile, appuie longtemps puis glisse.';
+
+  @override
+  String get docsPanel3Title => 'Envoie et suis';
+
+  @override
+  String get docsPanel3Body =>
+      'Choisis Envoyer la sélection. Le panneau suit ensuite la file de TapLoad en direct : progression, vitesse, temps restant, avec annuler et réessayer.';
+
+  @override
+  String get docsPanel4Title => 'Like et favori sur X';
+
+  @override
+  String get docsPanel4Body =>
+      'Les cartes X ont des boutons Like et Favori. Ils passent par ta propre session x.com, demandent une confirmation unique et exigent un onglet x.com ouvert et connecté.';
+
+  @override
+  String get docsPanelSceneOpen => 'Ouvrir le panneau vidéo';
+
+  @override
+  String get docsPanelSceneSend => 'Envoyer la sélection';
 }

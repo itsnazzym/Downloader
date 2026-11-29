@@ -6650,4 +6650,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsPairSceneCodeLabel => 'رمز المقارنة';
+
+  @override
+  String get docsInstallTitle => 'تثبيت الإضافة';
+
+  @override
+  String get docsInstallSummary =>
+      'أضف TapLoad إلى Chrome أو Edge أو Brave أو Firefox.';
+
+  @override
+  String get docsInstall1Title => 'اختر متصفحك';
+
+  @override
+  String get docsInstall1Body =>
+      'افتح الإعدادات › الإضافات › إضافة المتصفح، ثم انقر «تثبيت في Chrome» (ينطبق أيضًا على Edge وBrave) أو «تثبيت في Firefox».';
+
+  @override
+  String get docsInstall2Title => 'دع TapLoad يجهّزها';
+
+  @override
+  String get docsInstall2Body =>
+      'تنزّل نافذة الملفات وتنسخ مسارها وتفتح صفحة التثبيت في المتصفح. أبقها مفتوحة حتى تنتهي.';
+
+  @override
+  String get docsInstall3Title => 'حمّل الإضافة';
+
+  @override
+  String get docsInstall3Body =>
+      'في Chrome وEdge وBrave: فعّل وضع المطوّر، واختر «تحميل إضافة غير مضغوطة»، ثم الصق المسار بـ Ctrl+V. في Firefox: أكّد إضافة الوحدة.';
+
+  @override
+  String get docsInstall4Title => 'ثبّت الأيقونة';
+
+  @override
+  String get docsInstall4Body =>
+      'ثبّت TapLoad في قائمة إضافات المتصفح. ستنقر عليها لإقران المتصفح: راجع الدرس التالي.';
+
+  @override
+  String get docsInstallSceneDevMode => 'وضع المطوّر';
+
+  @override
+  String get docsInstallSceneLoad => 'تحميل إضافة غير مضغوطة';
+
+  @override
+  String get docsInstallSceneExtensions => 'الإضافات';
+
+  @override
+  String get docsPanelTitle => 'استخدام لوحة الفيديو';
+
+  @override
+  String get docsPanelSummary =>
+      'حدّد فيديوهات على X أو تيك توك وأرسلها إلى TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'افتح اللوحة';
+
+  @override
+  String get docsPanel1Body =>
+      'في صفحة تحتوي على فيديوهات، افتح نافذة الإضافة واختر «فتح لوحة الفيديو». تعرض اللوحة الفيديوهات الموجودة في الصفحة.';
+
+  @override
+  String get docsPanel2Title => 'حدّد الفيديوهات';
+
+  @override
+  String get docsPanel2Body =>
+      'انقر على بطاقة لتحديدها، أو Shift+نقر لتحديد نطاق، أو اسحب فوق عدة بطاقات. على شاشة اللمس اضغط مطولًا ثم اسحب.';
+
+  @override
+  String get docsPanel3Title => 'أرسل وتابع';
+
+  @override
+  String get docsPanel3Body =>
+      'اختر «إرسال المحدد». ثم تتابع اللوحة قائمة TapLoad مباشرة: التقدّم والسرعة والوقت المتبقي مع الإلغاء وإعادة المحاولة.';
+
+  @override
+  String get docsPanel4Title => 'إعجاب ومفضلة على X';
+
+  @override
+  String get docsPanel4Body =>
+      'تحتوي بطاقات X على زرَّي الإعجاب والمفضلة. يستخدمان جلسة x.com الخاصة بك، ويطلبان تأكيدًا لمرة واحدة، ويتطلبان علامة تبويب x.com مفتوحة ومسجّلة الدخول.';
+
+  @override
+  String get docsPanelSceneOpen => 'فتح لوحة الفيديو';
+
+  @override
+  String get docsPanelSceneSend => 'إرسال المحدد';
 }

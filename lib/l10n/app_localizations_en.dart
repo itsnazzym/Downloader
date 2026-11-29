@@ -6649,4 +6649,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsPairSceneCodeLabel => 'Comparison code';
+
+  @override
+  String get docsInstallTitle => 'Install the extension';
+
+  @override
+  String get docsInstallSummary =>
+      'Add TapLoad to Chrome, Edge, Brave or Firefox.';
+
+  @override
+  String get docsInstall1Title => 'Pick your browser';
+
+  @override
+  String get docsInstall1Body =>
+      'Open Settings › Plugins › Browser extension, then click Install in Chrome (also for Edge and Brave) or Install in Firefox.';
+
+  @override
+  String get docsInstall2Title => 'Let TapLoad prepare it';
+
+  @override
+  String get docsInstall2Body =>
+      'A window downloads the files, copies their path and opens the browser\'s install page. Keep it open until it finishes.';
+
+  @override
+  String get docsInstall3Title => 'Load the extension';
+
+  @override
+  String get docsInstall3Body =>
+      'Chrome, Edge, Brave: turn on Developer mode, choose Load unpacked, then paste the path with Ctrl+V. Firefox: confirm the add-on.';
+
+  @override
+  String get docsInstall4Title => 'Pin the icon';
+
+  @override
+  String get docsInstall4Body =>
+      'Pin TapLoad in the browser\'s extensions menu. You will click it to pair the browser: see the next tutorial.';
+
+  @override
+  String get docsInstallSceneDevMode => 'Developer mode';
+
+  @override
+  String get docsInstallSceneLoad => 'Load unpacked';
+
+  @override
+  String get docsInstallSceneExtensions => 'Extensions';
+
+  @override
+  String get docsPanelTitle => 'Use the video panel';
+
+  @override
+  String get docsPanelSummary =>
+      'Select videos on X or TikTok and send them to TapLoad.';
+
+  @override
+  String get docsPanel1Title => 'Open the panel';
+
+  @override
+  String get docsPanel1Body =>
+      'On a page with videos, open the extension popup and choose Open video panel. It lists the videos found on the page.';
+
+  @override
+  String get docsPanel2Title => 'Select videos';
+
+  @override
+  String get docsPanel2Body =>
+      'Click a card to select it, Shift+click to select a range, or drag across cards. On a touch screen, long-press then drag.';
+
+  @override
+  String get docsPanel3Title => 'Send and follow';
+
+  @override
+  String get docsPanel3Body =>
+      'Choose Send selection. The panel then follows the TapLoad queue live: progress, speed, time left, with cancel and retry.';
+
+  @override
+  String get docsPanel4Title => 'Like and bookmark on X';
+
+  @override
+  String get docsPanel4Body =>
+      'X cards have Like and Bookmark buttons. They use your own x.com session, ask for a one-time confirmation, and need a signed-in x.com tab open.';
+
+  @override
+  String get docsPanelSceneOpen => 'Open video panel';
+
+  @override
+  String get docsPanelSceneSend => 'Send selection';
 }

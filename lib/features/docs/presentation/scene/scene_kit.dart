@@ -437,3 +437,75 @@ class _QrPainter extends CustomPainter {
   @override
   bool shouldRepaint(_QrPainter old) => false;
 }
+
+/// A grey placeholder line standing for text that does not matter.
+class SceneBar extends StatelessWidget {
+  const SceneBar({super.key, this.width = 80, this.height = 7});
+
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: AppColors.of(context).surfaceHighlight,
+        borderRadius: BorderRadius.circular(height / 2),
+      ),
+    );
+  }
+}
+
+/// A video thumbnail: a play glyph on a tinted tile, ticked when [selected].
+class SceneThumb extends StatelessWidget {
+  const SceneThumb({
+    super.key,
+    this.selected = false,
+    this.width = 96,
+    this.height = 60,
+  });
+
+  final bool selected;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: c.surfaceHighlight,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: selected ? c.primary : c.borderSubtle,
+          width: selected ? 2 : 1,
+        ),
+      ),
+      child: Stack(
+        children: [
+          Center(
+            child: Icon(
+              Icons.play_arrow_rounded,
+              color: c.textSecondary,
+              size: 24,
+            ),
+          ),
+          if (selected)
+            PositionedDirectional(
+              top: 4,
+              end: 4,
+              child: CircleAvatar(
+                radius: 8,
+                backgroundColor: c.primary,
+                child: Icon(Icons.check_rounded, size: 11, color: c.onPrimary),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
