@@ -9,6 +9,10 @@ import '../../domain/entities/tiktok_archive_catalog.dart';
 
 enum TikTokVideoStatus { idle, downloading, ready, unavailable }
 
+/// What TikTok says about a video. [unknown] means "could not tell" (rate
+/// limit, network, unreadable page): never a reason to hide a video.
+enum TikTokAvailability { available, deleted, private, unknown }
+
 typedef TikTokOutputDownloader =
     Future<String?> Function(
       String videoId,
@@ -569,12 +573,9 @@ class TikTokVideoCacheService {
 
   /// Fast-checks whether a TikTok video is available before handing it off to yt-dlp.
   ///
-  /// Returns `false` ONLY when TikTok explicitly confirms the video is deleted or private:
-  /// - HTTP 404
-  /// - Rehydration payload with statusCode == 10204 and no itemStruct
-  /// - statusMsg contains "item doesn't exist", "status_self_see", or "item_privacy" and no itemStruct
-  ///
-  /// In all other cases (including network errors, timeouts, or ambiguous HTML), returns `true`
+  /// Returns `false` ONLY when TikTok explicitly confirms the video is deleted or
+  /// private (see [probeAvailability]), and records it. In all other cases
+  /// (including network errors, timeouts, or ambiguous HTML) returns `true`
   /// so working videos are NEVER mistakenly skipped.
   Future<bool> checkAvailability(
     String videoId, {
@@ -593,6 +594,27 @@ class TikTokVideoCacheService {
     }
 
     // 3. Fast lightweight HTTP probe
+    final result = await probeAvailability(videoId, url: url, client: client);
+    if (result == TikTokAvailability.deleted ||
+        result == TikTokAvailability.private) {
+      await _recordUnavailable(videoId, _reasonText(result));
+      return false;
+    }
+    return true;
+  }
+
+  /// Asks TikTok about one video and says why it is gone, without recording
+  /// anything. Only explicit answers are conclusive:
+  /// - HTTP 404, code 10204 or "item doesn't exist" without item: [deleted]
+  /// - code 10222, `status_self_see` or `item_privacy` without item: [private]
+  /// - an item in the payload: [available]
+  /// Everything else (429, 503, network errors, unreadable pages) is
+  /// [TikTokAvailability.unknown]: it must be retried, never counted as gone.
+  Future<TikTokAvailability> probeAvailability(
+    String videoId, {
+    String? url,
+    HttpClient? client,
+  }) async {
     final ownsClient = client == null;
     final httpClient = client ??
         (HttpClient()..connectionTimeout = const Duration(seconds: 4));
@@ -621,67 +643,81 @@ class TikTokVideoCacheService {
 
       final response = await request.close().timeout(const Duration(seconds: 5));
 
-      if (response.statusCode == 404) {
-        await _recordUnavailable(
-          videoId,
-          'Vidéo introuvable (HTTP 404)',
-        );
-        return false;
-      }
-
       if (response.statusCode != 200) {
-        // Any rate-limit (429), protection (503), etc. - do not skip!
-        return true;
+        await response.drain<void>();
+        return response.statusCode == 404
+            ? TikTokAvailability.deleted
+            : TikTokAvailability.unknown;
       }
 
       final body = await response.transform(utf8.decoder).join();
-      final match = _rehydrationRegex.firstMatch(body);
-      if (match == null) {
-        return true;
-      }
-
-      final jsonStr = match.group(1);
-      if (jsonStr == null || jsonStr.isEmpty) return true;
+      final jsonStr = _rehydrationRegex.firstMatch(body)?.group(1);
+      if (jsonStr == null || jsonStr.isEmpty) return TikTokAvailability.unknown;
 
       final dynamic data = jsonDecode(jsonStr);
-      if (data is! Map) return true;
-
+      if (data is! Map) return TikTokAvailability.unknown;
       final defaultScope = data['__DEFAULT_SCOPE__'];
-      if (defaultScope is! Map) return true;
-
+      if (defaultScope is! Map) return TikTokAvailability.unknown;
       final detail = defaultScope['webapp.video-detail'];
-      if (detail is! Map) return true;
+      if (detail is! Map) return TikTokAvailability.unknown;
 
       final statusCode = detail['statusCode'];
       final statusMsg = (detail['statusMsg'] ?? '').toString().toLowerCase();
       final itemInfo = detail['itemInfo'];
-      final hasItemStruct = itemInfo is Map && itemInfo['itemStruct'] != null;
-
-      if ((statusCode == 10204 ||
-              statusMsg.contains("item doesn't exist") ||
-              statusMsg.contains('status_self_see') ||
-              statusMsg.contains('item_privacy')) &&
-          !hasItemStruct) {
-        final reason = statusMsg.isNotEmpty
-            ? statusMsg
-            : 'Vidéo privée ou supprimée (code 10204)';
-        await _recordUnavailable(videoId, reason);
-        return false;
+      if (itemInfo is Map && itemInfo['itemStruct'] != null) {
+        return TikTokAvailability.available;
       }
 
-      if (statusCode == 0 && hasItemStruct) {
-        return true;
+      if (statusCode == 10222 ||
+          statusMsg.contains('status_self_see') ||
+          statusMsg.contains('item_privacy')) {
+        return TikTokAvailability.private;
       }
-
-      return true;
+      if (statusCode == 10204 || statusMsg.contains("item doesn't exist")) {
+        return TikTokAvailability.deleted;
+      }
+      return TikTokAvailability.unknown;
     } catch (e) {
       LoggerService.debug('TikTok availability probe error for $videoId: $e');
-      return true;
+      return TikTokAvailability.unknown;
     } finally {
       if (ownsClient) {
         httpClient.close(force: true);
       }
     }
+  }
+
+  /// Canonical marker text: it must pass [_isConfirmedUnavailable] on reload.
+  String _reasonText(TikTokAvailability reason) =>
+      reason == TikTokAvailability.private
+      ? 'status_self_see (10222)'
+      : "item doesn't exist (10204)";
+
+  /// Records many confirmed-gone videos at once: one marker each, but a single
+  /// index write and a single notification, so a long check does not make every
+  /// listener rebuild per video. Other results are ignored.
+  Future<void> recordUnavailableBatch(
+    Map<String, TikTokAvailability> found,
+  ) async {
+    final gone = {
+      for (final entry in found.entries)
+        if (entry.value == TikTokAvailability.deleted ||
+            entry.value == TikTokAvailability.private)
+          entry.key: entry.value,
+    };
+    if (gone.isEmpty) return;
+    _unavailableIds.addAll(gone.keys);
+    _notifyUnavailable();
+    try {
+      final dir = await getCacheDirectory();
+      await Future.wait([
+        for (final entry in gone.entries)
+          File(
+            p.join(dir.path, '${entry.key}.unavailable'),
+          ).writeAsString('$_unavailableMarkerPrefix${_reasonText(entry.value)}'),
+      ]);
+      _persistUnavailableIndex(dir);
+    } catch (_) {}
   }
 
   /// Records a video as confirmed unavailable and persists the marker to disk.
