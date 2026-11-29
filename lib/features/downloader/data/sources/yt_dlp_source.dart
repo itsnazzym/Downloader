@@ -618,7 +618,7 @@ class YtDlpSource {
       LoggerService.i('Using supplied Cookie header');
     } else if (cookieArgs.contains('--cookies-from-browser')) {
       LoggerService.i(
-        'Using ${CookieBrowserArgs.resolve(request.cookieBrowser)} cookies for authentication',
+        'Using ${CookieBrowserArgs.resolve(request.cookieBrowser, autoDetect: true)} cookies for authentication',
       );
     }
 

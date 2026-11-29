@@ -179,6 +179,7 @@ class _AdvancedSettingsViewState extends ConsumerState<AdvancedSettingsView> {
                             title: l10n.cookiesFromBrowser,
                             value: settings.cookieBrowser,
                             options: const [
+                              "auto",
                               "firefox",
                               "chrome",
                               "edge",

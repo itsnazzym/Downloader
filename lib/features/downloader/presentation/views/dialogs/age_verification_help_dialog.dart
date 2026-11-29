@@ -271,6 +271,7 @@ class _AgeVerificationHelpDialogState
                       color: colors.textPrimary,
                     ),
                     items: const [
+                      DropdownMenuItem(value: 'auto', child: Text('Auto')),
                       DropdownMenuItem(
                         value: 'firefox',
                         child: Text('Firefox'),

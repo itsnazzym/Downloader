@@ -39,7 +39,7 @@ class AppSettings {
   final String themeMode; // 'system', 'light', 'dark'
   final bool doNotDisturb; // Stop Windows/Extension notifications
 
-  final String cookieBrowser; // 'firefox', 'chrome', 'edge', etc.
+  final String cookieBrowser; // 'auto', 'firefox', 'chrome', 'edge', etc.
   final bool organizeBySite; // Create subfolders per site
   final bool organizeByCreator; // Create subfolders per creator/account
   final bool autoUpdateYtDlp; // Auto-update yt-dlp on startup
@@ -81,7 +81,7 @@ class AppSettings {
     this.serverPort = 6969,
     this.apiToken = '',
     this.doNotDisturb = false,
-    this.cookieBrowser = 'firefox',
+    this.cookieBrowser = 'auto',
     this.organizeBySite = false,
     this.organizeByCreator = false,
     this.autoUpdateYtDlp = true,
@@ -284,7 +284,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       serverPort: prefs.getInt(_kServerPort) ?? 6969,
       apiToken: prefs.getString(_kApiToken) ?? Uuid().v4(),
       doNotDisturb: prefs.getBool(_kDND) ?? false,
-      cookieBrowser: prefs.getString(_kCookieBrowser) ?? 'firefox',
+      cookieBrowser: prefs.getString(_kCookieBrowser) ?? 'auto',
       organizeBySite: prefs.getBool(_kOrganizeBySite) ?? false,
       organizeByCreator: prefs.getBool(_kOrganizeByCreator) ?? false,
       autoUpdateYtDlp: prefs.getBool(_kAutoUpdateYtDlp) ?? true,
