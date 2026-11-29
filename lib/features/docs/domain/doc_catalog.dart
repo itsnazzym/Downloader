@@ -4,9 +4,11 @@ import '../presentation/tutorials/device_transfer.dart';
 import '../presentation/tutorials/extension_panel.dart';
 import '../presentation/tutorials/install_extension.dart';
 import '../presentation/tutorials/pair_extension.dart';
+import '../presentation/tutorials/smart_organizer.dart';
 import '../presentation/tutorials/tiktok_accounts.dart';
 import '../presentation/tutorials/tiktok_import.dart';
 import '../presentation/tutorials/tiktok_sync.dart';
+import '../presentation/tutorials/tor_proxy.dart';
 import 'doc_model.dart';
 
 /// Every tutorial, in the order the hub lists them within a category.
@@ -18,6 +20,8 @@ final List<DocTutorial> docTutorials = <DocTutorial>[
   tiktokAccountsTutorial,
   tiktokSyncTutorial,
   deviceTransferTutorial,
+  torProxyTutorial,
+  smartOrganizerTutorial,
 ];
 
 List<DocTutorial> docTutorialsFor(DocPlatform platform) => [

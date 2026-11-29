@@ -6953,4 +6953,70 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get docsTransfer4Body =>
       'Appuie sur Envoyer. Sur l’autre appareil, accepte le transfert entrant. S’il demande un PIN, saisis-le.';
+
+  @override
+  String get docsTorTitle => 'Passer par Tor';
+
+  @override
+  String get docsTorSummary =>
+      'Masque ta connexion avec le Tor intégré, sous Windows.';
+
+  @override
+  String get docsTor1Title => 'Active le proxy';
+
+  @override
+  String get docsTor1Body =>
+      'Ouvre Réglages › Avancé et active Utiliser un proxy. TapLoad démarre en arrière-plan le Tor qui l’accompagne.';
+
+  @override
+  String get docsTor2Title => 'Attends que Tor soit prêt';
+
+  @override
+  String get docsTor2Body =>
+      'Le premier démarrage peut prendre quelques minutes. La ligne sous l’interrupteur passe de Démarrage de Tor… à Tor est prêt sur 127.0.0.1:9050. Si un Tor tourne déjà sur ce port, TapLoad l’utilise sans jamais l’arrêter.';
+
+  @override
+  String get docsTor3Title => 'Si Tor est indisponible';
+
+  @override
+  String get docsTor3Body =>
+      'Avec Tor activé mais injoignable, les téléchargements échouent au lieu de partir sans proxy : ta connexion n’est jamais exposée par erreur. Désactive l’interrupteur ou relance Tor, puis réessaie.';
+
+  @override
+  String get docsSmartTitle => 'Trier les téléchargements automatiquement';
+
+  @override
+  String get docsSmartSummary =>
+      'Des règles rangent les téléchargements terminés dans le bon dossier.';
+
+  @override
+  String get docsSmart1Title => 'Ouvre Organisation intelligente';
+
+  @override
+  String get docsSmart1Body =>
+      'Réglages › Organisation intelligente liste tes règles personnalisées. Ajoute-en une avec le bouton +.';
+
+  @override
+  String get docsSmart2Title => 'Écris une règle';
+
+  @override
+  String get docsSmart2Body =>
+      'Donne-lui un nom, un mot-clé (ou une regex) et un sous-dossier cible. Tu peux désactiver une règle sans la supprimer.';
+
+  @override
+  String get docsSmart3Title => 'Ce qui se passe à la fin d’un téléchargement';
+
+  @override
+  String get docsSmart3Body =>
+      'Quand un téléchargement se termine, TapLoad teste tes règles actives sur son titre et son nom de fichier. La première qui correspond déplace le fichier dans son dossier.';
+
+  @override
+  String get docsSmart4Title => 'Détection intelligente et fichiers existants';
+
+  @override
+  String get docsSmart4Body =>
+      'Active la détection intelligente pour ranger les fichiers sans règle dans des dossiers de catégorie (musique, séries, tutoriels). Organiser les fichiers existants analyse un dossier avec tes règles.';
+
+  @override
+  String get docsSmartSceneRuleName => 'Podcasts';
 }

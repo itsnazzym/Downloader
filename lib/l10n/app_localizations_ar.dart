@@ -6869,4 +6869,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get docsTransfer4Body =>
       'اضغط «إرسال». على الجهاز الآخر اقبل النقل الوارد. إذا طلب رمز PIN فأدخله.';
+
+  @override
+  String get docsTorTitle => 'المرور عبر Tor';
+
+  @override
+  String get docsTorSummary => 'أخفِ اتصالك عبر Tor المدمج، على Windows.';
+
+  @override
+  String get docsTor1Title => 'فعّل الوكيل';
+
+  @override
+  String get docsTor1Body =>
+      'افتح الإعدادات › متقدم وفعّل «استخدام وكيل». يشغّل TapLoad في الخلفية Tor المرفق معه.';
+
+  @override
+  String get docsTor2Title => 'انتظر حتى يصبح Tor جاهزًا';
+
+  @override
+  String get docsTor2Body =>
+      'قد يستغرق التشغيل الأول بضع دقائق. ينتقل السطر تحت المفتاح من «جارٍ تشغيل Tor…» إلى «Tor جاهز على 127.0.0.1:9050». إذا كان Tor يعمل أصلًا على هذا المنفذ فإن TapLoad يستخدمه ولا يوقفه أبدًا.';
+
+  @override
+  String get docsTor3Title => 'إذا لم يكن Tor متاحًا';
+
+  @override
+  String get docsTor3Body =>
+      'عند تفعيل Tor مع تعذّر الوصول إليه تفشل التنزيلات بدل أن تخرج بلا وكيل، فلا ينكشف اتصالك عن طريق الخطأ. أوقف المفتاح أو أعد تشغيل Tor ثم أعد المحاولة.';
+
+  @override
+  String get docsSmartTitle => 'فرز التنزيلات تلقائيًا';
+
+  @override
+  String get docsSmartSummary =>
+      'قواعد تنقل التنزيلات المكتملة إلى المجلد المناسب.';
+
+  @override
+  String get docsSmart1Title => 'افتح التنظيم الذكي';
+
+  @override
+  String get docsSmart1Body =>
+      'الإعدادات › تنظيم ذكي تعرض قواعدك المخصصة. أضف قاعدة بزر +.';
+
+  @override
+  String get docsSmart2Title => 'اكتب قاعدة';
+
+  @override
+  String get docsSmart2Body =>
+      'أعطها اسمًا وكلمة مفتاحية (أو تعبيرًا نمطيًا) ومجلدًا فرعيًا هدفًا. يمكنك إيقاف قاعدة دون حذفها.';
+
+  @override
+  String get docsSmart3Title => 'ما يحدث عند انتهاء التنزيل';
+
+  @override
+  String get docsSmart3Body =>
+      'عند انتهاء التنزيل يختبر TapLoad قواعدك المفعّلة على عنوانه واسم ملفه. أول قاعدة مطابقة تنقل الملف إلى مجلدها.';
+
+  @override
+  String get docsSmart4Title => 'التخمين الذكي والملفات الحالية';
+
+  @override
+  String get docsSmart4Body =>
+      'فعّل التخمين الذكي لفرز الملفات التي لا تطابق أي قاعدة في مجلدات فئات مثل الموسيقى والمسلسلات والدروس. «تنظيم الملفات الحالية» يفحص مجلدًا بقواعدك.';
+
+  @override
+  String get docsSmartSceneRuleName => 'بودكاست';
 }

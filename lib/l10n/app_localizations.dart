@@ -11529,6 +11529,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.'**
   String get docsTransfer4Body;
+
+  /// No description provided for @docsTorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route downloads through Tor'**
+  String get docsTorTitle;
+
+  /// No description provided for @docsTorSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide your connection with the bundled Tor, on Windows.'**
+  String get docsTorSummary;
+
+  /// No description provided for @docsTor1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the proxy'**
+  String get docsTor1Title;
+
+  /// No description provided for @docsTor1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings › Advanced and switch on Use Proxy. TapLoad starts the Tor it ships with, in the background.'**
+  String get docsTor1Body;
+
+  /// No description provided for @docsTor2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for Tor to be ready'**
+  String get docsTor2Title;
+
+  /// No description provided for @docsTor2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The first start can take a few minutes. The line under the switch goes from Starting Tor… to Tor is ready at 127.0.0.1:9050. If a Tor is already running there, TapLoad uses it and never stops it.'**
+  String get docsTor2Body;
+
+  /// No description provided for @docsTor3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'If Tor is unavailable'**
+  String get docsTor3Title;
+
+  /// No description provided for @docsTor3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'With Tor on but unreachable, downloads fail instead of going out without the proxy, so your connection is never exposed by mistake. Switch it off or restart Tor, then retry.'**
+  String get docsTor3Body;
+
+  /// No description provided for @docsSmartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort downloads automatically'**
+  String get docsSmartTitle;
+
+  /// No description provided for @docsSmartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules move finished downloads into the right folder.'**
+  String get docsSmartSummary;
+
+  /// No description provided for @docsSmart1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Smart organization'**
+  String get docsSmart1Title;
+
+  /// No description provided for @docsSmart1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings › Smart organization lists your custom rules. Add one with the + button.'**
+  String get docsSmart1Body;
+
+  /// No description provided for @docsSmart2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a rule'**
+  String get docsSmart2Title;
+
+  /// No description provided for @docsSmart2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name, a keyword (or a regex) and a target subfolder. You can turn a rule off without deleting it.'**
+  String get docsSmart2Body;
+
+  /// No description provided for @docsSmart3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when a download ends'**
+  String get docsSmart3Title;
+
+  /// No description provided for @docsSmart3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When a download finishes, TapLoad tests your active rules on its title and file name. The first match moves the file to that rule\'s folder.'**
+  String get docsSmart3Body;
+
+  /// No description provided for @docsSmart4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart guess and existing files'**
+  String get docsSmart4Title;
+
+  /// No description provided for @docsSmart4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.'**
+  String get docsSmart4Body;
+
+  /// No description provided for @docsSmartSceneRuleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Podcasts'**
+  String get docsSmartSceneRuleName;
 }
 
 class _AppLocalizationsDelegate

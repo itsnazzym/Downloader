@@ -6870,4 +6870,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get docsTransfer4Body =>
       'Press Send. On the other device, accept the incoming transfer. If it asks for a PIN, enter it.';
+
+  @override
+  String get docsTorTitle => 'Route downloads through Tor';
+
+  @override
+  String get docsTorSummary =>
+      'Hide your connection with the bundled Tor, on Windows.';
+
+  @override
+  String get docsTor1Title => 'Turn on the proxy';
+
+  @override
+  String get docsTor1Body =>
+      'Open Settings › Advanced and switch on Use Proxy. TapLoad starts the Tor it ships with, in the background.';
+
+  @override
+  String get docsTor2Title => 'Wait for Tor to be ready';
+
+  @override
+  String get docsTor2Body =>
+      'The first start can take a few minutes. The line under the switch goes from Starting Tor… to Tor is ready at 127.0.0.1:9050. If a Tor is already running there, TapLoad uses it and never stops it.';
+
+  @override
+  String get docsTor3Title => 'If Tor is unavailable';
+
+  @override
+  String get docsTor3Body =>
+      'With Tor on but unreachable, downloads fail instead of going out without the proxy, so your connection is never exposed by mistake. Switch it off or restart Tor, then retry.';
+
+  @override
+  String get docsSmartTitle => 'Sort downloads automatically';
+
+  @override
+  String get docsSmartSummary =>
+      'Rules move finished downloads into the right folder.';
+
+  @override
+  String get docsSmart1Title => 'Open Smart organization';
+
+  @override
+  String get docsSmart1Body =>
+      'Settings › Smart organization lists your custom rules. Add one with the + button.';
+
+  @override
+  String get docsSmart2Title => 'Write a rule';
+
+  @override
+  String get docsSmart2Body =>
+      'Give it a name, a keyword (or a regex) and a target subfolder. You can turn a rule off without deleting it.';
+
+  @override
+  String get docsSmart3Title => 'What happens when a download ends';
+
+  @override
+  String get docsSmart3Body =>
+      'When a download finishes, TapLoad tests your active rules on its title and file name. The first match moves the file to that rule\'s folder.';
+
+  @override
+  String get docsSmart4Title => 'Smart guess and existing files';
+
+  @override
+  String get docsSmart4Body =>
+      'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.';
+
+  @override
+  String get docsSmartSceneRuleName => 'Podcasts';
 }
