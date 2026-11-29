@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:tapload/core/theme/app_colors.dart';
 import 'package:tapload/features/docs/domain/doc_model.dart';
@@ -74,9 +73,9 @@ class DocAnnotationLayerState extends State<DocAnnotationLayer>
   }
 
   @override
-  void didUpdateWidget(DocAnnotationLayer old) {
-    super.didUpdateWidget(old);
-    if (!identical(old.annotations, widget.annotations)) {
+  void didUpdateWidget(DocAnnotationLayer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.annotations, widget.annotations)) {
       _checkAnchorsAfterFrame();
       if (_reduced) {
         _controller.value = 1;

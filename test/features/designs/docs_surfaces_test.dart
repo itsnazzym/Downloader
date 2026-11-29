@@ -16,6 +16,12 @@ import '../docs/docs_app_harness.dart';
 import '../docs/docs_test_harness.dart';
 
 const _presets = ['porcelaine', 'terminal'];
+
+/// The other designs get the hub and the second step of every tutorial.
+final _others = [
+  for (final p in ThemePresets.all)
+    if (!_presets.contains(p.id)) p.id,
+];
 const _locales = [Locale('fr'), Locale('ar')];
 
 void main() {
@@ -27,6 +33,51 @@ void main() {
   });
 
   tearDown(() => PlatformInfo.debugForceMobile = null);
+
+  for (final id in _others) {
+    final preset = ThemePresets.getById(id);
+    testWidgets('overview: $id fr', (tester) async {
+      final (key, _) = await pumpFullApp(
+        tester,
+        '/settings/docs',
+        preset: preset,
+      );
+      final out = await capture(tester, key, 'docs_hub_${id}_fr');
+      // ignore: avoid_print
+      print('[docs] hub $id fr -> $out');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('step 2 of every tutorial: $id fr', (tester) async {
+      for (final t in docTutorials) {
+        final key = GlobalKey();
+        await pumpDocs(
+          tester,
+          RepaintBoundary(
+            key: key,
+            child: ColoredBox(
+              color: preset.background,
+              child: DocsReader(
+                key: ValueKey(t.id),
+                tutorial: t,
+                onClose: () {},
+              ),
+            ),
+          ),
+          preset: preset,
+          size: const Size(1000, 820),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.text(lookupAppLocalizations(const Locale('fr')).docsNext),
+        );
+        await tester.pumpAndSettle();
+        final out = await capture(tester, key, 'docs_${t.id}_${id}_fr_2');
+        // ignore: avoid_print
+        print('[docs] ${t.id} step 2 $id fr -> $out');
+      }
+    });
+  }
 
   for (final id in _presets) {
     final preset = ThemePresets.getById(id);

@@ -9,7 +9,6 @@ import 'package:tapload/core/ui/settings/settings_hub_view.dart';
 import 'package:tapload/features/docs/presentation/docs_settings_view.dart';
 import 'package:tapload/features/onboarding/data/onboarding_store.dart';
 
-import '../../visual/visual_fakes.dart';
 import '../../visual/visual_harness.dart';
 import 'docs_app_harness.dart';
 

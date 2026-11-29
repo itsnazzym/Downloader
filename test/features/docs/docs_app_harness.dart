@@ -15,7 +15,6 @@ import 'package:tapload/core/theme/theme_presets.dart';
 import 'package:tapload/features/archive/presentation/providers/tiktok_archive_provider.dart';
 import 'package:tapload/features/designs/signal/signal_home.dart';
 import 'package:tapload/features/downloader/presentation/providers/downloader_provider.dart';
-import 'package:tapload/features/downloader/presentation/providers/filtered_downloads_provider.dart';
 import 'package:tapload/features/transfer/presentation/transfer_controller.dart';
 import 'package:tapload/l10n/app_localizations.dart';
 import 'package:tapload/showcase/showcase_mode.dart';
