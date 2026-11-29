@@ -372,6 +372,8 @@ class DownloadListNotifier
     String? forceStreamUrl,
     String? customFilename,
     String? forceThumbnailUrl,
+    // Skips the "auto start" setting: for downloads the user asked to run now.
+    bool startImmediately = false,
   }) async {
     final resolved = XDownloadUrl.resolveForDownload(url);
     final resolvedUrl = resolved == null
@@ -440,10 +442,22 @@ class DownloadListNotifier
         return;
       }
 
+      if (!startImmediately && !settings.autoStart) {
+        await _holdRequest(request);
+        return;
+      }
+
       _queue.add(request);
       await _persistQueue();
       await _processQueue();
     });
+  }
+
+  /// Auto start is off: the download appears in the list as paused and waits
+  /// for "resume all" or its own resume button.
+  Future<void> _holdRequest(DownloadRequest request) async {
+    await _repository.holdDownload(request);
+    refreshList();
   }
 
   /// Queues a TikTok video through the normal downloader and waits for its
@@ -506,7 +520,7 @@ class DownloadListNotifier
         .toSet();
     var waitingForNewRequest = false;
     if (targetIds.isEmpty) {
-      await startDownload(url, organizeBySite: true);
+      await startDownload(url, organizeBySite: true, startImmediately: true);
       final after = matchingItems();
       targetIds = after
           .where(
@@ -598,6 +612,7 @@ class DownloadListNotifier
       var skippedDuplicates = 0;
       var rejectedUnsupported = 0;
       var queued = 0;
+      var held = 0;
 
       for (final item in items) {
         final resolvedUrl = XDownloadUrl.resolveForDownload(item.url);
@@ -655,6 +670,11 @@ class DownloadListNotifier
         if (mediaKey != null) {
           batchKeys.add(mediaKey);
         }
+        if (!settings.autoStart) {
+          await _holdRequest(request);
+          held++;
+          continue;
+        }
         _queue.add(request);
         queued++;
       }
@@ -663,7 +683,7 @@ class DownloadListNotifier
         _showDuplicateBatchSummary(skippedDuplicates);
       }
       if (queued == 0) {
-        if (rejectedUnsupported > 0 && skippedDuplicates == 0) {
+        if (rejectedUnsupported > 0 && skippedDuplicates == 0 && held == 0) {
           await _notifyUnsupportedUrl();
         }
         return;

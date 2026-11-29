@@ -4,6 +4,8 @@ import '../entities/download_request.dart';
 abstract class IDownloaderRepository {
   Future<void> get initialized;
   Future<String> startDownload(DownloadRequest request);
+  /// Adds [request] to the list as paused, without starting it (auto start off).
+  Future<String> holdDownload(DownloadRequest request);
   Future<void> cancelDownload(String id);
   Future<void> pauseDownload(String id);
   Future<void> resumeDownload(String id);

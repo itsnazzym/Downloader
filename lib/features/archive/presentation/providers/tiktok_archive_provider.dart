@@ -1426,6 +1426,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
           sound.url,
           audioOnly: true,
           organizeBySite: true,
+          startImmediately: true,
         );
         state = state.copyWith(batchCompletedCount: i + 1);
         await Future.delayed(const Duration(milliseconds: 300));
@@ -1492,6 +1493,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
           TikTokVideoUrl.forDownload(item.url),
           audioOnly: audioOnly,
           organizeBySite: true,
+          startImmediately: true,
         );
         state = state.copyWith(batchCompletedCount: i + 1);
         // Discrete throttle between downloads to respect network & engine stability

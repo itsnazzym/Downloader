@@ -104,6 +104,14 @@ class FakeDownloaderRepository implements IDownloaderRepository {
   Stream<DownloadItem> get downloadUpdateStream => _updates.stream;
 
   @override
+  Future<String> holdDownload(DownloadRequest request) async {
+    holdCalls++;
+    return 'held';
+  }
+
+  int holdCalls = 0;
+
+  @override
   Future<String> startDownload(DownloadRequest request) async {
     startCalls++;
     return 'new';

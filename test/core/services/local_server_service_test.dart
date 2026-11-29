@@ -101,6 +101,8 @@ class _FakeRepo implements IDownloaderRepository {
   Future<void> resumeDownload(String id) async {}
 
   @override
+  Future<String> holdDownload(DownloadRequest request) async => 'held';
+  @override
   Future<String> startDownload(DownloadRequest request) async => 'mock-id';
 
   Future<void> dispose() => _controller.close();

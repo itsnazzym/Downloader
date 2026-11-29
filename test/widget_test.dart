@@ -80,6 +80,8 @@ class MockDownloaderRepository implements IDownloaderRepository {
   @override
   Future<void> resumeDownload(String id) async {}
   @override
+  Future<String> holdDownload(DownloadRequest request) async => 'held';
+  @override
   Future<String> startDownload(DownloadRequest request) async => 'mock-id';
 }
 
