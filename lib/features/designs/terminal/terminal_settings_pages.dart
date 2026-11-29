@@ -1160,7 +1160,7 @@ class _SmartPageState extends ConsumerState<TerminalSmartPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 10, 6),
             child: Text(
-              '# ${l10n.aiModeOffline}',
+              '# ${l10n.smartGuessScope}',
               style: tm(colors.textSecondary),
             ),
           ),

@@ -4,6 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'plugin_interface.dart';
 import 'builtin/auto_rename_plugin.dart';
 import 'builtin/smart_organizer_plugin.dart';
+import 'builtin/safe_filename_plugin.dart';
+import 'builtin/date_prefix_plugin.dart';
+import 'builtin/sidecar_cleanup_plugin.dart';
+import 'builtin/open_folder_plugin.dart';
 
 /// Manages the lifecycle and state of all plugins.
 class PluginManager extends StateNotifier<PluginManagerState> {
@@ -14,17 +18,22 @@ class PluginManager extends StateNotifier<PluginManagerState> {
   Future<void> _loadPlugins() async {
     final prefs = await SharedPreferences.getInstance();
 
-    // Register built-in plugins
-    // Register built-in plugins
+    // Register built-in plugins. Order is the order they run on a finished
+    // download: rename first, then file away, then side effects.
     final builtins = <DownloaderPlugin>[
       AutoRenamePlugin(),
+      SafeFilenamePlugin(),
+      DatePrefixPlugin(),
       SmartOrganizerPlugin(),
+      SidecarCleanupPlugin(),
+      OpenFolderPlugin(),
     ];
 
     final plugins = <PluginEntry>[];
     for (final plugin in builtins) {
       final key = 'plugin_enabled_${plugin.id}';
-      final enabled = prefs.getBool(key) ?? true;
+      // Plugins are opt-in: a missing key means off.
+      final enabled = prefs.getBool(key) ?? false;
       try {
         if (enabled) await plugin.onInit();
         plugins.add(PluginEntry(plugin: plugin, isEnabled: enabled));

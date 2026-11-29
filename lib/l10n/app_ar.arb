@@ -405,32 +405,14 @@
   "isRegex": "تعبير نمطي",
   "targetSubfolder": "المجلد الفرعي الهدف",
   "active": "نشط",
-  "downloadModel": "تنزيل نموذج",
-  "selectPopularModel": "اختر نموذجاً شائعاً:",
-  "ollamaPullNote": "ملاحظة: يلزم اتصال سريع. راجع سجلات Ollama للمتابعة.",
-  "smartGuessTitle": "تخمين ذكي (الذكاء الاصطناعي)",
-  "smartGuessDesc": "يصنّف الملفات تلقائياً حسب الأنماط أو الذكاء الاصطناعي المحلي.",
-  "aiMode": "وضع الذكاء الاصطناعي",
-  "aiModeOffline": "دون اتصال (سريع)",
-  "aiModeOllama": "Ollama / LocalAI",
-  "ollamaApiUrl": "عنوان API لـ Ollama",
-  "modelName": "اسم النموذج",
-  "selectOrTypeModel": "اختر من القائمة أو اكتب يدوياً",
-  "refreshModels": "تحديث النماذج",
+  "smartGuessTitle": "الكشف بالأنماط",
+  "smartGuessDesc": "يصنّف الملفات تلقائياً حسب أنماط شائعة: مسلسلات وموسيقى ودروس.",
+  "smartGuessScope": "مطابقة أنماط بدون اتصال على العنوان (مسلسلات وموسيقى ودروس).",
   "customRules": "قواعد مخصصة",
   "addRule": "إضافة قاعدة",
   "noRulesDefined": "لا توجد قواعد. أضف واحدة بزر +.",
   "organizeExistingFiles": "تنظيم الملفات الحالية",
-  "organizeExistingFilesDesc": "افحص مجلداً ونظّم الملفات بالقواعد أو الذكاء الاصطناعي.",
-  "ollamaMustRun": "تأكد من تشغيل Ollama (`ollama serve`).",
-  "requestingOllamaPull": "جاري سحب النموذج {model} عبر Ollama... قد يستغرق ذلك وقتاً.",
-  "@requestingOllamaPull": {
-    "placeholders": {
-      "model": {
-        "type": "String"
-      }
-    }
-  },
+  "organizeExistingFilesDesc": "افحص مجلداً ونظّم الملفات وفق قواعدك الحالية.",
   "organizationCompleteDetail": "اكتمل التنظيم. تم فحص {scanned} ملفاً ونقل {moved}.",
   "@organizationCompleteDetail": {
     "placeholders": {

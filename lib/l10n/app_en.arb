@@ -405,32 +405,14 @@
   "isRegex": "Is Regex",
   "targetSubfolder": "Target Subfolder",
   "active": "Active",
-  "downloadModel": "Download Model",
-  "selectPopularModel": "Select a popular model to pull:",
-  "ollamaPullNote": "Note: This requires a fast internet connection. Check Ollama logs for progress.",
-  "smartGuessTitle": "Smart Guess (AI Curator)",
-  "smartGuessDesc": "Automatically categorize files based on common patterns or Local AI.",
-  "aiMode": "AI Mode",
-  "aiModeOffline": "Offline (Heuristic - Fast)",
-  "aiModeOllama": "Ollama / LocalAI",
-  "ollamaApiUrl": "Ollama API URL",
-  "modelName": "Model Name",
-  "selectOrTypeModel": "Select from list or type manually",
-  "refreshModels": "Refresh Models",
+  "smartGuessTitle": "Pattern detection",
+  "smartGuessDesc": "Automatically sorts files by common patterns: series, music, tutorials.",
+  "smartGuessScope": "Offline pattern matching on the title (series, music, tutorials).",
   "customRules": "Custom Rules",
   "addRule": "Add Rule",
   "noRulesDefined": "No rules defined. Add one using the + button.",
   "organizeExistingFiles": "Organize Existing Files",
-  "organizeExistingFilesDesc": "Scan a folder and organize files using current rules/AI.",
-  "ollamaMustRun": "Make sure Ollama is running (`ollama serve`).",
-  "requestingOllamaPull": "Requesting Ollama to pull {model}... This may take a while.",
-  "@requestingOllamaPull": {
-    "placeholders": {
-      "model": {
-        "type": "String"
-      }
-    }
-  },
+  "organizeExistingFilesDesc": "Scan a folder and organize files using your current rules.",
   "organizationCompleteDetail": "Organization complete. Scanned {scanned} files, moved {moved}.",
   "@organizationCompleteDetail": {
     "placeholders": {
@@ -2668,6 +2650,6 @@
   "docsSmart3Title": "What happens when a download ends",
   "docsSmart3Body": "When a download finishes, TapLoad tests your active rules on its title and file name. The first match moves the file to that rule's folder.",
   "docsSmart4Title": "Smart guess and existing files",
-  "docsSmart4Body": "Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.",
+  "docsSmart4Body": "Turn on Pattern detection to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.",
   "docsSmartSceneRuleName": "Podcasts"
 }
