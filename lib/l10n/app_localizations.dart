@@ -1654,77 +1654,23 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get active;
 
-  /// No description provided for @downloadModel.
-  ///
-  /// In en, this message translates to:
-  /// **'Download Model'**
-  String get downloadModel;
-
-  /// No description provided for @selectPopularModel.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a popular model to pull:'**
-  String get selectPopularModel;
-
-  /// No description provided for @ollamaPullNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Note: This requires a fast internet connection. Check Ollama logs for progress.'**
-  String get ollamaPullNote;
-
   /// No description provided for @smartGuessTitle.
   ///
   /// In en, this message translates to:
-  /// **'Smart Guess (AI Curator)'**
+  /// **'Pattern detection'**
   String get smartGuessTitle;
 
   /// No description provided for @smartGuessDesc.
   ///
   /// In en, this message translates to:
-  /// **'Automatically categorize files based on common patterns or Local AI.'**
+  /// **'Automatically sorts files by common patterns: series, music, tutorials.'**
   String get smartGuessDesc;
 
-  /// No description provided for @aiMode.
+  /// No description provided for @smartGuessScope.
   ///
   /// In en, this message translates to:
-  /// **'AI Mode'**
-  String get aiMode;
-
-  /// No description provided for @aiModeOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline (Heuristic - Fast)'**
-  String get aiModeOffline;
-
-  /// No description provided for @aiModeOllama.
-  ///
-  /// In en, this message translates to:
-  /// **'Ollama / LocalAI'**
-  String get aiModeOllama;
-
-  /// No description provided for @ollamaApiUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Ollama API URL'**
-  String get ollamaApiUrl;
-
-  /// No description provided for @modelName.
-  ///
-  /// In en, this message translates to:
-  /// **'Model Name'**
-  String get modelName;
-
-  /// No description provided for @selectOrTypeModel.
-  ///
-  /// In en, this message translates to:
-  /// **'Select from list or type manually'**
-  String get selectOrTypeModel;
-
-  /// No description provided for @refreshModels.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh Models'**
-  String get refreshModels;
+  /// **'Offline pattern matching on the title (series, music, tutorials).'**
+  String get smartGuessScope;
 
   /// No description provided for @customRules.
   ///
@@ -1753,20 +1699,8 @@ abstract class AppLocalizations {
   /// No description provided for @organizeExistingFilesDesc.
   ///
   /// In en, this message translates to:
-  /// **'Scan a folder and organize files using current rules/AI.'**
+  /// **'Scan a folder and organize files using your current rules.'**
   String get organizeExistingFilesDesc;
-
-  /// No description provided for @ollamaMustRun.
-  ///
-  /// In en, this message translates to:
-  /// **'Make sure Ollama is running (`ollama serve`).'**
-  String get ollamaMustRun;
-
-  /// No description provided for @requestingOllamaPull.
-  ///
-  /// In en, this message translates to:
-  /// **'Requesting Ollama to pull {model}... This may take a while.'**
-  String requestingOllamaPull(String model);
 
   /// No description provided for @organizationCompleteDetail.
   ///
@@ -11659,7 +11593,7 @@ abstract class AppLocalizations {
   /// No description provided for @docsSmart4Body.
   ///
   /// In en, this message translates to:
-  /// **'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.'**
+  /// **'Turn on Pattern detection to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.'**
   String get docsSmart4Body;
 
   /// No description provided for @docsSmartSceneRuleName.

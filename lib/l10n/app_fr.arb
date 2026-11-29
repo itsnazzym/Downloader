@@ -405,32 +405,14 @@
   "isRegex": "Est une regex",
   "targetSubfolder": "Sous-dossier cible",
   "active": "Active",
-  "downloadModel": "Télécharger un modèle",
-  "selectPopularModel": "Choisissez un modèle populaire :",
-  "ollamaPullNote": "Note : une connexion rapide est requise. Consultez les logs Ollama pour le suivi.",
-  "smartGuessTitle": "Détection intelligente (IA)",
-  "smartGuessDesc": "Catégorise automatiquement les fichiers via des motifs ou une IA locale.",
-  "aiMode": "Mode IA",
-  "aiModeOffline": "Hors ligne (heuristique — rapide)",
-  "aiModeOllama": "Ollama / LocalAI",
-  "ollamaApiUrl": "URL de l'API Ollama",
-  "modelName": "Nom du modèle",
-  "selectOrTypeModel": "Choisir dans la liste ou saisir manuellement",
-  "refreshModels": "Actualiser les modèles",
+  "smartGuessTitle": "Détection par motifs",
+  "smartGuessDesc": "Classe automatiquement les fichiers selon des motifs courants : séries, musique, tutoriels.",
+  "smartGuessScope": "Détection hors ligne sur le titre (séries, musique, tutoriels).",
   "customRules": "Règles personnalisées",
   "addRule": "Ajouter une règle",
   "noRulesDefined": "Aucune règle. Ajoutez-en une avec le bouton +.",
   "organizeExistingFiles": "Organiser les fichiers existants",
-  "organizeExistingFilesDesc": "Analyser un dossier et classer les fichiers avec les règles / l'IA.",
-  "ollamaMustRun": "Vérifiez qu'Ollama tourne (`ollama serve`).",
-  "requestingOllamaPull": "Téléchargement du modèle {model} via Ollama... Cela peut prendre du temps.",
-  "@requestingOllamaPull": {
-    "placeholders": {
-      "model": {
-        "type": "String"
-      }
-    }
-  },
+  "organizeExistingFilesDesc": "Analyser un dossier et classer les fichiers avec vos règles actuelles.",
   "organizationCompleteDetail": "Organisation terminée. {scanned} fichiers analysés, {moved} déplacés.",
   "@organizationCompleteDetail": {
     "placeholders": {
@@ -2240,7 +2222,7 @@
   "docsSmart2Body": "Donne-lui un nom, un mot-clé (ou une regex) et un sous-dossier cible (choisis-le avec le bouton dossier). Tu peux désactiver une règle sans la supprimer.",
   "docsSmart3Title": "Ce qui se passe à la fin d’un téléchargement",
   "docsSmart3Body": "Quand un téléchargement se termine, TapLoad teste tes règles actives sur son titre et son nom de fichier. La première qui correspond déplace le fichier dans son dossier.",
-  "docsSmart4Title": "Détection intelligente et fichiers existants",
+  "docsSmart4Title": "Détection par motifs et fichiers existants",
   "docsSmart4Body": "Active la détection intelligente pour ranger les fichiers sans règle dans des dossiers de catégorie (musique, séries, tutoriels). Organiser les fichiers existants analyse un dossier avec tes règles.",
   "docsSmartSceneRuleName": "Podcasts"
 }

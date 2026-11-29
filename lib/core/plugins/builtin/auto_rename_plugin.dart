@@ -1,11 +1,12 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import '../plugin_interface.dart';
+import 'file_utils.dart';
 
-/// Built-in plugin: Auto-rename downloaded files by cleaning up filenames.
+/// Built-in plugin: cleans junk out of downloaded file names.
 ///
-/// Removes common junk from filenames like resolution tags, IDs,
-/// and excessive punctuation.
+/// Removes resolution tags, video ids, "(Official Video)"-style labels and
+/// trailing hashtags, then renames the file and its sidecars.
 class AutoRenamePlugin extends DownloaderPlugin {
   @override
   String get id => 'builtin_auto_rename';
@@ -14,7 +15,7 @@ class AutoRenamePlugin extends DownloaderPlugin {
   String get name => 'Auto Rename';
 
   @override
-  String get version => '1.0.0';
+  String get version => '1.1.0';
 
   @override
   String get description =>
@@ -26,86 +27,73 @@ class AutoRenamePlugin extends DownloaderPlugin {
   @override
   bool get isBuiltIn => true;
 
+  // [1080p], (720p60), [4K], [HD], (UHD)
+  static final _quality = RegExp(
+    r'[\[\(]\s*(?:\d{3,4}p\d*|[248]k|hd|fhd|uhd|hdr)\s*[\]\)]',
+    caseSensitive: false,
+  );
+
+  // [Official Video], (Lyrics), [Audio] ... a closed list, never a free word.
+  static final _label = RegExp(
+    r'[\[\(]\s*(?:official\s+)?(?:music\s+|lyric\s+|lyrics\s+|audio\s+|hd\s+)*'
+    r'(?:video|audio|lyrics?|clip|visuali[sz]er|clip officiel)\s*[\]\)]',
+    caseSensitive: false,
+  );
+
+  // A bracketed 11-char id. It is removed only when it appears in the
+  // download URL, or contains a digit, "-" or "_" (words like [LiveSession]
+  // or (Performance) never do). A letters-only id absent from the URL is kept.
+  static final _idCandidate = RegExp(r'[\[\(]([A-Za-z0-9_-]{11})[\]\)]');
+
+  static bool _looksLikeId(String token, String? url) =>
+      (url != null && url.contains(token)) ||
+      RegExp(r'[\d_-]').hasMatch(token);
+
+  /// Pure name cleaner (no file access). Returns the base name unchanged when
+  /// there is nothing to clean or when cleaning would leave it empty.
+  static String cleanName(String baseName, {String? url}) {
+    var cleaned = baseName
+        .replaceAll(_quality, ' ')
+        .replaceAll(_label, ' ')
+        .replaceAllMapped(
+          _idCandidate,
+          (m) => _looksLikeId(m.group(1)!, url) ? ' ' : m.group(0)!,
+        )
+        // trailing hashtags: "Title #shorts #fyp"
+        .replaceAll(RegExp(r'(\s+#\w+)+\s*$'), '');
+
+    // "my_video_title" -> "my video title" (only when no spaces are used)
+    if (!cleaned.contains(' ') && cleaned.contains('_')) {
+      cleaned = cleaned.replaceAll('_', ' ');
+    }
+    cleaned = cleaned
+        .replaceAll(RegExp(r'[-_]{2,}'), ' ')
+        .replaceAll(RegExp(r'\s{2,}'), ' ')
+        .replaceAll(RegExp(r'^[-_.\s]+|[-_.\s]+$'), '');
+
+    return cleaned.isEmpty ? baseName : cleaned;
+  }
+
   @override
   Future<PluginModificationResult?> onDownloadComplete(
     PluginDownloadEvent event,
   ) async {
-    if (event.filePath == null) return null;
-
-    final file = File(event.filePath!);
+    final path = event.filePath;
+    if (path == null) return null;
+    final file = File(path);
     if (!await file.exists()) return null;
 
-    final dir = file.parent.path;
-    final ext = _getExtension(file.path);
-    final baseName = _getBaseName(file.path);
-
-    // Clean the filename
-    String cleaned = baseName;
-
-    // Remove resolution tags: [1080p], (720p), etc.
-    cleaned = cleaned.replaceAll(RegExp(r'[\[\(]\d{3,4}p\d*[\]\)]'), '');
-
-    // Remove common video IDs: [dQw4w9WgXcQ], (dQw4w9WgXcQ)
-    cleaned = cleaned.replaceAll(RegExp(r'[\[\(][a-zA-Z0-9_-]{11}[\]\)]'), '');
-
-    // Remove excessive hyphens/underscores at boundaries
-    cleaned = cleaned.replaceAll(RegExp(r'[-_]{2,}'), ' ');
-
-    // Remove leading/trailing whitespace and punctuation
-    cleaned = cleaned.trim();
-    cleaned = cleaned.replaceAll(RegExp(r'^[-_.\s]+|[-_.\s]+$'), '');
-
-    if (cleaned.isEmpty || cleaned == baseName) return null;
-
-    String finalPath = '$dir${Platform.pathSeparator}$cleaned$ext';
-    if (await File(finalPath).exists() && finalPath != file.path) {
-      int counter = 1;
-      while (await File('$dir${Platform.pathSeparator}$cleaned ($counter)$ext').exists()) {
-        counter++;
-      }
-      finalPath = '$dir${Platform.pathSeparator}$cleaned ($counter)$ext';
-    }
-
     try {
-      await file.rename(finalPath);
-      debugPrint('[AutoRename] Renamed: $baseName → ${File(finalPath).uri.pathSegments.last}');
-
-      // Rename matching sidecars if they exist
-      final oldSidecars = [
-        File('$dir${Platform.pathSeparator}$baseName.jpg'),
-        File('$dir${Platform.pathSeparator}$baseName.webp'),
-        File('$dir${Platform.pathSeparator}$baseName.en.vtt'),
-        File('$dir${Platform.pathSeparator}$baseName.vtt'),
-      ];
-      final newBase = finalPath.substring(0, finalPath.length - ext.length);
-      for (final sidecar in oldSidecars) {
-        if (await sidecar.exists()) {
-          final sidecarExt = _getExtension(sidecar.path);
-          try {
-            await sidecar.rename('$newBase$sidecarExt');
-          } catch (_) {}
-        }
-      }
-
-      return PluginModificationResult(newFilePath: finalPath);
+      final newPath = await renameWithSidecars(
+        file,
+        cleanName(splitPath(path).base, url: event.url),
+      );
+      if (newPath == null) return null;
+      debugPrint('[AutoRename] $path -> $newPath');
+      return PluginModificationResult(newFilePath: newPath);
     } catch (e) {
       debugPrint('[AutoRename] Failed to rename: $e');
       return null;
     }
-  }
-
-  String _getExtension(String path) {
-    final dot = path.lastIndexOf('.');
-    if (dot == -1) return '';
-    return path.substring(dot);
-  }
-
-  String _getBaseName(String path) {
-    final sep = path.lastIndexOf(Platform.pathSeparator);
-    final dot = path.lastIndexOf('.');
-    if (sep == -1 && dot == -1) return path;
-    final start = sep == -1 ? 0 : sep + 1;
-    final end = dot == -1 ? path.length : dot;
-    return path.substring(start, end);
   }
 }

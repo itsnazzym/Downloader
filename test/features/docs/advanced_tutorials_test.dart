@@ -55,7 +55,7 @@ void main() {
     tester,
   ) async {
     await open(tester, 'smart-organizer', step: 4);
-    expect(find.text('Détection intelligente (IA)'), findsOneWidget);
+    expect(find.text('Détection par motifs'), findsOneWidget);
     expect(find.text('Organiser les fichiers existants'), findsOneWidget);
   });
 }

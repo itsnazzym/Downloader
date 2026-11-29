@@ -17,7 +17,7 @@ void main() {
 
   group('FeatureCatalog', () {
     test('loads all catalog items and keeps module routes allowlisted', () {
-      expect(catalog.plugins, hasLength(9));
+      expect(catalog.plugins, hasLength(13));
       expect(
         catalog.modules.map((plugin) => plugin.id),
         contains('core_downloads'),

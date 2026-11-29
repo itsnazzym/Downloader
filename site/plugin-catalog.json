@@ -74,6 +74,50 @@
       "preferenceId": "builtin_smart_organizer"
     },
     {
+      "id": "builtin_safe_filename",
+      "kind": "download_hook",
+      "platforms": ["windows", "android"],
+      "name": { "en": "Safe file names", "fr": "Noms de fichiers sûrs", "ar": "أسماء ملفات آمنة" },
+      "description": { "en": "Replace characters that break on Windows or USB drives and shorten very long names.", "fr": "Remplace les caractères qui posent problème sous Windows ou sur une clé USB et raccourcit les noms trop longs.", "ar": "يستبدل الأحرف التي تسبب مشاكل في ويندوز أو أقراص USB ويقصّر الأسماء الطويلة جداً." },
+      "icon": "verified_user",
+      "route": "/settings/plugins",
+      "defaultEnabled": false,
+      "preferenceId": "builtin_safe_filename"
+    },
+    {
+      "id": "builtin_date_prefix",
+      "kind": "download_hook",
+      "platforms": ["windows", "android"],
+      "name": { "en": "Date prefix", "fr": "Préfixe de date", "ar": "بادئة التاريخ" },
+      "description": { "en": "Start each file name with the download date so folders sort by date.", "fr": "Commence chaque nom de fichier par la date de téléchargement pour trier par date.", "ar": "يبدأ اسم كل ملف بتاريخ التنزيل لترتيب المجلدات حسب التاريخ." },
+      "icon": "event",
+      "route": "/settings/plugins",
+      "defaultEnabled": false,
+      "preferenceId": "builtin_date_prefix"
+    },
+    {
+      "id": "builtin_sidecar_cleanup",
+      "kind": "download_hook",
+      "platforms": ["windows", "android"],
+      "name": { "en": "Sidecar cleanup", "fr": "Nettoyage des fichiers annexes", "ar": "تنظيف الملفات الجانبية" },
+      "description": { "en": "Delete leftover thumbnails and metadata files next to finished downloads.", "fr": "Supprime les miniatures et fichiers de métadonnées restés à côté des téléchargements terminés.", "ar": "يحذف الصور المصغّرة وملفات البيانات المتبقية بجانب التنزيلات المكتملة." },
+      "icon": "cleaning_services",
+      "route": "/settings/plugins",
+      "defaultEnabled": false,
+      "preferenceId": "builtin_sidecar_cleanup"
+    },
+    {
+      "id": "builtin_open_folder",
+      "kind": "download_hook",
+      "platforms": ["windows"],
+      "name": { "en": "Reveal in folder", "fr": "Afficher dans le dossier", "ar": "إظهار في المجلد" },
+      "description": { "en": "Show each finished download in the file explorer.", "fr": "Affiche chaque téléchargement terminé dans l’explorateur de fichiers.", "ar": "يعرض كل تنزيل مكتمل في مستكشف الملفات." },
+      "icon": "folder_open",
+      "route": "/settings/plugins",
+      "defaultEnabled": false,
+      "preferenceId": "builtin_open_folder"
+    },
+    {
       "id": "chrome_extension",
       "kind": "external_extension",
       "platforms": ["windows"],

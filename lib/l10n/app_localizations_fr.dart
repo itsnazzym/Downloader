@@ -859,43 +859,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get active => 'Active';
 
   @override
-  String get downloadModel => 'Télécharger un modèle';
-
-  @override
-  String get selectPopularModel => 'Choisissez un modèle populaire :';
-
-  @override
-  String get ollamaPullNote =>
-      'Note : une connexion rapide est requise. Consultez les logs Ollama pour le suivi.';
-
-  @override
-  String get smartGuessTitle => 'Détection intelligente (IA)';
+  String get smartGuessTitle => 'Détection par motifs';
 
   @override
   String get smartGuessDesc =>
-      'Catégorise automatiquement les fichiers via des motifs ou une IA locale.';
+      'Classe automatiquement les fichiers selon des motifs courants : séries, musique, tutoriels.';
 
   @override
-  String get aiMode => 'Mode IA';
-
-  @override
-  String get aiModeOffline => 'Hors ligne (heuristique — rapide)';
-
-  @override
-  String get aiModeOllama => 'Ollama / LocalAI';
-
-  @override
-  String get ollamaApiUrl => 'URL de l\'API Ollama';
-
-  @override
-  String get modelName => 'Nom du modèle';
-
-  @override
-  String get selectOrTypeModel =>
-      'Choisir dans la liste ou saisir manuellement';
-
-  @override
-  String get refreshModels => 'Actualiser les modèles';
+  String get smartGuessScope =>
+      'Détection hors ligne sur le titre (séries, musique, tutoriels).';
 
   @override
   String get customRules => 'Règles personnalisées';
@@ -911,15 +883,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get organizeExistingFilesDesc =>
-      'Analyser un dossier et classer les fichiers avec les règles / l\'IA.';
-
-  @override
-  String get ollamaMustRun => 'Vérifiez qu\'Ollama tourne (`ollama serve`).';
-
-  @override
-  String requestingOllamaPull(String model) {
-    return 'Téléchargement du modèle $model via Ollama... Cela peut prendre du temps.';
-  }
+      'Analyser un dossier et classer les fichiers avec vos règles actuelles.';
 
   @override
   String organizationCompleteDetail(int scanned, int moved) {
@@ -7069,7 +7033,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quand un téléchargement se termine, TapLoad teste tes règles actives sur son titre et son nom de fichier. La première qui correspond déplace le fichier dans son dossier.';
 
   @override
-  String get docsSmart4Title => 'Détection intelligente et fichiers existants';
+  String get docsSmart4Title => 'Détection par motifs et fichiers existants';
 
   @override
   String get docsSmart4Body =>

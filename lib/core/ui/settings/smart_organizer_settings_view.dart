@@ -295,7 +295,7 @@ class _SmartOrganizerSettingsViewState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Smart Guess
+            // Pattern detection
             Card(
               child: Column(
                 children: [
@@ -313,7 +313,7 @@ class _SmartOrganizerSettingsViewState
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        context.l10n.aiModeOffline,
+                        context.l10n.smartGuessScope,
                         style: TextStyle(
                           color: AppColors.of(context).textSecondary,
                           fontSize: 13,

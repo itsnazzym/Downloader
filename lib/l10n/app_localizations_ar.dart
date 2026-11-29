@@ -840,42 +840,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get active => 'نشط';
 
   @override
-  String get downloadModel => 'تنزيل نموذج';
-
-  @override
-  String get selectPopularModel => 'اختر نموذجاً شائعاً:';
-
-  @override
-  String get ollamaPullNote =>
-      'ملاحظة: يلزم اتصال سريع. راجع سجلات Ollama للمتابعة.';
-
-  @override
-  String get smartGuessTitle => 'تخمين ذكي (الذكاء الاصطناعي)';
+  String get smartGuessTitle => 'الكشف بالأنماط';
 
   @override
   String get smartGuessDesc =>
-      'يصنّف الملفات تلقائياً حسب الأنماط أو الذكاء الاصطناعي المحلي.';
+      'يصنّف الملفات تلقائياً حسب أنماط شائعة: مسلسلات وموسيقى ودروس.';
 
   @override
-  String get aiMode => 'وضع الذكاء الاصطناعي';
-
-  @override
-  String get aiModeOffline => 'دون اتصال (سريع)';
-
-  @override
-  String get aiModeOllama => 'Ollama / LocalAI';
-
-  @override
-  String get ollamaApiUrl => 'عنوان API لـ Ollama';
-
-  @override
-  String get modelName => 'اسم النموذج';
-
-  @override
-  String get selectOrTypeModel => 'اختر من القائمة أو اكتب يدوياً';
-
-  @override
-  String get refreshModels => 'تحديث النماذج';
+  String get smartGuessScope =>
+      'مطابقة أنماط بدون اتصال على العنوان (مسلسلات وموسيقى ودروس).';
 
   @override
   String get customRules => 'قواعد مخصصة';
@@ -891,15 +864,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get organizeExistingFilesDesc =>
-      'افحص مجلداً ونظّم الملفات بالقواعد أو الذكاء الاصطناعي.';
-
-  @override
-  String get ollamaMustRun => 'تأكد من تشغيل Ollama (`ollama serve`).';
-
-  @override
-  String requestingOllamaPull(String model) {
-    return 'جاري سحب النموذج $model عبر Ollama... قد يستغرق ذلك وقتاً.';
-  }
+      'افحص مجلداً ونظّم الملفات وفق قواعدك الحالية.';
 
   @override
   String organizationCompleteDetail(int scanned, int moved) {

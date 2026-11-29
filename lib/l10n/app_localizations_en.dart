@@ -845,42 +845,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get active => 'Active';
 
   @override
-  String get downloadModel => 'Download Model';
-
-  @override
-  String get selectPopularModel => 'Select a popular model to pull:';
-
-  @override
-  String get ollamaPullNote =>
-      'Note: This requires a fast internet connection. Check Ollama logs for progress.';
-
-  @override
-  String get smartGuessTitle => 'Smart Guess (AI Curator)';
+  String get smartGuessTitle => 'Pattern detection';
 
   @override
   String get smartGuessDesc =>
-      'Automatically categorize files based on common patterns or Local AI.';
+      'Automatically sorts files by common patterns: series, music, tutorials.';
 
   @override
-  String get aiMode => 'AI Mode';
-
-  @override
-  String get aiModeOffline => 'Offline (Heuristic - Fast)';
-
-  @override
-  String get aiModeOllama => 'Ollama / LocalAI';
-
-  @override
-  String get ollamaApiUrl => 'Ollama API URL';
-
-  @override
-  String get modelName => 'Model Name';
-
-  @override
-  String get selectOrTypeModel => 'Select from list or type manually';
-
-  @override
-  String get refreshModels => 'Refresh Models';
+  String get smartGuessScope =>
+      'Offline pattern matching on the title (series, music, tutorials).';
 
   @override
   String get customRules => 'Custom Rules';
@@ -896,15 +869,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get organizeExistingFilesDesc =>
-      'Scan a folder and organize files using current rules/AI.';
-
-  @override
-  String get ollamaMustRun => 'Make sure Ollama is running (`ollama serve`).';
-
-  @override
-  String requestingOllamaPull(String model) {
-    return 'Requesting Ollama to pull $model... This may take a while.';
-  }
+      'Scan a folder and organize files using your current rules.';
 
   @override
   String organizationCompleteDetail(int scanned, int moved) {
@@ -6972,7 +6937,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsSmart4Body =>
-      'Turn on Smart Guess to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.';
+      'Turn on Pattern detection to sort files that match no rule into category folders such as music, series or tutorials. Organize existing files scans a folder with your rules.';
 
   @override
   String get docsSmartSceneRuleName => 'Podcasts';
