@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import '../../domain/entities/download_request.dart';
 import '../../domain/exceptions/yt_dlp_exception.dart';
 import '../../../../../core/logger/logger_service.dart';
+import '../../../../../core/services/notification_service.dart';
 import '../../../../../core/services/binary/binary_locator.dart';
 import '../../../../../core/services/binary/process_runner.dart';
 import '../../../../../core/download/cookie_browser_args.dart';
@@ -215,6 +216,7 @@ class YtDlpSource {
         LoggerService.w(
           'Browser cookies unreadable, retrying metadata without them',
         );
+        unawaited(NotificationService().showBrowserCookiesUnreadable(CookieBrowserArgs.resolve(cookieBrowser, autoDetect: true)));
         result = await _processRunner.run(
           ytDlp,
           YtDlpCookieArgs.withoutBrowserCookies(args),
@@ -336,6 +338,7 @@ class YtDlpSource {
         // A cancel that landed between the two processes must not restart it.
         if (started || _cancelRequested.contains(id)) rethrow;
         LoggerService.w('Browser cookies unreadable, retrying without them');
+        unawaited(NotificationService().showBrowserCookiesUnreadable(CookieBrowserArgs.resolve(request.cookieBrowser, autoDetect: true)));
         yield* _downloadUnlocked(id, request, allowBrowserCookies: false);
       }
     } finally {

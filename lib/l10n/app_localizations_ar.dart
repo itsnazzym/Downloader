@@ -851,6 +851,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'مطابقة أنماط بدون اتصال على العنوان (مسلسلات وموسيقى ودروس).';
 
   @override
+  String get cookiesUnreadableTitle =>
+      'تعذّرت قراءة ملفات تعريف الارتباط للمتصفح';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'لم يتمكن TapLoad من قراءة ملفات تعريف الارتباط في $browser، لذا يستمر التنزيل بدون تسجيل دخولك. اختر Firefox أو اقرن الإضافة من الإعدادات > متقدم.';
+  }
+
+  @override
   String get customRules => 'قواعد مخصصة';
 
   @override

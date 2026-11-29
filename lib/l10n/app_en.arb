@@ -408,6 +408,15 @@
   "smartGuessTitle": "Pattern detection",
   "smartGuessDesc": "Automatically sorts files by common patterns: series, music, tutorials.",
   "smartGuessScope": "Offline pattern matching on the title (series, music, tutorials).",
+  "cookiesUnreadableTitle": "Browser cookies unreadable",
+  "cookiesUnreadableBody": "TapLoad could not read the cookies of {browser}, so this download continues without your login. Pick Firefox or pair the extension in Settings > Advanced.",
+  "@cookiesUnreadableBody": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      }
+    }
+  },
   "customRules": "Custom Rules",
   "addRule": "Add Rule",
   "noRulesDefined": "No rules defined. Add one using the + button.",

@@ -870,6 +870,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Détection hors ligne sur le titre (séries, musique, tutoriels).';
 
   @override
+  String get cookiesUnreadableTitle => 'Cookies du navigateur illisibles';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'TapLoad n\'a pas pu lire les cookies de $browser : le téléchargement continue sans votre connexion. Choisissez Firefox ou appairez l\'extension dans Réglages > Avancé.';
+  }
+
+  @override
   String get customRules => 'Règles personnalisées';
 
   @override

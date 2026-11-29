@@ -103,6 +103,20 @@ class NotificationService {
     );
   }
 
+  bool _warnedUnreadableCookies = false;
+
+  /// Tells the user, once per session, that their browser's cookies could not
+  /// be read and the download carried on without their login.
+  Future<void> showBrowserCookiesUnreadable(String browser) async {
+    if (_warnedUnreadableCookies) return;
+    _warnedUnreadableCookies = true;
+    final l10n = _l10n();
+    await _show(
+      title: l10n.cookiesUnreadableTitle,
+      body: l10n.cookiesUnreadableBody(browser),
+    );
+  }
+
   Future<void> showError(String title, String details) async {
     await _show(title: title, body: details);
   }

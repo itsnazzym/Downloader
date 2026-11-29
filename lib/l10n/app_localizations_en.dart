@@ -856,6 +856,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline pattern matching on the title (series, music, tutorials).';
 
   @override
+  String get cookiesUnreadableTitle => 'Browser cookies unreadable';
+
+  @override
+  String cookiesUnreadableBody(String browser) {
+    return 'TapLoad could not read the cookies of $browser, so this download continues without your login. Pick Firefox or pair the extension in Settings > Advanced.';
+  }
+
+  @override
   String get customRules => 'Custom Rules';
 
   @override

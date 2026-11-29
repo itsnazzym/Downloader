@@ -1672,6 +1672,18 @@ abstract class AppLocalizations {
   /// **'Offline pattern matching on the title (series, music, tutorials).'**
   String get smartGuessScope;
 
+  /// No description provided for @cookiesUnreadableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser cookies unreadable'**
+  String get cookiesUnreadableTitle;
+
+  /// No description provided for @cookiesUnreadableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TapLoad could not read the cookies of {browser}, so this download continues without your login. Pick Firefox or pair the extension in Settings > Advanced.'**
+  String cookiesUnreadableBody(String browser);
+
   /// No description provided for @customRules.
   ///
   /// In en, this message translates to:

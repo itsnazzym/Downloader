@@ -10,6 +10,11 @@ class CookieBrowserArgs {
         final localAppData = Platform.environment['LOCALAPPDATA'];
         final appData = Platform.environment['APPDATA'];
 
+        // Firefox first: yt-dlp cannot decrypt Chrome/Edge cookies on Windows.
+        if (appData != null &&
+            Directory('$appData\\Mozilla\\Firefox\\Profiles').existsSync()) {
+          return 'firefox';
+        }
         if (localAppData != null) {
           if (Directory('$localAppData\\Google\\Chrome\\User Data').existsSync()) {
             return 'chrome';
