@@ -2131,5 +2131,9 @@
   "archiveAccountNameTaken": "Un compte porte déjà ce nom.",
   "archiveAccountLastOne": "Impossible de supprimer le dernier compte.",
   "archiveAccountUnavailable": "Les comptes ne sont pas disponibles pour le moment.",
-  "archiveAccountForgetHandle": "Oublier @{handle}"
+  "archiveAccountForgetHandle": "Oublier @{handle}",
+  "archiveUnavailableTotal": "{count, plural, one{{count} introuvable} other{{count} introuvables}}",
+  "archiveUnavailableDeleted": "{count, plural, one{{count} supprimée} other{{count} supprimées}}",
+  "archiveUnavailablePrivate": "{count, plural, one{{count} privée} other{{count} privées}}",
+  "archiveUnavailableChecking": "Vérification {done}/{total}"
 }

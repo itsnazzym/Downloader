@@ -6562,4 +6562,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String archiveAccountForgetHandle(String handle) {
     return 'Forget @$handle';
   }
+
+  @override
+  String archiveUnavailableTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString unavailable';
+  }
+
+  @override
+  String archiveUnavailableDeleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString deleted';
+  }
+
+  @override
+  String archiveUnavailablePrivate(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString private';
+  }
+
+  @override
+  String archiveUnavailableChecking(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Checking $doneString/$totalString';
+  }
 }

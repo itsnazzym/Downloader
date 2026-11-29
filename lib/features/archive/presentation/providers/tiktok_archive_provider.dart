@@ -12,7 +12,10 @@ import '../../domain/repositories/i_tiktok_archive_repository.dart';
 import '../../data/datasources/tiktok_account_store.dart';
 import '../../data/datasources/tiktok_archive_parser.dart';
 import '../../data/repositories/tiktok_archive_repository_impl.dart';
+import '../../data/services/tiktok_availability_verifier.dart';
 import '../../data/services/tiktok_collection_reconciliation_service.dart';
+import '../../data/services/tiktok_video_cache_service.dart'
+    show TikTokAvailability;
 import '../../../downloader/presentation/providers/downloader_provider.dart';
 import '../../../../core/logger/logger_service.dart';
 import '../../../../core/providers/settings_provider.dart';
@@ -231,6 +234,19 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
 
   int _extensionSyncRequestId = 0;
 
+  /// The run checking an account's unclassified favorites, if any (one at a time).
+  TikTokAvailabilityVerifier? _verifier;
+  Future<void> _unavailableCheck = Future<void>.value();
+
+  /// The sync message as the sync wrote it, the one-line tally of the check, and
+  /// what was shown: the tally is only re-appended while the message is still ours.
+  String? _baseSyncMessage;
+  String? _unavailableLine;
+  String? _composedSyncMessage;
+
+  @visibleForTesting
+  Future<void> get debugUnavailableCheck => _unavailableCheck;
+
   late final Future<void> initialized;
 
   /// False when the registry could not be loaded (or in showcase mode): one
@@ -305,19 +321,22 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     );
   }
 
-  String _defaultAccountName(int number) {
+  AppLocalizations _l10n() {
     var code = 'fr';
     try {
       code = _ref.read(settingsProvider).locale;
     } catch (_) {
       // Settings not ready (tests): French, like the rest of the archive copy.
     }
-    AppLocalizations l10n;
     try {
-      l10n = lookupAppLocalizations(Locale(code));
+      return lookupAppLocalizations(Locale(code));
     } catch (_) {
-      l10n = lookupAppLocalizations(const Locale('fr'));
+      return lookupAppLocalizations(const Locale('fr'));
     }
+  }
+
+  String _defaultAccountName(int number) {
+    final l10n = _l10n();
     return number <= 1
         ? l10n.archiveAccountDefaultName
         : l10n.archiveAccountDefaultNameN(number);
@@ -519,6 +538,7 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   @override
   void dispose() {
     _extensionSyncTimeout?.cancel();
+    _verifier?.stop();
     super.dispose();
   }
 
@@ -931,11 +951,15 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
   }
 
   /// Saves every verified browser membership, even from partial snapshots.
+  ///
+  /// With [verifyUnavailable], the account's still-unclassified favorites are
+  /// then probed in the background and the ones gone from TikTok are removed.
   Future<int> applyCollectionSync(
     List<TikTokCollectionSnapshot> snapshots, {
     required bool collectionListComplete,
     String? accountHandle,
     int? requestId,
+    bool verifyUnavailable = false,
   }) async {
     await initialized;
     final accountId = _syncTarget(requestId);
@@ -950,7 +974,99 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
       Map<String, dynamic>.from(result['catalog'] as Map),
     );
     await _commitCatalog(accountId, updatedCatalog);
+    if (verifyUnavailable) _unavailableCheck = _checkUnavailable(accountId);
     return result['incompleteCollections'] as int? ?? 0;
+  }
+
+  /// Probes [accountId]'s favorites that no collection holds and removes the
+  /// ones TikTok says are deleted or private from that account's catalog (never
+  /// from another account's, and never their downloaded files). Confirmed ids
+  /// go to the shared unavailable cache; [_purgeUnavailable] does the removal.
+  Future<void> _checkUnavailable(String accountId) async {
+    _verifier?.stop();
+    final verifier = _ref.read(tiktokAvailabilityVerifierFactoryProvider)();
+    _verifier = verifier;
+    _unavailableLine = null;
+    final service = _ref.read(tiktokVideoCacheServiceProvider);
+    final l10n = _l10n();
+    try {
+      await service.ensureLoaded();
+      await _purgeKnownUnavailable(accountId);
+      final catalog = await _catalogOf(accountId);
+      final targets = [
+        for (final v in catalog.videos)
+          if (v.isFavorite &&
+              v.collectionIds.isEmpty &&
+              !service.isUnavailable(v.id))
+            (id: v.id, url: v.url),
+      ];
+      if (targets.isEmpty || verifier.stopped || !mounted) return;
+      final result = await verifier.run(
+        targets,
+        onFound: (found) async {
+          await service.recordUnavailableBatch(found);
+          // Let the unavailable-ids provider (read by _purgeUnavailable) catch up.
+          await Future<void>.delayed(Duration.zero);
+          if (!mounted) return;
+          await _purgeKnownUnavailable(accountId);
+        },
+        onProgress: (progress) {
+          if (!mounted || !identical(_verifier, verifier)) return;
+          _setUnavailableLine(
+            _unavailableLineOf(
+              l10n,
+              deleted: progress.deleted,
+              privates: progress.private,
+              checking: (progress.checked, progress.total),
+            ),
+          );
+        },
+      );
+      if (!mounted || verifier.stopped) return;
+      _setUnavailableLine(
+        _unavailableLineOf(
+          l10n,
+          deleted: result.deleted,
+          privates: result.private,
+        ),
+      );
+    } catch (e, st) {
+      LoggerService.e('TikTok unavailable check failed: $e', e, st);
+    } finally {
+      if (identical(_verifier, verifier)) _verifier = null;
+    }
+  }
+
+  Future<void> _purgeKnownUnavailable(String accountId) async {
+    final current = await _catalogOf(accountId);
+    final purged = _purgeUnavailable(current);
+    if (purged != current) await _commitCatalog(accountId, purged);
+  }
+
+  /// "Vérification 3/9 · 2 introuvables (1 supprimée, 1 privée)": the part
+  /// before the dot only while checking, nothing at all when nothing is found.
+  String? _unavailableLineOf(
+    AppLocalizations l10n, {
+    required int deleted,
+    required int privates,
+    (int, int)? checking,
+  }) {
+    final gone = deleted + privates;
+    final parts = [
+      if (checking != null)
+        l10n.archiveUnavailableChecking(checking.$1, checking.$2),
+      if (gone > 0)
+        '${l10n.archiveUnavailableTotal(gone)} (${[if (deleted > 0) l10n.archiveUnavailableDeleted(deleted), if (privates > 0) l10n.archiveUnavailablePrivate(privates)].join(', ')})',
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
+  void _setUnavailableLine(String? line) {
+    _unavailableLine = line;
+    final base = _baseSyncMessage;
+    if (base == null || state.syncMessage != _composedSyncMessage) return;
+    _composedSyncMessage = line == null ? base : '$base $line';
+    state = state.copyWith(syncMessage: _composedSyncMessage);
   }
 
   /// Imports an old name-to-ID mapping as suggestions because it has no completeness proof.
@@ -1172,13 +1288,16 @@ class TikTokArchiveNotifier extends StateNotifier<TikTokArchiveState> {
     _extensionSyncTimeout = null;
     _syncAccounts.remove(_extensionSyncRequestId);
     _extensionSyncRequestId++;
+    final line = ok ? _unavailableLine : null;
+    _baseSyncMessage = ok ? message : null;
+    _composedSyncMessage = line == null ? message : '$message $line';
     state = state.copyWith(
       syncStatus: !ok
           ? TikTokSyncStatus.failed
           : partial
           ? TikTokSyncStatus.partial
           : TikTokSyncStatus.complete,
-      syncMessage: message,
+      syncMessage: _composedSyncMessage,
     );
   }
 

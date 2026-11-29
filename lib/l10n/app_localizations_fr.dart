@@ -6643,4 +6643,62 @@ class AppLocalizationsFr extends AppLocalizations {
   String archiveAccountForgetHandle(String handle) {
     return 'Oublier @$handle';
   }
+
+  @override
+  String archiveUnavailableTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString introuvables',
+      one: '$countString introuvable',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String archiveUnavailableDeleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString supprimées',
+      one: '$countString supprimée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String archiveUnavailablePrivate(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString privées',
+      one: '$countString privée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String archiveUnavailableChecking(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Vérification $doneString/$totalString';
+  }
 }

@@ -2131,5 +2131,9 @@
   "archiveAccountNameTaken": "يوجد حساب بهذا الاسم بالفعل.",
   "archiveAccountLastOne": "لا يمكن حذف الحساب الأخير.",
   "archiveAccountUnavailable": "الحسابات غير متاحة حاليًا.",
-  "archiveAccountForgetHandle": "نسيان @{handle}"
+  "archiveAccountForgetHandle": "نسيان @{handle}",
+  "archiveUnavailableTotal": "{count} غير متاح",
+  "archiveUnavailableDeleted": "{count} محذوفة",
+  "archiveUnavailablePrivate": "{count} خاصة",
+  "archiveUnavailableChecking": "جارٍ التحقق {done}/{total}"
 }

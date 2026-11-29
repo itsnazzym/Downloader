@@ -58,8 +58,8 @@ counters, and the user cannot tell why they were not classified.
 
 ## Known limits
 
-- The tally of a line is per app session and per account; after a restart the
-  next sync recounts only what it still finds.
+- The tally of a line is per run (a new sync starts a new one): videos already removed are not counted again; the
+  line shows only what that run found.
 - Videos still `unknown` after the retry passes are left in place and checked
   again at the next sync; the line does not mention them.
 - Available videos are re-probed at each sync (no negative cache).

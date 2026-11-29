@@ -616,7 +616,8 @@ class TikTokVideoCacheService {
     HttpClient? client,
   }) async {
     final ownsClient = client == null;
-    final httpClient = client ??
+    final httpClient =
+        client ??
         (HttpClient()..connectionTimeout = const Duration(seconds: 4));
 
     try {
@@ -641,7 +642,9 @@ class TikTokVideoCacheService {
       );
       request.headers.set(HttpHeaders.acceptLanguageHeader, 'en-US,en;q=0.5');
 
-      final response = await request.close().timeout(const Duration(seconds: 5));
+      final response = await request.close().timeout(
+        const Duration(seconds: 5),
+      );
 
       if (response.statusCode != 200) {
         await response.drain<void>();
@@ -712,9 +715,9 @@ class TikTokVideoCacheService {
       final dir = await getCacheDirectory();
       await Future.wait([
         for (final entry in gone.entries)
-          File(
-            p.join(dir.path, '${entry.key}.unavailable'),
-          ).writeAsString('$_unavailableMarkerPrefix${_reasonText(entry.value)}'),
+          File(p.join(dir.path, '${entry.key}.unavailable')).writeAsString(
+            '$_unavailableMarkerPrefix${_reasonText(entry.value)}',
+          ),
       ]);
       _persistUnavailableIndex(dir);
     } catch (_) {}

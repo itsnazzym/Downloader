@@ -14,9 +14,12 @@ import 'package:tapload/features/downloader/domain/entities/download_request.dar
 import 'package:tapload/features/downloader/domain/enums/download_status.dart';
 import 'package:tapload/features/downloader/domain/repositories/i_downloader_repository.dart';
 import 'package:tapload/features/downloader/presentation/providers/downloader_provider.dart';
+import 'package:tapload/features/archive/data/services/tiktok_availability_verifier.dart';
+import 'package:tapload/features/archive/data/services/tiktok_video_cache_service.dart';
 import 'package:tapload/features/archive/domain/entities/tiktok_archive_catalog.dart';
 import 'package:tapload/features/archive/domain/repositories/i_tiktok_archive_repository.dart';
 import 'package:tapload/features/archive/presentation/providers/tiktok_archive_provider.dart';
+import 'package:tapload/features/archive/presentation/providers/tiktok_video_cache_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../visual/visual_fakes.dart';
@@ -154,6 +157,7 @@ void main() {
   late LocalServerService server;
   late List<List<ExtensionDownloadIngest>> flushed;
   late _RecordingList list;
+  late int availabilityChecks;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({
@@ -165,6 +169,7 @@ void main() {
 
     repo = _FakeRepo();
     flushed = <List<ExtensionDownloadIngest>>[];
+    availabilityChecks = 0;
     container = ProviderContainer(
       overrides: [
         downloaderRepositoryProvider.overrideWithValue(repo),
@@ -181,6 +186,17 @@ void main() {
         ),
         localServerServiceProvider.overrideWith(
           (ref) => LocalServerService(ref, onExtensionFlush: flushed.add),
+        ),
+        // The sync handler starts an availability check: keep it offline.
+        tiktokAvailabilityVerifierFactoryProvider.overrideWith(
+          (ref) => () {
+            availabilityChecks++;
+            return TikTokAvailabilityVerifier(
+              probe: (id, url) async => TikTokAvailability.available,
+              pause: Duration.zero,
+              delay: (d) async {},
+            );
+          },
         ),
       ],
     );
@@ -489,6 +505,7 @@ void main() {
       expect(ackMsg['collectionCount'], equals(1));
       expect(ackMsg['partial'], isFalse);
       expect(ackMsg['incompleteCount'], equals(0));
+      expect(availabilityChecks, 1, reason: 'a sync starts the check');
 
       await ws.close();
       await Future<void>.delayed(const Duration(milliseconds: 50));

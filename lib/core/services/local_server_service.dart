@@ -1003,6 +1003,7 @@ Ready for Extension Connection
           collectionListComplete: listComplete,
           accountHandle: rawHandle is String ? rawHandle : null,
           requestId: requestId,
+          verifyUnavailable: true,
         );
         final completeCount = snapshots.length - incompleteCount;
         final verifiedVideoCount = snapshots
