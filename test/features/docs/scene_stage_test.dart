@@ -52,6 +52,38 @@ void main() {
     expect(onScreen.width, closeTo(50, 0.5)); // drawn at half scale
   });
 
+  testWidgets('a relayout without rebuilding the anchor is picked up', (
+    tester,
+  ) async {
+    final height = ValueNotifier<double>(0);
+    addTearDown(height.dispose);
+    await tester.pumpWidget(
+      host(
+        SceneStage(
+          size: DocSceneSize.window,
+          scene: Column(
+            children: [
+              ValueListenableBuilder<double>(
+                valueListenable: height,
+                builder: (_, h, _) => SizedBox(height: h),
+              ),
+              const SceneAnchor(
+                name: 'a',
+                child: SizedBox(width: 50, height: 20),
+              ),
+            ],
+          ),
+          annotations: const [DocRing('a')],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(layerState(tester).resolvedRects['a']!.top, 0);
+    height.value = 80;
+    await tester.pumpAndSettle();
+    expect(layerState(tester).resolvedRects['a']!.top, 80);
+  });
+
   testWidgets('RTL puts the first row child, and its badge, on the right', (
     tester,
   ) async {

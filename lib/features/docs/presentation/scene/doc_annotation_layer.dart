@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -58,6 +59,13 @@ class DocAnnotationLayerState extends State<DocAnnotationLayer>
   @override
   void initState() {
     super.initState();
+    _controller.addStatusListener((status) {
+      // Jumping to 1 (reduced animations) also completes: that path is
+      // checked after the first frame instead.
+      if (status == AnimationStatus.completed && mounted && !_reduced) {
+        _checkAnchors();
+      }
+    });
     _checkAnchorsAfterFrame();
   }
 
@@ -87,18 +95,34 @@ class DocAnnotationLayerState extends State<DocAnnotationLayer>
 
   bool get _reduced => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-  // The anchors of the scene report in their own post-frame callbacks, which
-  // were registered before this one (the scene is built first).
+  // An anchor reports once it has been painted, and a step that fades in is
+  // not painted at first: the check runs when the animation ends, or right
+  // after the first frame when animations are reduced (the annotations are
+  // then final at once).
   void _checkAnchorsAfterFrame() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      for (final a in widget.annotations) {
-        assert(
-          widget.anchors.rects.containsKey(a.anchor),
-          'unknown anchor "${a.anchor}" in a documentation step',
-        );
-      }
+      scheduleMicrotask(() {
+        if (mounted && _reduced) _checkAnchors();
+      });
     });
+  }
+
+  void _checkAnchors() {
+    for (final a in widget.annotations) {
+      if (widget.anchors.rects.containsKey(a.anchor)) continue;
+      // Debug only; release builds simply draw nothing for it.
+      assert(() {
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: AssertionError(
+              'unknown anchor "${a.anchor}" in a documentation step',
+            ),
+            library: 'docs',
+          ),
+        );
+        return true;
+      }());
+    }
   }
 
   @override

@@ -39,9 +39,9 @@ class _DocsReaderState extends State<DocsReader> {
     if (key == LogicalKeyboardKey.escape) {
       widget.onClose();
     } else if (key == LogicalKeyboardKey.arrowRight) {
-      rtl ? _go(_step - 1) : _next();
+      _go(rtl ? _step - 1 : _step + 1);
     } else if (key == LogicalKeyboardKey.arrowLeft) {
-      rtl ? _next() : _go(_step - 1);
+      _go(rtl ? _step + 1 : _step - 1);
     } else {
       return KeyEventResult.ignored;
     }
@@ -86,9 +86,13 @@ class _DocsReaderState extends State<DocsReader> {
                     ),
                   ),
                 ),
-                Text(
-                  l10n.docsStepOf(_step + 1, _count),
-                  style: TextStyle(color: c.textSecondary, fontSize: 12),
+                Flexible(
+                  child: Text(
+                    l10n.docsStepOf(_step + 1, _count),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: c.textSecondary, fontSize: 12),
+                  ),
                 ),
               ],
             ),
@@ -137,16 +141,36 @@ class _DocsReaderState extends State<DocsReader> {
               AppSpacing.m,
             ),
             child: Row(
+              // Two halves: a long label (large text, Arabic) shrinks with an
+              // ellipsis instead of overflowing a narrow phone.
               children: [
-                if (_step > 0)
-                  TextButton(
-                    onPressed: () => _go(_step - 1),
-                    child: Text(l10n.docsPrevious),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: _step > 0
+                        ? TextButton(
+                            onPressed: () => _go(_step - 1),
+                            child: Text(
+                              l10n.docsPrevious,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          )
+                        : null,
                   ),
-                const Spacer(),
-                FilledButton(
-                  onPressed: _next,
-                  child: Text(last ? l10n.docsDone : l10n.docsNext),
+                ),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FilledButton(
+                      onPressed: _next,
+                      child: Text(
+                        last ? l10n.docsDone : l10n.docsNext,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -176,12 +200,14 @@ class _DocsReaderState extends State<DocsReader> {
               duration: const Duration(milliseconds: 250),
               child: KeyedSubtree(
                 key: ValueKey(_step),
-                child: AspectRatio(
-                  aspectRatio: step.size.size.aspectRatio,
-                  child: SceneStage(
-                    size: step.size,
-                    scene: Builder(builder: step.scene),
-                    annotations: step.annotations,
+                child: ExcludeSemantics(
+                  child: AspectRatio(
+                    aspectRatio: step.size.size.aspectRatio,
+                    child: SceneStage(
+                      size: step.size,
+                      scene: Builder(builder: step.scene),
+                      annotations: step.annotations,
+                    ),
                   ),
                 ),
               ),
@@ -197,19 +223,26 @@ class _DocsReaderState extends State<DocsReader> {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < _count; i++)
-          GestureDetector(
-            key: ValueKey('doc-dot-$i'),
-            behavior: HitTestBehavior.opaque,
+          Semantics(
+            button: true,
+            selected: i == _step,
+            label: context.l10n.docsStepOf(i + 1, _count),
+            excludeSemantics: true,
             onTap: () => _go(i),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: i == _step ? 22 : 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: i == _step ? c.primary : c.border,
-                  borderRadius: BorderRadius.circular(4),
+            child: GestureDetector(
+              key: ValueKey('doc-dot-$i'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _go(i),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: i == _step ? 22 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: i == _step ? c.primary : c.border,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tapload/core/platform/platform_info.dart';
 import 'package:tapload/core/theme/app_colors.dart';
 import 'package:tapload/features/docs/domain/doc_model.dart';
 import 'package:tapload/features/docs/presentation/scene/scene_kit.dart';
@@ -119,7 +120,11 @@ class _ImportScene extends StatelessWidget {
               const SizedBox(height: 16),
               SceneAnchor(
                 name: 'import',
-                child: SceneButton(l10n.archiveHubImport),
+                child: SceneButton(
+                  PlatformInfo.isMobile
+                      ? l10n.archiveHubImport
+                      : l10n.archiveDeskPickJson,
+                ),
               ),
             ],
           ),

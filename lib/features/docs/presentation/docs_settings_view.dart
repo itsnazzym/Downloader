@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tapload/core/ui/mobile/back_navigation.dart';
 import 'package:tapload/features/docs/domain/doc_catalog.dart';
 import 'package:tapload/core/ui/settings/widgets/settings_app_bar.dart';
 import 'package:tapload/features/docs/domain/doc_model.dart';
@@ -11,7 +13,7 @@ import 'docs_reader.dart';
 /// step-by-step reader. [tutorialId] (the `?t=` of the route) opens a
 /// tutorial directly; an unknown id, or one not offered on this platform,
 /// shows the hub.
-class DocsSettingsView extends StatefulWidget {
+class DocsSettingsView extends ConsumerStatefulWidget {
   const DocsSettingsView({
     super.key,
     this.tutorialId,
@@ -28,16 +30,29 @@ class DocsSettingsView extends StatefulWidget {
   final DocPlatform? platform;
 
   @override
-  State<DocsSettingsView> createState() => _DocsSettingsViewState();
+  ConsumerState<DocsSettingsView> createState() => _DocsSettingsViewState();
 }
 
-class _DocsSettingsViewState extends State<DocsSettingsView> {
+class _DocsSettingsViewState extends ConsumerState<DocsSettingsView> {
   String? _openId;
+  VoidCallback? _unregisterBack;
 
   @override
   void initState() {
     super.initState();
     _openId = widget.tutorialId;
+    // Android Back leaves an open tutorial for the hub before leaving Docs.
+    _unregisterBack = ref.read(backInterceptorsProvider).register(() {
+      if (_openId == null || !mounted) return false;
+      setState(() => _openId = null);
+      return true;
+    });
+  }
+
+  @override
+  void dispose() {
+    _unregisterBack?.call();
+    super.dispose();
   }
 
   @override

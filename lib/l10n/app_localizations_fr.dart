@@ -6717,14 +6717,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsPair3Body =>
-      'Clique sur Autoriser. Refuser bloque les demandes 10 minutes, Toujours refuser 24 heures, et une demande expire après 2 minutes.';
+      'Clique sur Autoriser. Refuser bloque les demandes 10 minutes. Toujours refuser bloque ce navigateur jusqu’à ce que tu choisisses Débloquer dans les réglages de l’extension. Une demande expire après 2 minutes.';
 
   @override
   String get docsPair4Title => 'Retrouve et retire les navigateurs';
 
   @override
   String get docsPair4Body =>
-      'Réglages › Plugins › Extension navigateur liste chaque navigateur appairé. Révoquer le déconnecte aussitôt.';
+      'Réglages › Plugins › Extension navigateur liste chaque navigateur appairé. Révoquer le déconnecte aussitôt ; il pourra redemander après 10 minutes.';
 
   @override
   String get docsPairScenePending =>
@@ -6959,7 +6959,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsTorSummary =>
-      'Masque ta connexion avec le Tor intégré, sous Windows.';
+      'Fais passer tes téléchargements par le Tor intégré, sous Windows.';
 
   @override
   String get docsTor1Title => 'Active le proxy';
@@ -7001,7 +7001,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get docsSmart2Body =>
-      'Donne-lui un nom, un mot-clé (ou une regex) et un sous-dossier cible. Tu peux désactiver une règle sans la supprimer.';
+      'Donne-lui un nom, un mot-clé (ou une regex) et un sous-dossier cible (choisis-le avec le bouton dossier). Tu peux désactiver une règle sans la supprimer.';
 
   @override
   String get docsSmart3Title => 'Ce qui se passe à la fin d’un téléchargement';

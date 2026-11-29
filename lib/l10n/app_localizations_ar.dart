@@ -6636,14 +6636,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsPair3Body =>
-      'انقر على «سماح». «رفض» يوقف الطلبات 10 دقائق و«الرفض دائمًا» 24 ساعة، وينتهي الطلب بعد دقيقتين.';
+      'انقر على «سماح». «رفض» يوقف الطلبات 10 دقائق. «الرفض دائمًا» يحظر ذلك المتصفح إلى أن تختار «إلغاء الحظر» في إعدادات إضافة المتصفح. ينتهي الطلب بعد دقيقتين.';
 
   @override
   String get docsPair4Title => 'اعثر على المتصفحات وأزلها';
 
   @override
   String get docsPair4Body =>
-      'الإعدادات › الإضافات › إضافة المتصفح تعرض كل متصفح مقترن. «إبطال» يقطع الاتصال فورًا.';
+      'الإعدادات › الإضافات › إضافة المتصفح تعرض كل متصفح مقترن. «إبطال» يقطع الاتصال فورًا، ويمكن لذلك المتصفح أن يطلب الإقران من جديد بعد 10 دقائق.';
 
   @override
   String get docsPairScenePending => 'بانتظار الموافقة في التطبيق';
@@ -6874,7 +6874,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get docsTorTitle => 'المرور عبر Tor';
 
   @override
-  String get docsTorSummary => 'أخفِ اتصالك عبر Tor المدمج، على Windows.';
+  String get docsTorSummary => 'مرّر تنزيلاتك عبر Tor المدمج، على Windows.';
 
   @override
   String get docsTor1Title => 'فعّل الوكيل';
@@ -6916,7 +6916,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get docsSmart2Body =>
-      'أعطها اسمًا وكلمة مفتاحية (أو تعبيرًا نمطيًا) ومجلدًا فرعيًا هدفًا. يمكنك إيقاف قاعدة دون حذفها.';
+      'أعطها اسمًا وكلمة مفتاحية (أو تعبيرًا نمطيًا) ومجلدًا فرعيًا هدفًا (اخترْه بزر المجلد). يمكنك إيقاف قاعدة دون حذفها.';
 
   @override
   String get docsSmart3Title => 'ما يحدث عند انتهاء التنزيل';

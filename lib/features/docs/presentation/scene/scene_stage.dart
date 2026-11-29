@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:tapload/features/docs/domain/doc_model.dart';
 
 import 'doc_annotation_layer.dart';
@@ -17,42 +19,65 @@ class _AnchorScope extends InheritedWidget {
 
 /// Marks an element of a scene so an annotation can point at it by [name].
 /// Outside a [SceneStage] it is transparent.
-class SceneAnchor extends StatefulWidget {
+class SceneAnchor extends StatelessWidget {
   const SceneAnchor({super.key, required this.name, required this.child});
 
   final String name;
   final Widget child;
 
   @override
-  State<SceneAnchor> createState() => _SceneAnchorState();
+  Widget build(BuildContext context) {
+    final anchors = _AnchorScope.maybeOf(context);
+    if (anchors == null) return child;
+    return _AnchorBox(name: name, anchors: anchors, child: child);
+  }
 }
 
-class _SceneAnchorState extends State<SceneAnchor> {
-  final GlobalKey _key = GlobalKey();
+class _AnchorBox extends SingleChildRenderObjectWidget {
+  const _AnchorBox({
+    required this.name,
+    required this.anchors,
+    required super.child,
+  });
 
-  void _measure() {
-    if (!mounted) return;
-    final anchors = _AnchorScope.maybeOf(context);
-    final stage = anchors?.stageKey.currentContext?.findRenderObject();
-    final box = _key.currentContext?.findRenderObject();
-    if (anchors == null || stage is! RenderBox || box is! RenderBox) return;
-    if (!box.hasSize || !stage.hasSize) return;
-    // Measured against the stage box, inside the FittedBox, so the rect is
-    // independent of the scale the stage is drawn at.
-    final topLeft = box.localToGlobal(Offset.zero, ancestor: stage);
-    anchors.report(widget.name, topLeft & box.size);
-  }
+  final String name;
+  final SceneAnchors anchors;
 
   @override
-  Widget build(BuildContext context) {
-    // The scene is a fixed canvas, so its layout only moves with these two:
-    // depending on them re-measures when the direction or text scale changes.
-    Directionality.maybeOf(context);
-    MediaQuery.maybeTextScalerOf(context);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
-    // A Container with only a child is that child: the key just lets us find
-    // its render box.
-    return Container(key: _key, child: widget.child);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderAnchor(name, anchors);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderAnchor renderObject) {
+    renderObject
+      ..name = name
+      ..anchors = anchors;
+  }
+}
+
+/// Reports its rectangle each time it is painted, so a relayout that does not
+/// rebuild the anchor (a font swap, a changed sibling) is still picked up.
+class _RenderAnchor extends RenderProxyBox {
+  _RenderAnchor(this.name, this.anchors);
+
+  String name;
+  SceneAnchors anchors;
+  bool _pending = false;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    super.paint(context, offset);
+    if (_pending) return;
+    _pending = true;
+    // Measured after the frame: layout and transforms are final by then.
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _pending = false;
+      if (!attached || !hasSize) return;
+      final stage = anchors.stageKey.currentContext?.findRenderObject();
+      if (stage is! RenderBox || !stage.hasSize) return;
+      // Against the stage box, inside the FittedBox: independent of scale.
+      anchors.report(name, localToGlobal(Offset.zero, ancestor: stage) & size);
+    });
   }
 }
 

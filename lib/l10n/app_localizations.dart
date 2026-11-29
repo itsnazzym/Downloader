@@ -11119,7 +11119,7 @@ abstract class AppLocalizations {
   /// No description provided for @docsPair3Body.
   ///
   /// In en, this message translates to:
-  /// **'Click Allow. Deny pauses new requests for 10 minutes, Always deny for 24 hours, and a request expires after 2 minutes.'**
+  /// **'Click Allow. Deny pauses new requests for 10 minutes. Always deny blocks that browser until you choose Unblock in the Browser extension settings. A request expires after 2 minutes.'**
   String get docsPair3Body;
 
   /// No description provided for @docsPair4Title.
@@ -11131,7 +11131,7 @@ abstract class AppLocalizations {
   /// No description provided for @docsPair4Body.
   ///
   /// In en, this message translates to:
-  /// **'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once.'**
+  /// **'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once, and that browser can ask again after 10 minutes.'**
   String get docsPair4Body;
 
   /// No description provided for @docsPairScenePending.
@@ -11539,7 +11539,7 @@ abstract class AppLocalizations {
   /// No description provided for @docsTorSummary.
   ///
   /// In en, this message translates to:
-  /// **'Hide your connection with the bundled Tor, on Windows.'**
+  /// **'Send your downloads through the bundled Tor, on Windows.'**
   String get docsTorSummary;
 
   /// No description provided for @docsTor1Title.
@@ -11611,7 +11611,7 @@ abstract class AppLocalizations {
   /// No description provided for @docsSmart2Body.
   ///
   /// In en, this message translates to:
-  /// **'Give it a name, a keyword (or a regex) and a target subfolder. You can turn a rule off without deleting it.'**
+  /// **'Give it a name, a keyword (or a regex) and a target subfolder (pick it with the folder button). You can turn a rule off without deleting it.'**
   String get docsSmart2Body;
 
   /// No description provided for @docsSmart3Title.

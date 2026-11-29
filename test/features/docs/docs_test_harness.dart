@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapload/core/theme/app_theme.dart';
 import 'package:tapload/core/theme/theme_presets.dart';
@@ -15,29 +16,31 @@ Widget docsApp(
   bool disableAnimations = false,
 }) {
   final dark = preset.background.computeLuminance() < 0.5;
-  return MaterialApp(
-    debugShowCheckedModeBanner: false,
-    locale: locale,
-    theme: AppTheme.fromPalette(
-      preset,
-      dark ? Brightness.dark : Brightness.light,
-      useGoogleFonts: false,
-    ),
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    supportedLocales: AppLocalizations.supportedLocales,
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(textScale),
-        disableAnimations: disableAnimations,
+  return ProviderScope(
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      locale: locale,
+      theme: AppTheme.fromPalette(
+        preset,
+        dark ? Brightness.dark : Brightness.light,
+        useGoogleFonts: false,
       ),
-      child: child!,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(textScale),
+          disableAnimations: disableAnimations,
+        ),
+        child: child!,
+      ),
+      home: Scaffold(body: home),
     ),
-    home: Scaffold(body: home),
   );
 }
 

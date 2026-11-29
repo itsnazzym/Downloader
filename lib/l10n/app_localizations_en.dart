@@ -6635,14 +6635,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsPair3Body =>
-      'Click Allow. Deny pauses new requests for 10 minutes, Always deny for 24 hours, and a request expires after 2 minutes.';
+      'Click Allow. Deny pauses new requests for 10 minutes. Always deny blocks that browser until you choose Unblock in the Browser extension settings. A request expires after 2 minutes.';
 
   @override
   String get docsPair4Title => 'Find and remove browsers';
 
   @override
   String get docsPair4Body =>
-      'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once.';
+      'Settings › Plugins › Browser extension lists every paired browser. Revoke disconnects it at once, and that browser can ask again after 10 minutes.';
 
   @override
   String get docsPairScenePending => 'Waiting for approval in the app';
@@ -6876,7 +6876,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsTorSummary =>
-      'Hide your connection with the bundled Tor, on Windows.';
+      'Send your downloads through the bundled Tor, on Windows.';
 
   @override
   String get docsTor1Title => 'Turn on the proxy';
@@ -6918,7 +6918,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docsSmart2Body =>
-      'Give it a name, a keyword (or a regex) and a target subfolder. You can turn a rule off without deleting it.';
+      'Give it a name, a keyword (or a regex) and a target subfolder (pick it with the folder button). You can turn a rule off without deleting it.';
 
   @override
   String get docsSmart3Title => 'What happens when a download ends';
