@@ -468,6 +468,14 @@ class _GeneralFile extends ConsumerWidget {
             label: l10n.terminalCfgReduceEffects,
           ),
         ),
+        line(
+          kv(l10n.terminalCfgSplashSound, '${s.splashSound}'),
+          TSwitch(
+            value: s.splashSound,
+            onChanged: n.setSplashSound,
+            label: l10n.terminalCfgSplashSound,
+          ),
+        ),
         blank(),
         header(
           '${l10n.settingsSystem.toLowerCase()}.${l10n.settingsToolsSection.toLowerCase()}',

@@ -552,6 +552,11 @@ class _PerformanceCard extends ConsumerWidget {
             l10n.porcelaineReduceEffectsHint,
             style: pBody(colors, size: 12.5, color: colors.textSecondary),
           ),
+          _SwitchLine(
+            label: l10n.splashSound,
+            value: s.splashSound,
+            onChanged: n.setSplashSound,
+          ),
         ],
       ),
     );

@@ -660,6 +660,27 @@ class _PerformanceTile extends ConsumerWidget {
                 ],
               ),
             ),
+            Container(
+              constraints: const BoxConstraints(minHeight: 46),
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(
+                    color: pInk.withValues(alpha: 0.12),
+                    width: 1.5,
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(child: Text(l10n.splashSound, style: _rowLabel())),
+                  PSwitch(
+                    value: s.splashSound,
+                    onChanged: n.setSplashSound,
+                    label: l10n.splashSound,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
