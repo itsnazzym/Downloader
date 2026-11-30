@@ -63,7 +63,7 @@ dependencies:
   universal_disk_space: ^0.2.3
   crypto: ^3.0.7
   desktop_drop: ^0.7.0
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.0.7
   webview_flutter: ^4.13.0
   webview_flutter_android: ^4.14.1
   flutter_local_notifications: ^19.4.2
