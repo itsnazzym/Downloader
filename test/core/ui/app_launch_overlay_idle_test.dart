@@ -4,9 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tapload/core/bootstrap/app_warmup_provider.dart';
 import 'package:tapload/core/providers/settings_provider.dart';
+import 'package:tapload/core/services/local_server_service.dart';
 import 'package:tapload/core/setup/dependency_bootstrap_provider.dart';
 import 'package:tapload/core/ui/setup/app_launch_overlay.dart';
 import 'package:tapload/core/ui/setup/design_splash.dart';
+
+// "Continue anyway" starts the local server; a real one leaves an idle timer.
+class _FakeServer extends LocalServerService {
+  _FakeServer(super.ref);
+  @override
+  Future<void> start() async {}
+}
 
 void main() {
   testWidgets('the launch overlay stops scheduling frames once dismissed', (
@@ -23,6 +31,7 @@ void main() {
         dependencyBootstrapProvider.overrideWith(
           (ref) => DependencyBootstrapNotifier.ready(),
         ),
+        localServerServiceProvider.overrideWith(_FakeServer.new),
       ],
     );
     addTearDown(container.dispose);
