@@ -23,6 +23,9 @@ class AppSettings {
   /// Low-end PCs: app-wide reduced motion (no blur, no ambient animation).
   final bool reduceEffects;
 
+  /// Desktop: the design's short sound during the start-up splash.
+  final bool splashSound;
+
   // Site-specific settings
   final bool twitterIncludeReplies;
   final bool twitchDownloadChat;
@@ -64,6 +67,7 @@ class AppSettings {
     this.concurrentFragments = 16, // Default to 16 threads
     this.maxSpeedMode = false,
     this.reduceEffects = false,
+    this.splashSound = false,
     this.outputFolder = '',
     this.preferredQuality = 'best',
     this.outputFormat = 'mp4', // Default to MP4 for max compatibility
@@ -102,6 +106,7 @@ class AppSettings {
     int? concurrentFragments,
     bool? maxSpeedMode,
     bool? reduceEffects,
+    bool? splashSound,
     String? outputFolder,
     String? preferredQuality,
     String? outputFormat,
@@ -139,6 +144,7 @@ class AppSettings {
       concurrentFragments: concurrentFragments ?? this.concurrentFragments,
       maxSpeedMode: maxSpeedMode ?? this.maxSpeedMode,
       reduceEffects: reduceEffects ?? this.reduceEffects,
+      splashSound: splashSound ?? this.splashSound,
       outputFolder: outputFolder ?? this.outputFolder,
       preferredQuality: preferredQuality ?? this.preferredQuality,
       outputFormat: outputFormat ?? this.outputFormat,
@@ -182,6 +188,7 @@ const _kMaxConcurrent = 'max_concurrent';
 const _kConcurrentFragments = 'concurrent_fragments';
 const _kMaxSpeedMode = 'max_speed_mode';
 const _kReduceEffects = 'reduce_effects';
+const _kSplashSound = 'splash_sound';
 const _kOutputFolder = 'output_folder';
 const _kPreferredQuality = 'preferred_quality';
 const _kOutputFormat = 'output_format';
@@ -267,6 +274,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       concurrentFragments: prefs.getInt(_kConcurrentFragments) ?? 16,
       maxSpeedMode: prefs.getBool(_kMaxSpeedMode) ?? false,
       reduceEffects: prefs.getBool(_kReduceEffects) ?? false,
+      splashSound: prefs.getBool(_kSplashSound) ?? false,
       outputFolder: prefs.getString(_kOutputFolder) ?? '',
       preferredQuality: prefs.getString(_kPreferredQuality) ?? 'best',
       outputFormat: prefs.getString(_kOutputFormat) ?? 'mp4',
@@ -335,6 +343,11 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   void setReduceEffects(bool value) {
     state = state.copyWith(reduceEffects: value);
     prefs.setBool(_kReduceEffects, value);
+  }
+
+  void setSplashSound(bool value) {
+    state = state.copyWith(splashSound: value);
+    prefs.setBool(_kSplashSound, value);
   }
 
   void setMaxSpeedMode(bool value) {

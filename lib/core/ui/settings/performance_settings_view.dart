@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../design_system/foundation/colors.dart';
 import '../../design_system/foundation/spacing.dart';
 import '../../design_system/foundation/typography.dart';
+import '../../platform/platform_info.dart';
 import '../../providers/settings_provider.dart';
 import 'package:tapload/core/design_system/design_skin.dart';
 import 'widgets/settings_tiles.dart';
@@ -128,6 +129,38 @@ class PerformanceSettingsView extends ConsumerWidget {
                             onChanged: settingsNotifier.setReduceEffects,
                             contentPadding: EdgeInsets.zero,
                           ),
+                        // The start-up splash with sound is desktop only.
+                        if (!PlatformInfo.isMobile)
+                          if (useSwitchTile)
+                            SwitchTile(
+                              title: l10n.splashSound,
+                              subtitle: l10n.splashSoundDesc,
+                              value: settings.splashSound,
+                              onChanged: settingsNotifier.setSplashSound,
+                              icon: Icons.volume_up_rounded,
+                            )
+                          else
+                            SwitchListTile(
+                              secondary: Icon(
+                                Icons.volume_up_rounded,
+                                color: AppColors.of(context).textSecondary,
+                              ),
+                              title: Text(
+                                l10n.splashSound,
+                                style: AppTypography.body.copyWith(
+                                  color: AppColors.of(context).textPrimary,
+                                ),
+                              ),
+                              subtitle: Text(
+                                l10n.splashSoundDesc,
+                                style: AppTypography.caption.copyWith(
+                                  color: AppColors.of(context).textSecondary,
+                                ),
+                              ),
+                              value: settings.splashSound,
+                              onChanged: settingsNotifier.setSplashSound,
+                              contentPadding: EdgeInsets.zero,
+                            ),
                       ]
                       .animate(interval: 50.ms)
                       .fadeIn(duration: 300.ms, curve: Curves.easeOut)

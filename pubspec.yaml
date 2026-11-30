@@ -99,6 +99,8 @@ flutter:
     - assets/android/x_overlay.js
     - site/plugin-catalog.json
     - assets/showcase/
+    # Start-up splash sounds (tool/gen_splash_sounds.dart).
+    - assets/sounds/splash/
     # Empty-state illustrations of the signal design (rendered in Blender).
     - assets/designs/signal/
     # Empty-state illustrations of the porcelaine design (rendered in Blender).

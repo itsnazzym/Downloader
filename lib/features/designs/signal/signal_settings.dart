@@ -870,6 +870,15 @@ class _PerformanceCard extends ConsumerWidget {
               label: l10n.reduceEffects,
             ),
           ),
+          SignalSettingRow(
+            title: l10n.splashSound,
+            hint: l10n.splashSoundDesc,
+            trailing: SignalSwitch(
+              value: ref.watch(settingsProvider.select((s) => s.splashSound)),
+              onChanged: n.setSplashSound,
+              label: l10n.splashSound,
+            ),
+          ),
         ],
       ),
     );

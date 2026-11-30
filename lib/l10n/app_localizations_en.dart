@@ -2672,6 +2672,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get launchContinueAnyway => 'Continue anyway';
 
   @override
+  String launchDownloadingTool(String tool, int percent) {
+    return 'Downloading $tool ($percent%)…';
+  }
+
+  @override
+  String get launchLoadingLibrary => 'Loading the saved library…';
+
+  @override
   String get onbSkip => 'Skip';
 
   @override
@@ -2882,6 +2890,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reduceEffectsDesc =>
       'Turns off blur and background animations. Smoother on modest PCs.';
+
+  @override
+  String get splashSound => 'Start-up sound';
+
+  @override
+  String get splashSoundDesc =>
+      'A short sound in the design\'s style during the start-up screen.';
 
   @override
   String get emptyLibraryHint => 'Press Ctrl+N and paste a video link.';
@@ -3755,6 +3770,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalCfgReduceEffects => 'reduce_effects';
+
+  @override
+  String get terminalCfgSplashSound => 'startup_sound';
 
   @override
   String get terminalChange => 'Change';

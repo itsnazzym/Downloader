@@ -2684,6 +2684,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get launchContinueAnyway => 'المتابعة على أي حال';
 
   @override
+  String launchDownloadingTool(String tool, int percent) {
+    return 'جارٍ تنزيل $tool ($percent٪)…';
+  }
+
+  @override
+  String get launchLoadingLibrary => 'جارٍ تحميل المكتبة المحفوظة…';
+
+  @override
   String get onbSkip => 'تخطي';
 
   @override
@@ -2892,6 +2900,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reduceEffectsDesc =>
       'يعطّل التمويه والرسوم المتحركة في الخلفية. أكثر سلاسة على الأجهزة المتواضعة.';
+
+  @override
+  String get splashSound => 'صوت عند بدء التشغيل';
+
+  @override
+  String get splashSoundDesc =>
+      'صوت قصير بأسلوب التصميم أثناء شاشة بدء التشغيل.';
 
   @override
   String get emptyLibraryHint => 'اضغط Ctrl+N والصق رابط فيديو.';
@@ -3752,6 +3767,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get terminalCfgReduceEffects => 'تقليل_المؤثرات';
+
+  @override
+  String get terminalCfgSplashSound => 'صوت_البدء';
 
   @override
   String get terminalChange => 'تغيير';

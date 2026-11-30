@@ -805,6 +805,15 @@ class _PerformanceCard extends ConsumerWidget {
             onChanged: n.setReduceEffects,
           ),
         ),
+        _Row(
+          label: l10n.splashSound,
+          description: l10n.splashSoundDesc,
+          control: NocturneSwitch(
+            value: s.splashSound,
+            label: l10n.splashSound,
+            onChanged: n.setSplashSound,
+          ),
+        ),
       ],
     );
   }

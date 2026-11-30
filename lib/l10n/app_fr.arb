@@ -1073,6 +1073,18 @@
   "archiveHubLoading": "Indexation de votre bibliothèque…",
   "launchWordmark": "TapLoad",
   "launchContinueAnyway": "Continuer quand même",
+  "launchDownloadingTool": "Téléchargement de {tool} ({percent} %)…",
+  "@launchDownloadingTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "launchLoadingLibrary": "Chargement de la bibliothèque sauvegardée…",
   "onbSkip": "Passer",
   "onbNext": "Suivant",
   "onbStart": "Commencer",
@@ -1134,6 +1146,8 @@
   "clearFailedDone": "Téléchargements échoués nettoyés",
   "reduceEffects": "Réduire les effets visuels",
   "reduceEffectsDesc": "Désactive le flou et les animations d'arrière-plan. Plus fluide sur les PC modestes.",
+  "splashSound": "Son au démarrage",
+  "splashSoundDesc": "Un court son propre au design pendant l'écran de démarrage.",
   "emptyLibraryHint": "Appuyez sur Ctrl+N et collez le lien d'une vidéo.",
   "clearSearchAndFilters": "Effacer la recherche et les filtres",
   "inspectorPlayMedia": "Lire le média",
@@ -1374,6 +1388,7 @@
   "terminalCfgDesign": "design",
   "terminalCfgConcurrent": "téléchargements_simultanés",
   "terminalCfgReduceEffects": "réduire_effets",
+  "terminalCfgSplashSound": "son_démarrage",
   "terminalChange": "Changer",
   "terminalFlagArchive": "--archive",
   "terminalTabVideos": "vidéos",

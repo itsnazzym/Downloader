@@ -1073,6 +1073,18 @@
   "archiveHubLoading": "جارٍ فهرسة مكتبتك…",
   "launchWordmark": "TapLoad",
   "launchContinueAnyway": "المتابعة على أي حال",
+  "launchDownloadingTool": "جارٍ تنزيل {tool} ({percent}٪)…",
+  "@launchDownloadingTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "launchLoadingLibrary": "جارٍ تحميل المكتبة المحفوظة…",
   "onbSkip": "تخطي",
   "onbNext": "التالي",
   "onbStart": "ابدأ",
@@ -1134,6 +1146,8 @@
   "clearFailedDone": "تم مسح التنزيلات الفاشلة",
   "reduceEffects": "تقليل المؤثرات المرئية",
   "reduceEffectsDesc": "يعطّل التمويه والرسوم المتحركة في الخلفية. أكثر سلاسة على الأجهزة المتواضعة.",
+  "splashSound": "صوت عند بدء التشغيل",
+  "splashSoundDesc": "صوت قصير بأسلوب التصميم أثناء شاشة بدء التشغيل.",
   "emptyLibraryHint": "اضغط Ctrl+N والصق رابط فيديو.",
   "clearSearchAndFilters": "مسح البحث والمرشحات",
   "inspectorPlayMedia": "تشغيل الوسائط",
@@ -1374,6 +1388,7 @@
   "terminalCfgDesign": "التصميم",
   "terminalCfgConcurrent": "تنزيلات_متزامنة",
   "terminalCfgReduceEffects": "تقليل_المؤثرات",
+  "terminalCfgSplashSound": "صوت_البدء",
   "terminalChange": "تغيير",
   "terminalFlagArchive": "--archive",
   "terminalTabVideos": "فيديوهات",

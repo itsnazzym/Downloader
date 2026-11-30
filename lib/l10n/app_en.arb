@@ -1277,6 +1277,18 @@
   "archiveHubLoading": "Indexing your library…",
   "launchWordmark": "TapLoad",
   "launchContinueAnyway": "Continue anyway",
+  "launchDownloadingTool": "Downloading {tool} ({percent}%)…",
+  "@launchDownloadingTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "launchLoadingLibrary": "Loading the saved library…",
   "onbSkip": "Skip",
   "onbNext": "Next",
   "onbStart": "Get started",
@@ -1350,6 +1362,8 @@
   "clearFailedDone": "Failed downloads cleared",
   "reduceEffects": "Reduce visual effects",
   "reduceEffectsDesc": "Turns off blur and background animations. Smoother on modest PCs.",
+  "splashSound": "Start-up sound",
+  "splashSoundDesc": "A short sound in the design's style during the start-up screen.",
   "emptyLibraryHint": "Press Ctrl+N and paste a video link.",
   "clearSearchAndFilters": "Clear search and filters",
   "inspectorPlayMedia": "Play media",
@@ -1631,6 +1645,7 @@
   "terminalCfgDesign": "design",
   "terminalCfgConcurrent": "simultaneous_downloads",
   "terminalCfgReduceEffects": "reduce_effects",
+  "terminalCfgSplashSound": "startup_sound",
   "terminalChange": "Change",
   "terminalFlagArchive": "--archive",
   "terminalTabVideos": "videos",

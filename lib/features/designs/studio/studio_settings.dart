@@ -233,6 +233,14 @@ class _GeneralPanel extends ConsumerWidget {
                 onChanged: set.setReduceEffects,
               ),
             ),
+            _Item(
+              label: l10n.splashSound,
+              trailing: StudioSwitch(
+                value: s.splashSound,
+                label: l10n.splashSound,
+                onChanged: set.setSplashSound,
+              ),
+            ),
           ]),
           block(l10n.settingsSystem, [
             _Item(

@@ -4648,6 +4648,18 @@ abstract class AppLocalizations {
   /// **'Continue anyway'**
   String get launchContinueAnyway;
 
+  /// No description provided for @launchDownloadingTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {tool} ({percent}%)…'**
+  String launchDownloadingTool(String tool, int percent);
+
+  /// No description provided for @launchLoadingLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the saved library…'**
+  String get launchLoadingLibrary;
+
   /// No description provided for @onbSkip.
   ///
   /// In en, this message translates to:
@@ -5013,6 +5025,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turns off blur and background animations. Smoother on modest PCs.'**
   String get reduceEffectsDesc;
+
+  /// No description provided for @splashSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Start-up sound'**
+  String get splashSound;
+
+  /// No description provided for @splashSoundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A short sound in the design\'s style during the start-up screen.'**
+  String get splashSoundDesc;
 
   /// No description provided for @emptyLibraryHint.
   ///
@@ -6453,6 +6477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'reduce_effects'**
   String get terminalCfgReduceEffects;
+
+  /// No description provided for @terminalCfgSplashSound.
+  ///
+  /// In en, this message translates to:
+  /// **'startup_sound'**
+  String get terminalCfgSplashSound;
 
   /// No description provided for @terminalChange.
   ///
