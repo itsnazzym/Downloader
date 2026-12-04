@@ -1,6 +1,6 @@
 # Contributing
 
-Windows-first Flutter desktop app plus Manifest V3 browser extensions. Product target is **Windows 10/11**; other platform folders are not a support goal.
+Flutter app for **Android** and **Windows 10/11**, plus Manifest V3 browser extensions. Other platform folders are not a support goal.
 
 ## Setup
 
@@ -28,11 +28,12 @@ After changing `extension/shared/`, always re-run `dart run tool/build_extension
 
 ```bash
 dart format --output=none --set-exit-if-changed lib/ test/ tool/
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
+node --test "test/extension/*.cjs"
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same format check, `flutter analyze --no-fatal-infos`, `flutter test --coverage`, then a **20% line-coverage floor** (`dart run tool/check_coverage.dart`). On `push` to `main`, `pull_request`, and `workflow_dispatch` it also builds Windows (Inno Setup `.exe` + portable zip) and an Android release `.apk` and uploads them as Actions artifacts. Version bump, git tag, and GitHub Release remain limited to `push` to `main` / `master`.
+CI (`.github/workflows/ci.yml`) runs `dart format lib/ test/ tool/`, `flutter analyze --no-fatal-infos`, `flutter test --coverage`, the extension tests (`node --test "test/extension/*.cjs"`), then a **30% line-coverage floor** (`dart run tool/check_coverage.dart --min 30 coverage/lcov.info`). A separate job rebuilds the extensions and runs `dart run tool/check_extension_contract.dart`. On `push` to `main`, `pull_request`, and `workflow_dispatch` it also builds Windows (Inno Setup `.exe` + portable zip) and an Android release `.apk` and uploads them as Actions artifacts. Version bump, git tag, and GitHub Release remain limited to `push` to `main` / `master`.
 
 ### Analyzer
 
@@ -53,11 +54,12 @@ Match the file you edit. The repo is formatted with `dart format`; quote style i
 ```bash
 flutter test
 flutter test --coverage
-dart run tool/check_coverage.dart
+dart run tool/check_coverage.dart --min 30 coverage/lcov.info
+node --test "test/extension/*.cjs"
 ```
 
-Widget tests that touch plugins should mock native channels (see existing `test/` helpers). Coverage is line-based from `coverage/lcov.info`; the CI floor is conservative (20%) so refactors can land without going red.
+Widget tests that touch plugins should mock native channels (see existing `test/` helpers). Tests tagged `live` hit the network and are skipped by default (`flutter test --run-skipped -t live`). Coverage is line-based from `coverage/lcov.info`; the CI floor is 30%.
 
 ## Architecture
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the mermaid diagram in [README.md](README.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
