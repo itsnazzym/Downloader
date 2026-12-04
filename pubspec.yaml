@@ -61,7 +61,7 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_windows_video: ^1.0.10
   universal_disk_space: ^0.2.3
-  crypto: ^3.0.7
+  crypto: ^3.0.8
   desktop_drop: ^0.7.0
   cached_network_image: ^3.4.1
   webview_flutter: ^4.13.0
